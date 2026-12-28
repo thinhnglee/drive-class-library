@@ -1,5 +1,6 @@
 import { text } from '../../lib/text.ts';
-import { fullDate, pagePath, sessionName } from '../../lib/view.ts';
+import { fullDate, kindSummary, pagePath, sessionName } from '../../lib/view.ts';
+import Header from './Header.tsx';
 import { loadClass, resourceKeyFrom, type SearchParams } from './load.ts';
 import Message from './Message.tsx';
 import SessionBrowser from './SessionBrowser.tsx';
@@ -31,16 +32,19 @@ export default async function ClassScreen({ base, folderId, searchParams }: {
   }));
 
   return (
-    <main>
-      <h1>{data.name}</h1>
-      <section className="latest" aria-labelledby="latest">
-        <h2 id="latest">{text.latest}</h2>
-        <p className="latest-name">{sessionName(latest.date)}</p>
-        <p className="muted">{fullDate(latest.date)} · {text.fileCount(latest.files.length)}</p>
-        {latest.title && <p className="name">{latest.title}</p>}
-        <a className="button primary" href={sessions[0].href}>{text.openSession}</a>
-      </section>
-      <SessionBrowser sessions={sessions} />
-    </main>
+    <>
+      <Header name={data.name} heading />
+      <main>
+        <section className="latest" aria-labelledby="latest">
+          <h2 id="latest">{text.latest}</h2>
+          <p className="latest-name">{sessionName(latest.date)}</p>
+          <p className="muted">{fullDate(latest.date)}</p>
+          <p className="summary">{kindSummary(latest.files)}</p>
+          {latest.title && <p className="name">{latest.title}</p>}
+          <a className="button primary" href={sessions[0].href}>{text.openSession}</a>
+        </section>
+        <SessionBrowser sessions={sessions} />
+      </main>
+    </>
   );
 }

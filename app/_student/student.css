@@ -1,7 +1,6 @@
-/* Student pages, link maker and message pages, in the manner of GitHub Primer:
-   neutral grays, one blue, 1px borders, 6px radius, spacing in steps of 8px.
-   Mobile first (360 px), no animation. Text is at least 4.5:1 and control
-   borders at least 3:1 on their backgrounds; tap targets are at least 44px. */
+/* Student pages, link maker and message pages: white cards on light gray, one blue,
+   spacing in steps of 8px. Mobile first (360 px), no animation. Text is at least
+   4.5:1 and control borders at least 3:1 on their backgrounds; tap targets are at least 44px. */
 
 body { margin: 0; }
 
@@ -13,62 +12,89 @@ body { margin: 0; }
   --border: #d1d9e0;
   --control: #818b98;
   --accent: #0969da;
-  --accent-subtle: #ddf4ff;
+  --accent-dark: #0550ae;
+  --accent-subtle: #eaf4ff;
 
+  display: flow-root;
   box-sizing: border-box;
   min-height: 100vh;
-  padding: 24px 16px 48px;
-  background: var(--bg);
+  padding: 0 16px 48px;
+  background: var(--subtle);
   color: var(--fg);
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 .library * { box-sizing: inherit; }
-.library main { max-width: 672px; margin: 0 auto; }
+.library [hidden] { display: none; }
+.library main { max-width: 672px; margin: 0 auto; padding-top: 24px; }
 
-.library h1 { margin: 0 0 16px; font-size: 24px; font-weight: 600; line-height: 32px; overflow-wrap: anywhere; }
-.library h2 { margin: 32px 0 8px; font-size: 20px; font-weight: 600; line-height: 24px; }
+.library h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; line-height: 32px; overflow-wrap: anywhere; }
+.library h2 { margin: 32px 0 8px; font-size: 20px; font-weight: 700; line-height: 24px; }
 .library h3 { margin: 16px 0 8px; font-size: 14px; font-weight: 600; line-height: 24px; color: var(--muted); }
 .library p { margin: 0; }
 .library .muted { color: var(--muted); font-size: 14px; line-height: 24px; }
 .library .name { overflow-wrap: anywhere; }
 .library .strong { font-weight: 600; }
+.library .summary { font-weight: 600; }
 .library :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.library .visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Header: a white bar across the page, its content in line with the page below */
+.library .top { margin: 0 -16px; padding: 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.library .top-inner { display: flex; align-items: center; gap: 16px; max-width: 672px; margin: 0 auto; }
+.library .logo { flex: none; color: var(--accent); }
+.library .product { color: var(--muted); font-size: 14px; line-height: 20px; }
+.library .class-name { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; overflow-wrap: anywhere; }
 
 /* Buttons and links */
 .library .button {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 8px 16px;
-  border: 1px solid var(--border); border-radius: 6px;
-  background: var(--subtle); color: var(--fg);
-  font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
+  min-height: 48px; padding: 8px 16px;
+  border: 1px solid var(--control); border-radius: 8px;
+  background: var(--bg); color: var(--fg);
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
 }
-.library .button:hover { border-color: var(--control); }
+.library .button:hover { background: var(--subtle); }
+.library .button.active { border-color: var(--accent); background: var(--accent-subtle); color: var(--accent-dark); }
 .library .button.primary { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+.library .button.primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
 .library .button:disabled { border-color: var(--muted); background: var(--muted); color: #ffffff; cursor: default; }
 .library .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; white-space: pre; }
 .library .back:hover { text-decoration: underline; }
 
-/* Boxes: a bordered panel, or a list whose rows share one border */
-.library .latest, .library .cards, .library .notice, .library .message {
-  border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+/* White panels */
+.library .cards, .library .notice, .library .message, .library .filter-panel {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
 }
-.library .latest { padding: 0 16px 16px; }
-.library .latest h2 {
-  margin: 0 -16px 16px; padding: 8px 16px;
-  border-bottom: 1px solid var(--border); background: var(--subtle);
-  font-size: 14px;
-}
-.library .latest-name { font-size: 20px; font-weight: 600; line-height: 32px; }
+
+/* Latest session */
+.library .latest { padding: 24px 16px 16px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-subtle); }
+.library .latest h2 { margin: 0; font-size: 14px; color: var(--accent-dark); }
+.library .latest-name { font-size: 32px; font-weight: 700; line-height: 40px; }
+.library .latest .summary { margin-top: 8px; }
 .library .latest .button { width: 100%; margin-top: 16px; }
 
-.library .cards { margin: 0; padding: 0; list-style: none; }
+/* Session list */
+.library .cards { margin: 0; padding: 0; overflow: hidden; list-style: none; }
 .library .cards > li + li { border-top: 1px solid var(--border); }
-.library .card { display: grid; gap: 8px; padding: 16px; color: inherit; text-decoration: none; }
+.library .card { display: flex; gap: 16px; padding: 16px; color: inherit; text-decoration: none; }
 .library .card:hover { background: var(--subtle); }
 .library .card:focus-visible { outline-offset: -2px; }
-.library .card-name { color: var(--accent); font-weight: 600; }
-.library .card:hover .card-name { text-decoration: underline; }
+.library .date-tile {
+  display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 8px;
+  background: var(--accent-subtle); color: var(--accent-dark);
+}
+.library .day { font-size: 20px; font-weight: 700; line-height: 24px; }
+.library .month { font-size: 12px; font-weight: 600; line-height: 16px; }
+.library .card-body { display: grid; flex: 1; min-width: 0; gap: 4px; }
+.library .card-name { font-weight: 700; }
+.library .card:hover .card-name { color: var(--accent); }
+
+/* Files in a session */
 .library .file { padding: 16px; }
 .library .file .name { font-weight: 600; }
 .library .actions { display: flex; gap: 8px; margin-top: 8px; }
@@ -77,36 +103,43 @@ body { margin: 0; }
 /* Labels: small on a session row, finger-sized as filter buttons */
 .library .labels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .library .skill {
-  padding: 0 8px; border: 1px solid var(--border); border-radius: 24px;
-  color: var(--muted); font-size: 12px; font-weight: 500; line-height: 22px;
+  padding: 0 8px; border-radius: 24px;
+  background: var(--accent-subtle); color: var(--accent-dark); font-size: 12px; font-weight: 600; line-height: 24px;
 }
 .library .chip {
   min-height: 44px; padding: 8px 16px;
   border: 1px solid var(--control); border-radius: 24px;
-  background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
 }
 .library .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #ffffff; }
 
-/* Forms */
+/* Search, filters and forms */
 .library label, .library .label { display: block; margin: 16px 0 8px; font-size: 14px; font-weight: 600; line-height: 24px; }
 .library input, .library select {
-  width: 100%; min-height: 44px; padding: 8px 16px;
-  border: 1px solid var(--control); border-radius: 6px;
+  width: 100%; min-height: 48px; padding: 8px 16px;
+  border: 1px solid var(--control); border-radius: 8px;
   background: var(--bg); color: var(--fg); font: inherit; /* 16px, so phones do not zoom in */
 }
+.library input::placeholder { color: var(--muted); opacity: 1; }
+.library .filters { margin-top: 24px; }
+.library .search-row { display: flex; gap: 8px; }
+.library .search-row input { flex: 1; min-width: 0; }
+.library .search-row .button { flex: none; }
+.library .filter-panel { margin-top: 8px; padding: 16px; }
+.library .filter-panel .label { margin-top: 0; }
 .library .result:not(:empty) { margin: 16px 0 8px; }
 .library form .button { width: 100%; margin-top: 24px; }
 .library #link + .button { width: 100%; margin: 8px 0; }
 
 /* Messages: results in the link maker, and whole-page empty and error states */
-.library .notice { margin-top: 16px; padding: 16px; background: var(--subtle); }
+.library .notice { margin-top: 16px; padding: 16px; }
 .library .notice.strong { border-color: var(--accent); background: var(--accent-subtle); }
-.library .message { padding: 32px 16px; text-align: center; }
-.library .message h1 { margin-bottom: 8px; }
+.library main.message { margin-top: 24px; padding: 32px 16px; text-align: center; }
 .library .message .button { margin-top: 24px; }
 
 @media (min-width: 640px) {
-  .library { padding-top: 32px; }
-  .library .latest .button { width: auto; }
+  .library main { padding-top: 32px; }
+  .library .latest { padding: 24px; }
+  .library .latest .button { width: auto; padding: 8px 32px; }
   .library .actions .button { flex: 0 0 128px; }
 }

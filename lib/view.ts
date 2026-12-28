@@ -81,6 +81,15 @@ export function filterSessions<T extends { files: FileSummary[] }>(sessions: T[]
   return out;
 }
 
+// '2 bài nghe · 1 PDF · 1 ảnh'
+export function kindSummary(files: FileSummary[]): string {
+  return KINDS
+    .map((k) => ({ k, n: files.filter((f) => f.kind === k).length }))
+    .filter(({ n }) => n > 0)
+    .map(({ k, n }) => text.kindCount(n, k))
+    .join(' · ');
+}
+
 // The four skills present in a session, in fixed order.
 export function skillsIn(files: FileSummary[]): Skill[] {
   return SKILLS.filter((s) => files.some((f) => f.skill === s));

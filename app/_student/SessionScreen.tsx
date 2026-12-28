@@ -1,7 +1,8 @@
 import { downloadUrl, viewUrl } from '../../lib/drive.ts';
 import type { LibraryFile } from '../../lib/parse.ts';
 import { text } from '../../lib/text.ts';
-import { fileSize, fullDate, isIsoDate, pagePath, sessionName, sessionSections } from '../../lib/view.ts';
+import { fileSize, fullDate, isIsoDate, kindSummary, pagePath, sessionName, sessionSections } from '../../lib/view.ts';
+import Header from './Header.tsx';
 import { loadClass, resourceKeyFrom, type SearchParams } from './load.ts';
 import Message from './Message.tsx';
 
@@ -52,18 +53,22 @@ export default async function SessionScreen({ base, folderId, date, searchParams
   }
 
   return (
-    <main>
-      <nav><a className="back" href={classHref}><span aria-hidden="true">← </span>{text.backToClass}</a></nav>
-      <h1>{sessionName(date)}</h1>
-      <p className="muted">{fullDate(date)} · {data.name}</p>
-      {sessionSections(session.files).map((s) => (
-        <section key={s.key} aria-labelledby={`s-${s.key}`}>
-          <h2 id={`s-${s.key}`}>{s.title}</h2>
-          <ul className="cards">
-            {s.files.map((f) => <FileRow key={f.id} file={f} />)}
-          </ul>
-        </section>
-      ))}
-    </main>
+    <>
+      <Header name={data.name} />
+      <main>
+        <nav><a className="back" href={classHref}><span aria-hidden="true">← </span>{text.backToClass}</a></nav>
+        <h1>{sessionName(date)}</h1>
+        <p className="muted">{fullDate(date)}</p>
+        <p className="summary">{kindSummary(session.files)}</p>
+        {sessionSections(session.files).map((s) => (
+          <section key={s.key} aria-labelledby={`s-${s.key}`}>
+            <h2 id={`s-${s.key}`}>{s.title}</h2>
+            <ul className="cards">
+              {s.files.map((f) => <FileRow key={f.id} file={f} />)}
+            </ul>
+          </section>
+        ))}
+      </main>
+    </>
   );
 }

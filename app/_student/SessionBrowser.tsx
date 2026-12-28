@@ -5,7 +5,7 @@ import { useState } from 'react';
 import type { Kind } from '../../lib/parse.ts';
 import { text } from '../../lib/text.ts';
 import {
-  filterSessions, groupByMonth, isFiltering, KINDS, sessionName, SKILLS, skillsIn,
+  filterSessions, groupByMonth, isFiltering, KINDS, kindSummary, sessionName, SKILLS, skillsIn,
   type FileSummary, type Filter,
 } from '../../lib/view.ts';
 
@@ -20,36 +20,45 @@ const NO_FILTER: Filter = { query: '', skill: '', kind: '' };
 
 export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
   const [filter, setFilter] = useState(NO_FILTER);
+  const [open, setOpen] = useState(false);
   const filtering = isFiltering(filter);
   const shown = filtering ? filterSessions(sessions, filter) : sessions;
   const fileTotal = shown.reduce((n, s) => n + s.files.length, 0);
+  const active = (filter.skill ? 1 : 0) + (filter.kind ? 1 : 0);
 
   return (
     <>
-      <section className="filters" aria-labelledby="filters">
-        <h2 id="filters">{text.filters}</h2>
-        <label htmlFor="query">{text.searchLabel}</label>
-        <input id="query" type="search" autoComplete="off" value={filter.query}
-          onChange={(e) => setFilter({ ...filter, query: e.target.value })} />
-
-        <div role="group" aria-labelledby="skill-label">
-          <p className="label" id="skill-label">{text.skillLabel}</p>
-          <div className="labels">
-            {(['', ...SKILLS] as const).map((s) => (
-              <button key={s} type="button" className="chip" aria-pressed={filter.skill === s}
-                onClick={() => setFilter({ ...filter, skill: s })}>
-                {s ? text.skill[s] : text.all}
-              </button>
-            ))}
-          </div>
+      <section className="filters" aria-label={text.filters}>
+        <div className="search-row">
+          <label className="visually-hidden" htmlFor="query">{text.searchLabel}</label>
+          <input id="query" type="search" autoComplete="off" placeholder={text.searchLabel} value={filter.query}
+            onChange={(e) => setFilter({ ...filter, query: e.target.value })} />
+          <button type="button" className={active ? 'button active' : 'button'} aria-expanded={open}
+            aria-controls="filter-panel" onClick={() => setOpen(!open)}>
+            {text.filterButton(active)}
+          </button>
         </div>
 
-        <label htmlFor="kind">{text.typeLabel}</label>
-        <select id="kind" value={filter.kind}
-          onChange={(e) => setFilter({ ...filter, kind: e.target.value as Kind | '' })}>
-          <option value="">{text.all}</option>
-          {KINDS.map((k) => <option key={k} value={k}>{text.kind[k]}</option>)}
-        </select>
+        <div id="filter-panel" className="filter-panel" hidden={!open}>
+          <div role="group" aria-labelledby="skill-label">
+            <p className="label" id="skill-label">{text.skillLabel}</p>
+            <div className="labels">
+              {(['', ...SKILLS] as const).map((s) => (
+                <button key={s} type="button" className="chip" aria-pressed={filter.skill === s}
+                  onClick={() => setFilter({ ...filter, skill: s })}>
+                  {s ? text.skill[s] : text.all}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <label htmlFor="kind">{text.typeLabel}</label>
+          <select id="kind" value={filter.kind}
+            onChange={(e) => setFilter({ ...filter, kind: e.target.value as Kind | '' })}>
+            <option value="">{text.all}</option>
+            {KINDS.map((k) => <option key={k} value={k}>{text.kind[k]}</option>)}
+          </select>
+        </div>
 
         <p className="result" role="status">
           {filtering && (shown.length ? text.found(fileTotal, shown.length) : text.noMatch)}
@@ -69,14 +78,22 @@ export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
                 {m.sessions.map((s) => (
                   <li key={s.date}>
                     <a className="card" href={s.href}>
-                      <span className="card-name">{sessionName(s.date)}</span>
-                      <span className="labels">
-                        <span className="muted">{text.fileCount(s.files.length)}</span>
-                        {skillsIn(s.files).map((k) => <span key={k} className="skill">{text.skill[k]}</span>)}
+                      <span className="date-tile" aria-hidden="true">
+                        <span className="day">{s.date.slice(8)}</span>
+                        <span className="month">{text.monthShort(s.date.slice(5, 7))}</span>
                       </span>
-                      {filtering
-                        ? s.files.map((f) => <span key={f.id} className="name">{f.name}</span>)
-                        : s.title && <span className="name">{s.title}</span>}
+                      <span className="card-body">
+                        <span className="card-name">{sessionName(s.date)}</span>
+                        <span className="muted">{kindSummary(s.files)}</span>
+                        {filtering
+                          ? s.files.map((f) => <span key={f.id} className="name">{f.name}</span>)
+                          : s.title && <span className="name">{s.title}</span>}
+                        {skillsIn(s.files).length > 0 && (
+                          <span className="labels">
+                            {skillsIn(s.files).map((k) => <span key={k} className="skill">{text.skill[k]}</span>)}
+                          </span>
+                        )}
+                      </span>
                     </a>
                   </li>
                 ))}

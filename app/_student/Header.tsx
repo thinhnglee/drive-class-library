@@ -1,0 +1,21 @@
+import { text } from '../../lib/text.ts';
+
+// Product name and class name. The class name is the page heading on the class page only.
+export default function Header({ name, heading = false }: { name: string; heading?: boolean }) {
+  const Name = heading ? 'h1' : 'p';
+  return (
+    <header className="top">
+      <div className="top-inner">
+        <svg className="logo" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="10" fill="currentColor" />
+          <path d="M20 14c-3-2-6-3-10-3v15c4 0 7 1 10 3 3-2 6-3 10-3V11c-4 0-7 1-10 3zm0 0v15"
+            fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+        <div>
+          <p className="product">{text.appName}</p>
+          <Name className="class-name">{name}</Name>
+        </div>
+      </div>
+    </header>
+  );
+}

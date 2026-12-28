@@ -19,6 +19,15 @@ const kind: Record<Kind, string> = {
   other: 'Loại khác',
 };
 
+// In a count, as in '2 bài nghe · 1 PDF'
+const kindCount: Record<Kind, string> = {
+  doc: 'ghi chú',
+  audio: 'bài nghe',
+  pdf: 'PDF',
+  image: 'ảnh',
+  other: 'tài liệu khác',
+};
+
 const errorHelp: Record<DriveErrorKind, string> = {
   not_found: 'Không tìm thấy thư mục của lớp. Hãy kiểm tra lại đường link hoặc báo giảng viên.',
   forbidden: 'Thư mục của lớp chưa mở được. Hãy báo giảng viên.',
@@ -36,7 +45,9 @@ export const text = {
   weekdays: ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'],
   session: (dayMonth: string) => `Buổi ${dayMonth}`,
   month: (monthYear: string) => `Tháng ${monthYear}`,
+  monthShort: (month: string) => `Th ${month}`,
   fileCount: (n: number) => `${n} tài liệu`,
+  kindCount: (n: number, k: Kind) => `${n} ${kindCount[k]}`,
 
   latest: 'Buổi mới nhất',
   openSession: 'Mở buổi học',
@@ -45,7 +56,8 @@ export const text = {
   notes: 'Ghi chú buổi học',
 
   filters: 'Tìm tài liệu',
-  searchLabel: 'Tên tài liệu',
+  searchLabel: 'Tìm theo tên tài liệu',
+  filterButton: (active: number) => (active ? `Lọc (${active})` : 'Lọc'),
   skillLabel: 'Kỹ năng',
   typeLabel: 'Loại tài liệu',
   all: 'Tất cả',

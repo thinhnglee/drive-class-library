@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { groupSessions, type DriveFile } from '../lib/parse.ts';
 import {
-  fileSize, filterSessions, fullDate, groupByMonth, isFiltering, isIsoDate,
+  fileSize, filterSessions, fullDate, groupByMonth, isFiltering, isIsoDate, kindSummary,
   pagePath, searchKey, sessionName, sessionSections, skillsIn, type Filter,
 } from '../lib/view.ts';
 
@@ -77,6 +77,12 @@ test('session sections: notes first, then skills, then the rest', () => {
     ['Tài liệu khác', ['4']],
   ]);
   assert.deepEqual(skillsIn(s.files), ['Listening', 'Reading', 'Writing']);
+});
+
+test('kind summary counts each type once, in fixed order', () => {
+  assert.equal(kindSummary(sessions[0].files), '1 ghi chú · 1 bài nghe · 2 PDF');
+  assert.equal(kindSummary(sessions[2].files), '1 ảnh');
+  assert.equal(kindSummary([]), '');
 });
 
 test('page links carry the resource key', () => {
