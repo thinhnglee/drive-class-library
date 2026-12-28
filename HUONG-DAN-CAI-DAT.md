@@ -329,15 +329,41 @@ File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu 
 
 **Khi lớp kết thúc:** đổi thư mục lớp về **Bị hạn chế**. Link của lớp đó sẽ ngừng hoạt động.
 
+**Các trang và cách bật, tắt**
+
+Chỉ nên mở những trang đang cần. Trang đã tắt sẽ hiện "Không tìm thấy trang".
+
+| Trang | Ai dùng | Mặc định | Cách bật hoặc tắt |
+|---|---|---|---|
+| `/` (trang chủ) | Mọi người | Bật | Luôn bật. Trang này chỉ nhắc học viên mở link lớp |
+| `/k/...` (trang lớp và từng buổi học) | Học viên có link | Bật | Tắt một lớp: đổi thư mục lớp về **Bị hạn chế**. Bật lại: chia sẻ như Phần 1 |
+| `/new` (tạo link) | Giảng viên | Bật nếu có `TEACHER_PIN` | Tắt: xóa `TEACHER_PIN` trên Vercel, rồi **Redeploy**. Bật lại: thêm `TEACHER_PIN`, rồi **Redeploy** |
+| `/preview/...` và `/debug/...` (kiểm tra) | Người phát triển | Tắt | Chỉ bật trên máy tính cá nhân, bằng `DEBUG_PAGE=1` trong file `.env.local`. Không bao giờ thêm `DEBUG_PAGE` trên Vercel |
+
+Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt động.
+
+1. Kiểm tra bạn đã lưu `TEACHER_PIN` ở chỗ an toàn.
+   Bạn sẽ thấy: mã PIN trong chỗ lưu của bạn.
+2. Trên Vercel, mở danh sách biến theo bước 1 và 2 của mục "Sửa một biến trên Vercel" ở Phần 7.
+   Bạn sẽ thấy: `TEACHER_PIN` trong danh sách.
+3. Ở dòng `TEACHER_PIN`, bấm dấu ba chấm, chọn xóa (**Remove** hoặc **Delete**), rồi xác nhận.
+   Bạn sẽ thấy: `TEACHER_PIN` không còn trong danh sách.
+4. Làm bước 4 và 5 của mục "Sửa một biến trên Vercel" để chạy lại trang web.
+   Bạn sẽ thấy: bản mới chạy xong.
+5. Mở `/new`.
+   Bạn sẽ thấy: "Không tìm thấy trang".
+
 **Xong khi**
 
 - [ ] File mới hiện đúng ngày và đúng kỹ năng trên trang lớp.
+- [ ] Trên Vercel không có biến `DEBUG_PAGE`.
+- [ ] Nếu không cần tạo link, `/new` hiện "Không tìm thấy trang".
 
 ## Phần 7. Lỗi thường gặp
 
 | Bạn thấy | Cách xử lý |
 |---|---|
-| Mở `/new` hiện "Không tìm thấy trang" | Thiếu `TEACHER_PIN`. Thêm biến theo mục "Sửa một biến trên Vercel" |
+| Mở `/new` hiện "Không tìm thấy trang" | Trang đang tắt vì không có `TEACHER_PIN`. Muốn bật, hãy thêm biến theo mục "Sửa một biến trên Vercel" |
 | "Trang này đang tắt vì TEACHER_PIN quá ngắn" | Tạo PIN mới có ít nhất 12 ký tự ngẫu nhiên theo Phần 3, rồi sửa biến trên Vercel |
 | "Mã PIN không đúng" | Nhập lại. Sau mỗi lần sai, trang chờ khoảng 1 giây. Chú ý chữ hoa, chữ thường và dấu cách thừa |
 | "Ứng dụng chưa được cài đặt xong" | Thiếu `GOOGLE_API_KEY`, hoặc `LINK_SECRET` ngắn hơn 32 ký tự |

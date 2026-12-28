@@ -21,6 +21,15 @@ The rest of this file is for developers. This is a read-only Next.js app. It sho
 | `/new` | Link maker for the teacher. Needs `TEACHER_PIN`, at least 12 random characters. If it is shorter, the page stays off. Also checks Drive sharing and shows problems as yellow warnings |
 | `/preview/<folderId>`, `/debug/<folderId>` | Check pages for developers. They work only with `DEBUG_PAGE=1` |
 
+Keep only the pages you need open. A page that is off returns 404.
+
+| Page | Who uses it | On by default | How to turn it on or off |
+|---|---|---|---|
+| `/` | Everyone | Yes | Always on. It shows no class data |
+| `/k/...` | Students with a link | Yes | To close one class, stop sharing its Drive folder. To open it, share the folder again |
+| `/new` | Teacher | Only if `TEACHER_PIN` is set | To close it, remove `TEACHER_PIN` on Vercel and redeploy. Links already sent still work. To open it, add `TEACHER_PIN` and redeploy |
+| `/preview/...`, `/debug/...` | Developers | No | Set `DEBUG_PAGE=1` in `.env.local` on your own computer. Never set it on Vercel |
+
 ## Run
 
 You need Node 22.18 or newer.
@@ -29,7 +38,7 @@ You need Node 22.18 or newer.
    You should see: packages added, with no errors.
 2. Run `npm test`. This needs no Google key.
    You should see: `fail 0`.
-3. Copy `env.example` to `.env.local` and fill in the values. Never commit this file. Set `DEBUG_PAGE=1` only to use the check pages.
+3. Copy `env.example` to `.env.local` and fill in the values. Never commit this file. Set `DEBUG_PAGE=1` only to use the check pages, and never on Vercel.
    You should see: `git status` does not list `.env.local`.
 4. Run `npm run dev`.
    You should see: `Ready` and the address `http://localhost:3000`.
