@@ -45,3 +45,7 @@ Then open `http://localhost:3000/debug/<folderId>` or `http://localhost:3000/pre
 - Caching: none. Drive is read fresh on every page load, so a new upload shows on the next reload.
 
 Variables for Vercel are listed in `env.example`.
+
+## License
+
+[MIT](LICENSE)
