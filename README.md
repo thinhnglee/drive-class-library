@@ -11,16 +11,43 @@ Hãy đọc hướng dẫn trước khi bấm nút. Bạn cần chuẩn bị `GO
 
 The rest of this file is for developers. This is a read-only Next.js app. It shows a class's Google Drive folder as a list of sessions. All data stays in Google Drive.
 
-## Status
+## Pages
 
-- Phase 1 (done): file name rules, `lib/parse.ts`.
-- Phase 2 (done): reading Drive, `lib/drive.ts`, plus a check page at `/debug/<folderId>`.
-- Phase 3 (done): student pages, class and session, in `app/_student`. The class page has the latest session, a search box with a "Lọc" button (skill and file type), and session rows with a date tile and file counts. Check route: `/preview/<folderId>` and `/preview/<folderId>/<YYYY-MM-DD>`. All wording is in `lib/text.ts`; grouping and filtering are in `lib/view.ts`.
-- Phase 4 (done): signed student links `/k/<folderId>/<sig>` and the link maker at `/new`, which also checks Drive sharing and shows problems as yellow warnings. The home page only tells students to open their class link.
+| Address | What it shows |
+|---|---|
+| `/` | Tells students to open their class link |
+| `/k/<folderId>/<sig>` | Class page for students: latest session, search box, "Lọc" button (category and file type), session list |
+| `/k/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
+| `/new` | Link maker for the teacher. Needs the PIN. Also checks Drive sharing and shows problems as yellow warnings |
+| `/preview/<folderId>`, `/debug/<folderId>` | Check pages for developers. They work only with `DEBUG_PAGE=1` |
+
+## Run
+
+You need Node 22.18 or newer.
+
+1. Run `npm install`.
+   You should see: packages added, with no errors.
+2. Run `npm test`. This needs no Google key.
+   You should see: `fail 0`.
+3. Copy `env.example` to `.env.local` and fill in the values. Never commit this file. Set `DEBUG_PAGE=1` only to use the check pages.
+   You should see: `git status` does not list `.env.local`.
+4. Run `npm run dev`.
+   You should see: `Ready` and the address `http://localhost:3000`.
+5. Open `http://localhost:3000/preview/<folderId>` with the ID of a shared class folder. If the share link has `resourcekey=...`, add `?rk=<that value>`.
+   You should see: the class page.
+6. Remove `DEBUG_PAGE` when you finish, then restart the app.
+   You should see: `/preview` and `/debug` return 404.
+
+**Done when:** the tests pass, the class page opens, and the check pages are off again.
 
 ## Customize
 
-Edit `config.json`. A missing or wrong field uses its default, and the build log names it. If the file is missing or broken, all defaults are used.
+1. Edit `config.json`. Use the table below.
+   You should see: valid JSON, with quotes and commas in place.
+2. Run `npm test`.
+   You should see: `fail 0`. If a field is wrong, the test "the config.json in the project is valid" names it.
+3. Restart `npm run dev`, or commit the change to `main` to redeploy on Vercel.
+   You should see: your change on the site. Vercel needs a few minutes.
 
 | Field | What it sets | Rules |
 |---|---|---|
@@ -35,26 +62,11 @@ Edit `config.json`. A missing or wrong field uses its default, and the build log
 | `footer` | Last line of the footer | Up to 200 characters |
 | `features` | `latest`, `search`, `filter`, `download` | `true` or `false` |
 
-- To redeploy, commit the change to `main`. Vercel then builds a new version. On your computer, restart `npm run dev`.
+- A missing or wrong field uses its default, and the build log names it. If the file is missing or broken, all defaults are used.
 - Everything in `config.json` is public. Never put a secret in it. `GOOGLE_API_KEY`, `LINK_SECRET`, `TEACHER_PIN` and `DEBUG_PAGE` stay in environment variables. The app ignores them in this file, but they would still be in the Git history.
 - `"download": false` only hides the button. Students can still download from Google Drive.
 
-## Run
-
-Needs Node 22.18 or newer (it runs the TypeScript tests directly).
-
-    npm install
-    npm test          # no Google key needed
-    npm run dev
-
-To check a real folder, set these in `.env.local` (never commit it):
-
-    GOOGLE_API_KEY=...
-    LINK_SECRET=...   # at least 32 random characters
-    TEACHER_PIN=...
-    DEBUG_PAGE=1
-
-Then open `http://localhost:3000/debug/<folderId>` or `http://localhost:3000/preview/<folderId>`. If the share link has `resourcekey=...`, add `?rk=<that value>`. Remove `DEBUG_PAGE` when you finish. Without it, these pages return 404.
+**Done when:** the site shows your change, the build log has no `config.json` warning, and an old class link still opens.
 
 ## Rules
 
@@ -66,6 +78,41 @@ Then open `http://localhost:3000/debug/<folderId>` or `http://localhost:3000/pre
 - Caching: none. Drive is read fresh on every page load, so a new upload shows on the next reload.
 
 Variables for Vercel are listed in `env.example`.
+
+## For AI coding agents
+
+**Project map**
+
+| Path | What is there |
+|---|---|
+| `lib/text.ts` | All words on the pages, in Vietnamese and English |
+| `config.json`, `lib/config.ts` | Settings, and the code that checks them |
+| `next.config.ts` | Reads `config.json` at build time and passes the checked values to the app |
+| `lib/drive.ts` | Google Drive API calls |
+| `lib/parse.ts` | Dates, file types and categories from file names |
+| `lib/view.ts` | Grouping, search and filters |
+| `lib/sign.ts`, `lib/check.ts` | Signed links and the PIN, and the sharing checks for `/new` |
+| `app/` | Pages. Shared parts and `student.css` are in `app/_student/` |
+| `tests/` | Tests for `lib/`. They use made-up data and no network |
+
+**Commands**
+
+- `npm test`: must show `fail 0`.
+- `npm run build`: must finish with no error and no `config.json` warning.
+- `npm run dev`: local app at `http://localhost:3000`.
+
+**Rules**
+
+1. Never read, print or copy `.env.local`. To test, set made-up values in environment variables.
+2. Keep secrets in environment variables only. Never put them in code, `config.json`, tests, logs or commits.
+3. Keep the MVP scope. Do not add an admin page, a database, a new service or a new library.
+4. Do not change signing, the PIN check or the sharing checks unless the task asks for it.
+5. Put all page text in `lib/text.ts`, in both languages. Use short, simple sentences and proper capitals. Write Vietnamese with full marks.
+6. Keep the pages usable at 360 px. Tap targets are at least 44 px and text contrast is at least 4.5:1.
+7. Use made-up names, files and folder IDs in tests and docs.
+8. If you change words on a page, update the guides that quote them.
+
+**Done when:** `npm test` and `npm run build` pass, the guides match the app, and `git status` shows only the files you meant to change.
 
 ## License
 
