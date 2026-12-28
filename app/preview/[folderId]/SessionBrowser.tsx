@@ -1,0 +1,89 @@
+'use client';
+// The only browser code: search box, skill chips and type filter over the session list.
+
+import { useState } from 'react';
+import type { Kind } from '../../../lib/parse.ts';
+import { text } from '../../../lib/text.ts';
+import {
+  filterSessions, groupByMonth, isFiltering, KINDS, sessionName, SKILLS, skillsIn,
+  type FileSummary, type Filter,
+} from '../../../lib/view.ts';
+
+interface Item {
+  date: string;
+  title?: string;
+  href: string;
+  files: FileSummary[];
+}
+
+const NO_FILTER: Filter = { query: '', skill: '', kind: '' };
+
+export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
+  const [filter, setFilter] = useState(NO_FILTER);
+  const filtering = isFiltering(filter);
+  const shown = filtering ? filterSessions(sessions, filter) : sessions;
+  const fileTotal = shown.reduce((n, s) => n + s.files.length, 0);
+
+  return (
+    <>
+      <section className="filters" aria-labelledby="filters">
+        <h2 id="filters">{text.filters}</h2>
+        <label htmlFor="query">{text.searchLabel}</label>
+        <input id="query" type="search" autoComplete="off" value={filter.query}
+          onChange={(e) => setFilter({ ...filter, query: e.target.value })} />
+
+        <div role="group" aria-labelledby="skill-label">
+          <p className="label" id="skill-label">{text.skillLabel}</p>
+          <div className="chips">
+            {(['', ...SKILLS] as const).map((s) => (
+              <button key={s} type="button" className="chip" aria-pressed={filter.skill === s}
+                onClick={() => setFilter({ ...filter, skill: s })}>
+                {s ? text.skill[s] : text.all}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <label htmlFor="kind">{text.typeLabel}</label>
+        <select id="kind" value={filter.kind}
+          onChange={(e) => setFilter({ ...filter, kind: e.target.value as Kind | '' })}>
+          <option value="">{text.all}</option>
+          {KINDS.map((k) => <option key={k} value={k}>{text.kind[k]}</option>)}
+        </select>
+
+        <p className="result" role="status">
+          {filtering && (shown.length ? text.found(fileTotal, shown.length) : text.noMatch)}
+        </p>
+        {filtering && (
+          <button type="button" className="button" onClick={() => setFilter(NO_FILTER)}>{text.clearFilters}</button>
+        )}
+      </section>
+
+      {shown.length > 0 && (
+        <section aria-labelledby="sessions">
+          <h2 id="sessions">{text.allSessions}</h2>
+          {groupByMonth(shown).map((m) => (
+            <section key={m.month} aria-labelledby={`m-${m.month}`}>
+              <h3 id={`m-${m.month}`}>{m.label}</h3>
+              <ul className="cards">
+                {m.sessions.map((s) => (
+                  <li key={s.date}>
+                    <a className="card" href={s.href}>
+                      <span className="card-name">{sessionName(s.date)}</span>
+                      <span className="muted">
+                        {[text.fileCount(s.files.length), ...skillsIn(s.files).map((k) => text.skill[k])].join(' · ')}
+                      </span>
+                      {filtering
+                        ? s.files.map((f) => <span key={f.id} className="name">{f.name}</span>)
+                        : s.title && <span className="name">{s.title}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </section>
+      )}
+    </>
+  );
+}

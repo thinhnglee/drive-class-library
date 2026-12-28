@@ -5,14 +5,16 @@ A read-only Next.js app that shows a class's Google Drive folder as a list of se
 ## Status
 
 - Phase 1 (done): file name rules, `lib/parse.ts`.
-- Phase 2 (code done, not yet tried on a real folder): reading Drive, `lib/drive.ts`, plus a check page at `/debug/<folderId>`.
+- Phase 2 (done): reading Drive, `lib/drive.ts`, plus a check page at `/debug/<folderId>`.
+- Phase 3 (done): student pages at the temporary route `/preview/<folderId>` (class) and `/preview/<folderId>/<YYYY-MM-DD>` (session). All wording is in `lib/text.ts`; grouping and filtering are in `lib/view.ts`.
+- Phase 4 (next): signed links in place of `/preview`.
 
 ## Run
 
 Needs Node 22.18 or newer (it runs the TypeScript tests directly).
 
     npm install
-    npm test          # 32 tests, no Google key needed
+    npm test          # no Google key needed
     npm run dev
 
 To check a real folder, set these in `.env.local` (never commit it):
@@ -20,7 +22,7 @@ To check a real folder, set these in `.env.local` (never commit it):
     GOOGLE_API_KEY=...
     DEBUG_PAGE=1
 
-Then open `http://localhost:3000/debug/<folderId>`. If the share link has `resourcekey=...`, add `?rk=<that value>`. Remove `DEBUG_PAGE` afterwards; without it the page returns 404.
+Then open `http://localhost:3000/debug/<folderId>` or `http://localhost:3000/preview/<folderId>`. If the share link has `resourcekey=...`, add `?rk=<that value>`. Remove `DEBUG_PAGE` afterwards; without it these pages return 404.
 
 ## Rules
 

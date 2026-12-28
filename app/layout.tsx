@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
+import { text } from '../lib/text.ts';
 
 export const metadata = {
-  title: 'Thư viện lớp IELTS',
+  title: text.appName,
   robots: { index: false, follow: false },
 };
 
