@@ -20,7 +20,9 @@ export default async function ClassScreen({ base, folderId, searchParams }: {
   }
   const latest = data.sessions[0];
   if (!latest) {
-    return <Message title={text.emptyTitle} help={text.emptyHelp} href={self} action={text.retry} />;
+    return (
+      <Message name={data.name} title={text.emptyTitle} help={text.emptyHelp} href={self} action={text.retry} />
+    );
   }
 
   // Only what the filter needs goes to the browser.

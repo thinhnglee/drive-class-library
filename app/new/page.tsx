@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { text } from '../../lib/text.ts';
+import Header from '../_student/Header.tsx';
 import Shell from '../_student/Shell.tsx';
 import MakerForm from './MakerForm.tsx';
 
@@ -10,6 +11,7 @@ export default function NewLinkPage() {
   if (!process.env.TEACHER_PIN) notFound();
   return (
     <Shell>
+      <Header />
       <main>
         <h1>{text.maker.title}</h1>
         <p>{text.maker.help}</p>

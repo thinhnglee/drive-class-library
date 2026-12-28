@@ -1,9 +1,13 @@
 import { text } from '../../lib/text.ts';
+import Header from '../_student/Header.tsx';
 
 export default function Loading() {
   return (
-    <main className="message">
-      <p role="status">{text.loading}</p>
-    </main>
+    <>
+      <Header />
+      <main className="message">
+        <p role="status">{text.loading}</p>
+      </main>
+    </>
   );
 }

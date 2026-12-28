@@ -14,6 +14,8 @@ body { margin: 0; }
   --accent: #0969da;
   --accent-dark: #0550ae;
   --accent-subtle: #eaf4ff;
+  --warning: #9a6700;
+  --warning-subtle: #fff8e5;
 
   display: flow-root;
   box-sizing: border-box;
@@ -44,7 +46,7 @@ body { margin: 0; }
 
 /* Header: a white bar across the page, its content in line with the page below */
 .library .top { margin: 0 -16px; padding: 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
-.library .top-inner { display: flex; align-items: center; gap: 16px; max-width: 672px; margin: 0 auto; }
+.library .top-inner { display: flex; align-items: center; gap: 16px; max-width: 672px; min-height: 48px; margin: 0 auto; }
 .library .logo { flex: none; color: var(--accent); }
 .library .product { color: var(--muted); font-size: 14px; line-height: 20px; }
 .library .class-name { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; overflow-wrap: anywhere; }
@@ -66,7 +68,7 @@ body { margin: 0; }
 .library .back:hover { text-decoration: underline; }
 
 /* White panels */
-.library .cards, .library .notice, .library .message, .library .filter-panel {
+.library .cards, .library .notice, .library .message, .library .filter-panel, .library .panel {
   border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
 }
 
@@ -126,20 +128,23 @@ body { margin: 0; }
 .library .search-row input { flex: 1; min-width: 0; }
 .library .search-row .button { flex: none; }
 .library .filter-panel { margin-top: 8px; padding: 16px; }
-.library .filter-panel .label { margin-top: 0; }
+.library .filter-panel .label, .library .panel > label:first-of-type { margin-top: 0; }
+.library .panel { margin-top: 16px; padding: 16px; }
 .library .result:not(:empty) { margin: 16px 0 8px; }
 .library form .button { width: 100%; margin-top: 24px; }
-.library #link + .button { width: 100%; margin: 8px 0; }
+.library #link + .button { width: 100%; margin-top: 8px; }
+.library .panel [role="status"]:not(:empty) { margin-top: 8px; }
 
 /* Messages: results in the link maker, and whole-page empty and error states */
 .library .notice { margin-top: 16px; padding: 16px; }
-.library .notice.strong { border-color: var(--accent); background: var(--accent-subtle); }
+.library .notice.warning { border-color: var(--warning); background: var(--warning-subtle); }
 .library main.message { margin-top: 24px; padding: 32px 16px; text-align: center; }
 .library .message .button { margin-top: 24px; }
 
 @media (min-width: 640px) {
   .library main { padding-top: 32px; }
-  .library .latest { padding: 24px; }
+  .library .latest, .library .panel { padding: 24px; }
+  .library .notice { padding: 16px 24px; }
   .library .latest .button { width: auto; padding: 8px 32px; }
   .library .actions .button { flex: 0 0 128px; }
 }

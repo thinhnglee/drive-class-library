@@ -1,7 +1,8 @@
 import { text } from '../../lib/text.ts';
 
-// Product name and class name. The class name is the page heading on the class page only.
-export default function Header({ name, heading = false }: { name: string; heading?: boolean }) {
+// Product name, and the class name where it is known. The class name is the page heading
+// on the class page only.
+export default function Header({ name, heading = false }: { name?: string; heading?: boolean }) {
   const Name = heading ? 'h1' : 'p';
   return (
     <header className="top">
@@ -12,8 +13,8 @@ export default function Header({ name, heading = false }: { name: string; headin
             fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
         </svg>
         <div>
-          <p className="product">{text.appName}</p>
-          <Name className="class-name">{name}</Name>
+          <p className={name ? 'product' : 'class-name'}>{text.appName}</p>
+          {name && <Name className="class-name">{name}</Name>}
         </div>
       </div>
     </header>

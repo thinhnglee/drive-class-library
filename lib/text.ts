@@ -38,6 +38,7 @@ const errorHelp: Record<DriveErrorKind, string> = {
 
 export const text = {
   appName: 'Thư viện lớp IELTS',
+  homeTitle: 'Mở lớp của bạn',
   homeHelp: 'Hãy mở đường link lớp học mà giảng viên đã gửi trong nhóm Zalo.',
 
   skill,

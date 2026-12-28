@@ -22,12 +22,12 @@ function LinkBox({ path }: { path: string }) {
   }
 
   return (
-    <>
+    <div className="panel">
       <label htmlFor="link">{t.linkLabel}</label>
       <input id="link" ref={box} readOnly value={url} onFocus={(e) => e.target.select()} />
       <button type="button" className="button primary" onClick={copy}>{t.copy}</button>
       <p role="status">{message}</p>
-    </>
+    </div>
   );
 }
 
@@ -40,7 +40,7 @@ export default function MakerForm() {
 
   return (
     <>
-      <form action={action}>
+      <form className="panel" action={action}>
         <label htmlFor="class">{t.classLabel}</label>
         <input id="class" name="class" required autoComplete="off" value={folder}
           onChange={(e) => setFolder(e.target.value)} />
@@ -60,18 +60,18 @@ export default function MakerForm() {
       </form>
 
       <div role="status">
-        {!pending && result?.problem && <p className="notice">{t[result.problem]}</p>}
+        {!pending && result?.problem && <p className="notice warning">{t[result.problem]}</p>}
         {!pending && result && !result.problem && (
           <>
             {result.root && (
-              <p className={result.root === 'public' ? 'notice strong' : 'notice'}>{t.root[result.root]}</p>
+              <p className={result.root === 'locked' ? 'notice' : 'notice warning'}>{t.root[result.root]}</p>
             )}
             {result.folder.status === 'ok' ? (
               <p className="notice">
                 <span className="strong name">{result.folder.name}</span> · {text.fileCount(result.folder.fileCount)}
               </p>
             ) : (
-              <p className="notice">{t.classProblem[result.folder.status]}</p>
+              <p className="notice warning">{t.classProblem[result.folder.status]}</p>
             )}
           </>
         )}

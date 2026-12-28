@@ -49,7 +49,10 @@ export default async function SessionScreen({ base, folderId, date, searchParams
   }
   const session = data.sessions.find((s) => s.date === date);
   if (!session) {
-    return <Message title={text.noSessionTitle} help={text.noSessionHelp} href={classHref} action={text.backToClass} />;
+    return (
+      <Message name={data.name} title={text.noSessionTitle} help={text.noSessionHelp}
+        href={classHref} action={text.backToClass} />
+    );
   }
 
   return (
