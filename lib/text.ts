@@ -67,6 +67,9 @@ export const text = {
   noSessionTitle: 'Không có tài liệu cho buổi này',
   noSessionHelp: 'Hãy chọn một buổi khác ở trang lớp.',
 
+  notFoundTitle: 'Không tìm thấy trang',
+  notFoundHelp: 'Đường link không đúng hoặc đã thay đổi. Hãy mở lại link giảng viên đã gửi trong nhóm Zalo.',
+
   // Link maker, for the teacher
   maker: {
     title: 'Tạo link cho lớp',

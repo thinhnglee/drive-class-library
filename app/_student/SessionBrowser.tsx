@@ -34,7 +34,7 @@ export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
 
         <div role="group" aria-labelledby="skill-label">
           <p className="label" id="skill-label">{text.skillLabel}</p>
-          <div className="chips">
+          <div className="labels">
             {(['', ...SKILLS] as const).map((s) => (
               <button key={s} type="button" className="chip" aria-pressed={filter.skill === s}
                 onClick={() => setFilter({ ...filter, skill: s })}>
@@ -70,8 +70,9 @@ export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
                   <li key={s.date}>
                     <a className="card" href={s.href}>
                       <span className="card-name">{sessionName(s.date)}</span>
-                      <span className="muted">
-                        {[text.fileCount(s.files.length), ...skillsIn(s.files).map((k) => text.skill[k])].join(' · ')}
+                      <span className="labels">
+                        <span className="muted">{text.fileCount(s.files.length)}</span>
+                        {skillsIn(s.files).map((k) => <span key={k} className="skill">{text.skill[k]}</span>)}
                       </span>
                       {filtering
                         ? s.files.map((f) => <span key={f.id} className="name">{f.name}</span>)

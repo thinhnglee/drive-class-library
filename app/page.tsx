@@ -1,10 +1,7 @@
 import { text } from '../lib/text.ts';
+import Message from './_student/Message.tsx';
+import Shell from './_student/Shell.tsx';
 
 export default function Home() {
-  return (
-    <main>
-      <h1>{text.appName}</h1>
-      <p>{text.homeHelp}</p>
-    </main>
-  );
+  return <Shell><Message title={text.appName} help={text.homeHelp} /></Shell>;
 }
