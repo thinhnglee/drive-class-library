@@ -112,8 +112,8 @@ test('a bad folder id is refused before any request', async () => {
 });
 
 test('getFolder returns the name and refuses a file', async () => {
-  const a = fakeFetch([{ body: { id: FOLDER, name: 'IELTS 6.5 Tối 2-4-6', mimeType: 'application/vnd.google-apps.folder' } }]);
-  assert.deepEqual(await getFolder(FOLDER, { apiKey: KEY, fetch: a.fetch }), { id: FOLDER, name: 'IELTS 6.5 Tối 2-4-6' });
+  const a = fakeFetch([{ body: { id: FOLDER, name: 'Lớp mẫu 1.0 - Tối', mimeType: 'application/vnd.google-apps.folder' } }]);
+  assert.deepEqual(await getFolder(FOLDER, { apiKey: KEY, fetch: a.fetch }), { id: FOLDER, name: 'Lớp mẫu 1.0 - Tối' });
   const b = fakeFetch([{ body: { id: FOLDER, name: 'a.pdf', mimeType: 'application/pdf' } }]);
   await assert.rejects(getFolder(FOLDER, { apiKey: KEY, fetch: b.fetch }), { kind: 'bad_request' });
 });

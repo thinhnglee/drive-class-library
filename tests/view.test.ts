@@ -12,39 +12,39 @@ const f = (id: string, name: string, mimeType: string, day: string): DriveFile =
   ({ id, name, mimeType, createdTime: `${day}T05:00:00Z` });
 
 const sessions = groupSessions([
-  f('1', 'L - Bài nghe Đà Lạt.mp3', 'audio/mpeg', '2026-12-21'),
-  f('2', 'R - Passage 2.pdf', PDF, '2026-12-21'),
-  f('3', 'W - Task 1', DOC, '2026-12-21'),
-  f('4', 'Từ vựng.pdf', PDF, '2026-12-21'),
-  f('5', '81.mp3', 'audio/mpeg', '2026-12-18'),
-  f('6', 'S - Part 1.jpg', 'image/jpeg', '2026-11-30'),
+  f('1', 'L - Bài nghe Đà Lạt.mp3', 'audio/mpeg', '2026-11-18'),
+  f('2', 'R - Passage 2.pdf', PDF, '2026-11-18'),
+  f('3', 'W - Task 1', DOC, '2026-11-18'),
+  f('4', 'Từ vựng.pdf', PDF, '2026-11-18'),
+  f('5', '12.mp3', 'audio/mpeg', '2026-11-13'),
+  f('6', 'S - Part 1.jpg', 'image/jpeg', '2026-10-31'),
 ]);
 const none: Filter = { query: '', skill: '', kind: '' };
 const ids = (filter: Partial<Filter>) =>
   filterSessions(sessions, { ...none, ...filter }).map((s) => s.files.map((x) => x.id));
 
 test('session name and full date', () => {
-  assert.equal(sessionName('2026-12-21'), 'Buổi 21/12');
-  assert.equal(fullDate('2026-12-21'), 'Thứ Hai, 21/12/2026');
-  assert.equal(fullDate('2026-12-27'), 'Chủ Nhật, 27/12/2026');
+  assert.equal(sessionName('2026-11-18'), 'Buổi 18/11');
+  assert.equal(fullDate('2026-11-18'), 'Thứ Tư, 18/11/2026');
+  assert.equal(fullDate('2026-11-22'), 'Chủ Nhật, 22/11/2026');
 });
 
 test('isIsoDate accepts only real YYYY-MM-DD dates', () => {
-  assert.ok(isIsoDate('2026-12-21'));
-  for (const bad of ['2026-02-31', '2026-13-01', '21-12-2026', '2026-12-21x', '']) assert.ok(!isIsoDate(bad), bad);
+  assert.ok(isIsoDate('2026-11-18'));
+  for (const bad of ['2026-02-31', '2026-13-01', '18-11-2026', '2026-11-18x', '']) assert.ok(!isIsoDate(bad), bad);
 });
 
 test('file sizes', () => {
-  assert.equal(fileSize('5022572'), '4,8 MB');
-  assert.equal(fileSize('454470'), '444 KB');
+  assert.equal(fileSize('3250000'), '3,1 MB');
+  assert.equal(fileSize('300700'), '294 KB');
   assert.equal(fileSize('10'), '1 KB');
   assert.equal(fileSize(undefined), undefined);
 });
 
 test('months keep newest-first order', () => {
   const months = groupByMonth(sessions);
-  assert.deepEqual(months.map((m) => m.label), ['Tháng 12/2026', 'Tháng 11/2026']);
-  assert.deepEqual(months[0].sessions.map((s) => s.date), ['2026-12-21', '2026-12-18']);
+  assert.deepEqual(months.map((m) => m.label), ['Tháng 11/2026', 'Tháng 10/2026']);
+  assert.deepEqual(months[0].sessions.map((s) => s.date), ['2026-11-18', '2026-11-13']);
 });
 
 test('search ignores case and Vietnamese marks, composed or not', () => {
@@ -87,5 +87,5 @@ test('kind summary counts each type once, in fixed order', () => {
 
 test('page links carry the resource key', () => {
   assert.equal(pagePath('/preview/abc'), '/preview/abc');
-  assert.equal(pagePath('/k/abc/sig', '2026-12-21', '0-k'), '/k/abc/sig/2026-12-21?rk=0-k');
+  assert.equal(pagePath('/k/abc/sig', '2026-11-18', '0-k'), '/k/abc/sig/2026-11-18?rk=0-k');
 });

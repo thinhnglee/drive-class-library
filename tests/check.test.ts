@@ -28,14 +28,14 @@ const item = (id: string, mimeType: string) =>
   ({ id, name: `${id}.x`, mimeType, createdTime: '2026-12-21T03:00:00Z' });
 
 test('a shared class gives its name and file count, without subfolders', async () => {
-  const { access } = drive({ [CLASS]: { name: 'Lớp N1', files: [item('a', 'audio/mpeg'), item('b', 'application/pdf'), item('c', FOLDER)] } });
-  assert.deepEqual(await checkClass(link(CLASS), access), { status: 'ok', id: CLASS, name: 'Lớp N1', fileCount: 2 });
+  const { access } = drive({ [CLASS]: { name: 'Lớp mẫu', files: [item('a', 'audio/mpeg'), item('b', 'application/pdf'), item('c', FOLDER)] } });
+  assert.deepEqual(await checkClass(link(CLASS), access), { status: 'ok', id: CLASS, name: 'Lớp mẫu', fileCount: 2 });
 });
 
 test('the resource key from the link is kept', async () => {
-  const { access } = drive({ [CLASS]: { name: 'Lớp N1' } });
+  const { access } = drive({ [CLASS]: { name: 'Lớp mẫu' } });
   const result = await checkClass(`${link(CLASS)}&resourcekey=0-abc`, access);
-  assert.deepEqual(result, { status: 'ok', id: CLASS, resourceKey: '0-abc', name: 'Lớp N1', fileCount: 0 });
+  assert.deepEqual(result, { status: 'ok', id: CLASS, resourceKey: '0-abc', name: 'Lớp mẫu', fileCount: 0 });
 });
 
 test('a class that is not shared, a bad link and a Drive failure read differently', async () => {
@@ -47,7 +47,7 @@ test('a class that is not shared, a bad link and a Drive failure read differentl
 });
 
 test('root: public when readable, locked only on not_found', async () => {
-  assert.equal(await checkRoot(link(ROOT), link(CLASS), drive({ [ROOT]: { name: 'data' } }).access), 'public');
+  assert.equal(await checkRoot(link(ROOT), link(CLASS), drive({ [ROOT]: { name: 'Thư mục mẫu' } }).access), 'public');
   assert.equal(await checkRoot(link(ROOT), link(CLASS), drive({}).access), 'locked');
   for (const status of [400, 403, 429, 500]) {
     assert.equal(await checkRoot(link(ROOT), link(CLASS), drive({}, status).access), 'failed', String(status));
@@ -55,7 +55,7 @@ test('root: public when readable, locked only on not_found', async () => {
 });
 
 test('root: blank, bad and same-as-class links make no request', async () => {
-  const { access, calls } = drive({ [CLASS]: { name: 'Lớp N1' } });
+  const { access, calls } = drive({ [CLASS]: { name: 'Lớp mẫu' } });
   assert.equal(await checkRoot('  ', link(CLASS), access), undefined);
   assert.equal(await checkRoot('hello', link(CLASS), access), 'bad_link');
   assert.equal(await checkRoot(CLASS, link(CLASS), access), 'same_as_class');
