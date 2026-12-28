@@ -42,6 +42,8 @@ Không gửi ba giá trị này cho ai. Không dán chúng vào Zalo, email hay 
 
 **Tên nút.** Tên nút trên Google Cloud, GitHub và Vercel được ghi bằng tiếng Anh, giống trên màn hình. Các trang này hay đổi giao diện. Nếu không thấy đúng tên, hãy tìm nút có nghĩa gần nhất.
 
+**Dành cho người phát triển.** Dự án cần Node 22.18 trở lên. Lệnh `npm ci` cài đúng các phiên bản trong file `package-lock.json`. Giảng viên không cần làm việc này.
+
 **Xong khi**
 
 - [ ] Bạn đăng nhập được Gmail và GitHub.
