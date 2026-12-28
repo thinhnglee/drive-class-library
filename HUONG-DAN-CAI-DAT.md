@@ -1,8 +1,8 @@
 # Hướng dẫn cài đặt Thư viện lớp IELTS
 
-Dành cho giảng viên, không cần biết lập trình. Mọi việc làm trong trình duyệt, không cài gì lên máy. Nên dùng máy tính, mất khoảng 45 đến 60 phút.
+Dành cho giảng viên, không cần biết lập trình. Bạn làm mọi việc trong trình duyệt, không cần cài gì lên máy. Nên dùng máy tính. Thời gian khoảng 45 đến 60 phút.
 
-Kết quả: bạn có một trang web riêng. Bạn tải tài liệu lên Google Drive như bình thường, học viên mở một đường link để xem theo từng buổi học.
+Khi xong, bạn có một trang web riêng. Bạn tải tài liệu lên Google Drive như bình thường. Học viên mở một link để xem tài liệu theo từng buổi học.
 
 Muốn có trợ lý AI đi cùng từng bước, xem [TRO-LY-AI.md](TRO-LY-AI.md).
 
@@ -14,7 +14,7 @@ Muốn có trợ lý AI đi cùng từng bước, xem [TRO-LY-AI.md](TRO-LY-AI.m
 - Một tài khoản GitHub, đăng ký miễn phí tại <https://github.com/signup>. GitHub là nơi giữ bản sao mã nguồn.
 - Một tài khoản Vercel, sẽ tạo ở Phần 4. Vercel là nơi chạy trang web.
 
-**Chi phí.** Các bước dưới đây dùng gói miễn phí. Lưu ý: điều khoản của Vercel chỉ cho dùng gói miễn phí (Hobby) vào mục đích cá nhân hoặc phi thương mại. Nếu lớp của bạn có thu học phí, hãy đọc <https://vercel.com/legal/terms> và cân nhắc gói trả phí.
+**Chi phí.** Các bước dưới đây dùng gói miễn phí. Lưu ý: Vercel chỉ cho dùng gói miễn phí (Hobby) cho mục đích cá nhân hoặc phi thương mại. Nếu lớp của bạn có thu học phí, hãy đọc <https://vercel.com/legal/terms> và cân nhắc gói trả phí.
 
 **Ba thông tin bí mật.** Bạn sẽ tạo ba giá trị sau. Lưu chúng trong trình quản lý mật khẩu hoặc sổ tay riêng.
 
@@ -24,9 +24,9 @@ Muốn có trợ lý AI đi cùng từng bước, xem [TRO-LY-AI.md](TRO-LY-AI.m
 | `LINK_SECRET` | Chuỗi ngẫu nhiên dùng để tạo link cho từng lớp |
 | `TEACHER_PIN` | Mã PIN để chỉ mình bạn tạo được link |
 
-Không gửi ba giá trị này cho ai, không dán vào Zalo, email hay khung chat AI, và che lại khi chụp màn hình.
+Không gửi ba giá trị này cho ai. Không dán chúng vào Zalo, email hay khung chat AI. Hãy che chúng lại khi chụp màn hình.
 
-**Về tên nút.** Tên nút được ghi bằng tiếng Anh như trên màn hình. Các trang này hay đổi giao diện, nên nếu không thấy đúng tên, hãy tìm nút có nghĩa gần nhất.
+**Về tên nút.** Tên nút trên Google Cloud, GitHub và Vercel được ghi bằng tiếng Anh, giống trên màn hình. Các trang này hay đổi giao diện. Nếu không thấy đúng tên, hãy tìm nút có nghĩa gần nhất.
 
 ## Phần 1. Sắp xếp Google Drive
 
@@ -45,7 +45,7 @@ IELTS (thư mục gốc)      Bị hạn chế
 4. Chia sẻ từng thư mục lớp: bấm chuột phải vào thư mục lớp, chọn **Chia sẻ**. Ở mục **Quyền truy cập chung**, bấm mũi tên xuống, chọn **Bất kỳ ai có đường liên kết**. Ô bên cạnh phải ghi **Người xem**. Bấm **Xong**.
 5. Không chia sẻ thư mục `Teacher only`. Mục **Quyền truy cập chung** của nó phải là **Bị hạn chế**.
 
-Vì sao thư mục gốc phải bị hạn chế: thư mục con được hưởng quyền của thư mục cha. Nếu mở công khai `IELTS`, người có link sẽ xem được mọi lớp và cả `Teacher only`.
+Vì sao thư mục gốc phải bị hạn chế? Vì thư mục con nhận quyền chia sẻ của thư mục chứa nó. Nếu mở công khai `IELTS`, người có link sẽ xem được mọi lớp và cả `Teacher only`.
 
 Mọi thứ nằm trong thư mục lớp đều có thể bị người có link xem được. Đáp án phải để trong `Teacher only`.
 
@@ -89,7 +89,7 @@ Nút dưới đây làm hai việc: tạo một bản sao mã nguồn trong GitH
 6. Bấm **Continue to Dashboard**. Ở mục **Domains**, bạn thấy địa chỉ kết thúc bằng `.vercel.app`. Đây là địa chỉ trang web, hãy lưu lại.
 7. Mở địa chỉ đó. Thanh trên cùng phải hiện "Thư viện lớp IELTS", bên dưới là khung "Mở lớp của bạn".
 
-Chỉ dùng địa chỉ ngắn ở mục **Domains**. Các địa chỉ dài có thêm chuỗi ký tự lạ là bản nội bộ, học viên mở sẽ bị đòi đăng nhập Vercel.
+Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có thêm chuỗi ký tự lạ, là bản nội bộ. Học viên mở địa chỉ đó sẽ phải đăng nhập Vercel.
 
 **Cách khác, nếu nút Deploy không chạy**
 
@@ -104,15 +104,15 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Các địa chỉ dài c�
 3. Dán link vào ô **Link thư mục lớp**.
 4. Nên dán thêm link thư mục `IELTS` vào ô **Link thư mục gốc** để kiểm tra.
 5. Nhập PIN, bấm **Kiểm tra và tạo link**.
-6. Kết quả đúng nằm trong các khung trắng: tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng." nếu bạn đã làm bước 4. Khung nền vàng là cảnh báo: làm theo lời nhắc trong khung, hoặc xem Phần 7, rồi bấm lại nút. Chưa gửi link khi còn khung vàng.
+6. Kết quả đúng nằm trong các khung trắng: tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng." nếu bạn đã làm bước 4. Khung nền vàng là cảnh báo. Hãy làm theo lời nhắc trong khung hoặc xem Phần 7, rồi bấm lại nút. Chưa gửi link khi còn khung vàng.
 7. Bấm **Sao chép link** và gửi link cho lớp.
 8. Mở thử link đó trong cửa sổ ẩn danh để thấy đúng những gì học viên thấy.
 
-Làm lại cho từng lớp. Link không đổi, chỉ cần gửi một lần. Ai có link đều xem được, nên hãy nhắc học viên không gửi ra ngoài lớp.
+Làm lại cho từng lớp. Link không đổi, nên bạn chỉ cần gửi một lần. Ai có link cũng xem được. Hãy nhắc học viên không gửi link ra ngoài lớp.
 
 ## Phần 6. Dùng hằng ngày
 
-Sau mỗi buổi, tải tài liệu vào thẳng thư mục của lớp trên Google Drive. Học viên tải lại trang là thấy ngay, không phải chờ, bạn không cần làm gì trên trang web. Trang không đọc các thư mục nằm bên trong thư mục lớp.
+Sau mỗi buổi, tải tài liệu vào thẳng thư mục của lớp trên Google Drive. Học viên tải lại trang là thấy ngay. Bạn không cần làm gì trên trang web. Trang không đọc các thư mục nằm bên trong thư mục lớp.
 
 **Học viên thấy gì**
 
@@ -134,7 +134,7 @@ Ngày trong tên chỉ được dùng khi nằm trong khoảng 60 ngày trước
 
 Thêm một chữ và dấu gạch ngang ở đầu tên: `L -` là Listening, `R -` là Reading, `W -` là Writing, `S -` là Speaking. File âm thanh tự vào Listening. File khác không có chữ đầu sẽ vào "Tài liệu khác".
 
-Muốn có cả kỹ năng và ngày, viết ngày kiểu năm-tháng-ngày: `R - 2026-12-26 Passage 2.pdf`. Không viết `R - 26122026.pdf`, vì tám số không đứng đầu nên không được đọc là ngày.
+Muốn có cả kỹ năng và ngày, viết ngày kiểu năm-tháng-ngày: `R - 2026-12-26 Passage 2.pdf`. Không viết `R - 26122026.pdf`. Tám số này không đứng đầu tên, nên trang web không đọc là ngày.
 
 File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu tiên, ở mục "Ghi chú buổi học".
 
@@ -167,4 +167,4 @@ File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu 
 
 - `GOOGLE_API_KEY`: ở trang **Credentials** của Google Cloud, xóa key cũ, tạo key mới theo Phần 2, sửa biến trên Vercel.
 - `TEACHER_PIN`: tạo PIN mới và sửa biến trên Vercel.
-- `LINK_SECRET`: tạo chuỗi mới và sửa biến trên Vercel. Mọi link cũ sẽ hỏng, bạn phải tạo và gửi lại link cho tất cả các lớp.
+- `LINK_SECRET`: tạo chuỗi mới và sửa biến trên Vercel. Mọi link cũ sẽ hỏng. Bạn phải tạo và gửi lại link cho tất cả các lớp.

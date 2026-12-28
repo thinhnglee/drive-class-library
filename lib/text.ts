@@ -29,17 +29,17 @@ const kindCount: Record<Kind, string> = {
 };
 
 const errorHelp: Record<DriveErrorKind, string> = {
-  not_found: 'Không tìm thấy thư mục của lớp. Hãy kiểm tra lại đường link hoặc báo giảng viên.',
-  forbidden: 'Thư mục của lớp chưa mở được. Hãy báo giảng viên.',
+  not_found: 'Không tìm thấy thư mục của lớp. Hãy kiểm tra lại link hoặc báo giảng viên.',
+  forbidden: 'Chưa mở được thư mục của lớp. Hãy báo giảng viên.',
   rate_limited: 'Đang có nhiều người truy cập. Hãy đợi một phút rồi thử lại.',
-  bad_request: 'Đường link lớp học không đúng. Hãy mở lại link giảng viên đã gửi.',
+  bad_request: 'Link lớp học không đúng. Hãy mở lại link giảng viên đã gửi.',
   other: 'Hãy kiểm tra kết nối mạng rồi thử lại.',
 };
 
 export const text = {
   appName: 'Thư viện lớp IELTS',
   homeTitle: 'Mở lớp của bạn',
-  homeHelp: 'Hãy mở đường link lớp học mà giảng viên đã gửi trong nhóm Zalo.',
+  homeHelp: 'Hãy mở link lớp học giảng viên đã gửi trong nhóm Zalo.',
 
   skill,
   kind,
@@ -81,7 +81,7 @@ export const text = {
   noSessionHelp: 'Hãy chọn một buổi khác ở trang lớp.',
 
   notFoundTitle: 'Không tìm thấy trang',
-  notFoundHelp: 'Đường link không đúng hoặc đã thay đổi. Hãy mở lại link giảng viên đã gửi trong nhóm Zalo.',
+  notFoundHelp: 'Link không đúng hoặc đã thay đổi. Hãy mở lại link giảng viên đã gửi trong nhóm Zalo.',
 
   // Link maker, for the teacher
   maker: {
@@ -94,20 +94,20 @@ export const text = {
     submit: 'Kiểm tra và tạo link',
     checking: 'Đang kiểm tra…',
     wrongPin: 'Mã PIN không đúng.',
-    notConfigured: 'Ứng dụng chưa được cài đặt xong: thiếu GOOGLE_API_KEY, hoặc LINK_SECRET thiếu hay ngắn hơn 32 ký tự.',
+    notConfigured: 'Ứng dụng chưa được cài đặt xong. Hãy kiểm tra GOOGLE_API_KEY và LINK_SECRET (ít nhất 32 ký tự).',
     linkLabel: 'Link gửi cho học viên',
     copy: 'Sao chép link',
     copied: 'Đã sao chép link.',
-    copyFailed: 'Chưa sao chép được. Link đã được chọn sẵn, hãy sao chép bằng tay.',
+    copyFailed: 'Chưa sao chép được. Link đã được chọn sẵn. Hãy sao chép bằng tay.',
     classProblem: {
       bad_link: 'Link thư mục lớp không đúng. Hãy mở thư mục trên Google Drive rồi sao chép lại link.',
-      not_shared: 'Chưa đọc được thư mục lớp. Trên Google Drive, hãy chia sẻ thư mục này ở chế độ "Bất kỳ ai có đường liên kết", quyền "Người xem", rồi thử lại.',
+      not_shared: 'Chưa đọc được thư mục lớp. Trên Google Drive, hãy chia sẻ thư mục này. Chọn "Bất kỳ ai có đường liên kết" và "Người xem", rồi thử lại.',
       failed: 'Chưa kiểm tra được thư mục lớp. Hãy đợi một phút rồi thử lại.',
     },
     root: {
-      public: 'Thư mục gốc đang công khai, hãy đổi về "Bị hạn chế".',
+      public: 'Thư mục gốc đang công khai. Hãy đổi về "Bị hạn chế".',
       locked: 'Thư mục gốc đã được khóa đúng.',
-      bad_link: 'Link thư mục gốc không đúng nên chưa kiểm tra được.',
+      bad_link: 'Link thư mục gốc không đúng. Hãy sao chép lại link trên Google Drive.',
       same_as_class: 'Link thư mục gốc trùng với link thư mục lớp. Hãy dán link của thư mục chứa các lớp.',
       failed: 'Chưa kiểm tra được thư mục gốc. Hãy đợi một phút rồi thử lại.',
     },
