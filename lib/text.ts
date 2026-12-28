@@ -102,6 +102,7 @@ const vi = {
     copy: 'Sao chép link',
     copied: 'Đã sao chép link.',
     copyFailed: 'Chưa sao chép được. Link đã được chọn sẵn. Hãy sao chép bằng tay.',
+    keepLink: 'Hãy giữ lại link này, ví dụ ghim trong nhóm Zalo. Nếu mất link, hãy mở lại trang /new và tạo lại. Cùng một thư mục luôn cho cùng một link. Nếu LINK_SECRET bị đổi, mọi link sẽ ngừng hoạt động.',
     classProblem: {
       bad_link: 'Link thư mục lớp không đúng. Hãy mở thư mục trên Google Drive rồi sao chép lại link.',
       not_shared: 'Chưa đọc được thư mục lớp. Trên Google Drive, hãy chia sẻ thư mục này. Chọn "Bất kỳ ai có đường liên kết" và "Người xem", rồi thử lại.',
@@ -201,6 +202,7 @@ const en: typeof vi = {
     copy: 'Copy link',
     copied: 'Link copied.',
     copyFailed: 'Could not copy. The link is selected. Copy it by hand.',
+    keepLink: 'Keep this link. For example, pin it in the Zalo group. If you lose it, open /new and create it again. The same folder always gives the same link. If LINK_SECRET changes, all links stop working.',
     classProblem: {
       bad_link: 'The class folder link is not correct. Open the folder in Google Drive and copy the link again.',
       not_shared: 'The class folder could not be read. Share it in Google Drive. Choose "Anyone with the link" and "Viewer", then try again.',

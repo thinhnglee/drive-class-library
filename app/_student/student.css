@@ -138,6 +138,7 @@ body { margin: 0; }
 .library .result:not(:empty) { margin: 16px 0 8px; }
 .library form .button { width: 100%; margin-top: 24px; }
 .library #link + .button { width: 100%; margin-top: 8px; }
+.library #link ~ .muted { margin-top: 8px; }
 .library .panel [role="status"]:not(:empty) { margin-top: 8px; }
 
 /* Messages: results in the link maker, and whole-page empty and error states */

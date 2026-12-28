@@ -243,7 +243,9 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có th
 10. Gửi link cho lớp.
     Bạn sẽ thấy: tin nhắn có link trong nhóm lớp.
 
-Làm lại cho từng lớp. Link không đổi, nên bạn chỉ cần gửi một lần. Ai có link cũng xem được. Hãy nhắc học viên không gửi link ra ngoài lớp.
+Làm lại cho từng lớp. Ai có link cũng xem được. Hãy nhắc học viên không gửi link ra ngoài lớp.
+
+**Giữ link.** Hãy giữ lại link, ví dụ ghim trong nhóm Zalo. Nếu mất link, hãy mở lại trang `/new` và tạo lại. Cùng một thư mục luôn cho cùng một link. Nếu `LINK_SECRET` bị đổi, mọi link sẽ ngừng hoạt động.
 
 **Xong khi**
 
