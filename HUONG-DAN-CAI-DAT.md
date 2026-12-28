@@ -250,8 +250,8 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có th
    Bạn sẽ thấy: tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng."
 7. Nếu có khung nền vàng, đó là cảnh báo. Làm theo lời nhắc trong khung hoặc xem Phần 7, rồi bấm lại nút.
    Bạn sẽ thấy: không còn khung vàng.
-8. Bấm **Sao chép link**.
-   Bạn sẽ thấy: "Đã sao chép link."
+8. Xem ô **Link gửi cho học viên**, rồi bấm **Sao chép link**.
+   Bạn sẽ thấy: link có `/class/` trong địa chỉ, và dòng "Đã sao chép link."
 9. Mở link đó trong cửa sổ ẩn danh.
    Bạn sẽ thấy: trang lớp, giống như học viên thấy.
 10. Gửi link cho lớp.
@@ -336,11 +336,13 @@ Chỉ nên mở những trang đang cần. Trang đã tắt sẽ hiện "Không 
 | Trang | Ai dùng | Mặc định | Cách bật hoặc tắt |
 |---|---|---|---|
 | `/` (trang chủ) | Mọi người | Bật | Luôn bật. Trang này chỉ nhắc học viên mở link lớp |
-| `/k/...` (trang lớp và từng buổi học) | Học viên có link | Bật | Tắt một lớp: đổi thư mục lớp về **Bị hạn chế**. Bật lại: chia sẻ như Phần 1 |
+| `/class/...` (trang lớp và từng buổi học) | Học viên có link | Bật | Tắt một lớp: đổi thư mục lớp về **Bị hạn chế**. Bật lại: chia sẻ như Phần 1 |
 | `/new` (tạo link) | Giảng viên | Bật nếu có `TEACHER_PIN` | Tắt: xóa `TEACHER_PIN` trên Vercel, rồi **Redeploy**. Bật lại: thêm `TEACHER_PIN`, rồi **Redeploy** |
 | `/preview/...` và `/debug/...` (kiểm tra) | Người phát triển | Tắt | Chỉ bật trên máy tính cá nhân, bằng `DEBUG_PAGE=1` trong file `.env.local`. Không bao giờ thêm `DEBUG_PAGE` trên Vercel |
 
 Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt động.
+
+Link lớp tạo trước đây có `/k/` trong địa chỉ. Link đó vẫn mở đúng lớp và tự chuyển sang `/class/`. Bạn không cần gửi lại link.
 
 1. Kiểm tra bạn đã lưu `TEACHER_PIN` ở chỗ an toàn.
    Bạn sẽ thấy: mã PIN trong chỗ lưu của bạn.

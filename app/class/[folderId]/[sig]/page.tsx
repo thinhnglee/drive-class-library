@@ -8,5 +8,5 @@ export default async function SignedClass({ params, searchParams }: {
 }) {
   const { folderId, sig } = await params;
   requireSigned(folderId, sig);
-  return <ClassScreen base={`/k/${folderId}/${sig}`} folderId={folderId} searchParams={searchParams} />;
+  return <ClassScreen base={`/class/${folderId}/${sig}`} folderId={folderId} searchParams={searchParams} />;
 }

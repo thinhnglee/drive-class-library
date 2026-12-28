@@ -11,5 +11,5 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function SignedSession({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
   const { folderId, sig, date } = await params;
   requireSigned(folderId, sig);
-  return <SessionScreen base={`/k/${folderId}/${sig}`} folderId={folderId} date={date} searchParams={searchParams} />;
+  return <SessionScreen base={`/class/${folderId}/${sig}`} folderId={folderId} date={date} searchParams={searchParams} />;
 }

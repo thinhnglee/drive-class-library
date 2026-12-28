@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeLink } from '../app/new/actions.ts';
+import { signFolder } from '../lib/sign.ts';
+import nextConfig from '../next.config.ts';
 
 const PIN = 'made-up-pin1'; // 12 characters
 
@@ -32,4 +34,28 @@ test('the right PIN is accepted without the wait', async () => {
   const { problem, ms } = await submit(PIN, PIN);
   assert.equal(problem, 'notConfigured');
   assert.ok(ms < 900, `${ms} ms`);
+});
+
+test('the link maker builds a /class link, signed for that folder', async (t) => {
+  const folder = 'madeupfolder00000000000000001';
+  const secret = 'test-only-secret-'.repeat(3);
+  t.mock.method(globalThis, 'fetch', async (url: string | URL | Request) => {
+    const isFolder = new URL(String(url)).pathname.endsWith(folder);
+    return Response.json(isFolder
+      ? { id: folder, name: 'Made-up class', mimeType: 'application/vnd.google-apps.folder' }
+      : { files: [] });
+  });
+  Object.assign(process.env, { TEACHER_PIN: PIN, GOOGLE_API_KEY: 'dummy', LINK_SECRET: secret });
+  const form = new FormData();
+  form.set('pin', PIN);
+  form.set('class', `https://drive.google.com/drive/folders/${folder}`);
+  const result = await makeLink(null, form);
+  assert.ok(!result.problem);
+  assert.equal(result.path, `/class/${folder}/${signFolder(folder, secret)}`);
+});
+
+test('old /k links redirect to /class for good', async () => {
+  assert.deepEqual(await nextConfig.redirects?.(), [
+    { source: '/k/:path+', destination: '/class/:path+', permanent: true },
+  ]);
 });

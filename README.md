@@ -16,8 +16,9 @@ The rest of this file is for developers. This is a read-only Next.js app. It sho
 | Address | What it shows |
 |---|---|
 | `/` | Tells students to open their class link |
-| `/k/<folderId>/<sig>` | Class page for students: latest session, search box, "Lọc" button (category and file type), session list |
-| `/k/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
+| `/class/<folderId>/<sig>` | Class page for students: latest session, search box, "Lọc" button (category and file type), session list |
+| `/class/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
+| `/k/...` | Old class links. They redirect to `/class/...` for good |
 | `/new` | Link maker for the teacher. Needs `TEACHER_PIN`, at least 12 random characters. If it is shorter, the page stays off. Also checks Drive sharing and shows problems as yellow warnings |
 | `/preview/<folderId>`, `/debug/<folderId>` | Check pages for developers. They work only with `DEBUG_PAGE=1` |
 
@@ -26,7 +27,7 @@ Keep only the pages you need open. A page that is off returns 404.
 | Page | Who uses it | On by default | How to turn it on or off |
 |---|---|---|---|
 | `/` | Everyone | Yes | Always on. It shows no class data |
-| `/k/...` | Students with a link | Yes | To close one class, stop sharing its Drive folder. To open it, share the folder again |
+| `/class/...` | Students with a link | Yes | To close one class, stop sharing its Drive folder. To open it, share the folder again |
 | `/new` | Teacher | Only if `TEACHER_PIN` is set | To close it, remove `TEACHER_PIN` on Vercel and redeploy. Links already sent still work. To open it, add `TEACHER_PIN` and redeploy |
 | `/preview/...`, `/debug/...` | Developers | No | Set `DEBUG_PAGE=1` in `.env.local` on your own computer. Never set it on Vercel |
 
@@ -82,7 +83,7 @@ You need Node 22.18 or newer.
 - Date: if a name starts with exactly 8 digits, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 60 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
 - Type comes from the MIME type. An optional prefix such as "L - " sets the category. The categories and prefixes are in `config.json`. Audio without a prefix goes to the category with `"audio": true`. Other files go to "Tài liệu khác".
 - Drive: the app lists the folder with an API key. This works only for folders shared "Anyone with the link". It reads every page of results, and starts again once if Drive rejects a page token. It sends the resource key header when the folder has one. It never downloads files. Students open them in Google Drive.
-- Links: `<sig>` is the base64url HMAC-SHA256 of the folder ID with `LINK_SECRET`. A wrong one gives 404. To turn off one link, stop sharing its folder. Changing `LINK_SECRET` breaks every link.
+- Links: `<sig>` is the base64url HMAC-SHA256 of the folder ID with `LINK_SECRET`. A wrong one gives 404. To turn off one link, stop sharing its folder. Changing `LINK_SECRET` breaks every link. Keep the redirect from `/k` to `/class` in `next.config.ts`, because old links use it.
 - Sharing: each class folder is shared "Anyone with the link", Viewer. The root folder stays restricted. `/new` checks both.
 - Caching: none. Drive is read fresh on every page load, so a new upload shows on the next reload.
 
