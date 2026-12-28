@@ -1,13 +1,12 @@
 // Reads a link-shared Google Drive folder with an API key (Drive API v3).
 // Read-only. Never downloads file bytes; students open files in Drive's own viewer.
-// Caching (revalidate) is only an optimization: every call works with no cache.
+// Every request reads Drive fresh; nothing is cached.
 
 import type { DriveFile } from './parse.ts';
 
 const API = 'https://www.googleapis.com/drive/v3/files';
 const FILE_FIELDS = 'id,name,mimeType,size,createdTime,webViewLink,webContentLink,resourceKey';
 const MAX_PAGES = 50; // 50 x 1000 files; a guard against a token loop, not a real limit
-const REVALIDATE_SECONDS = 300;
 
 // Drive ids are letters, digits, "-" and "_". Checking this also keeps the id
 // from changing the search query it is put into.
@@ -91,9 +90,7 @@ async function toError(res: Response): Promise<DriveError> {
 
 async function call(url: URL, opts: DriveOptions, id: string): Promise<Response> {
   const doFetch = opts.fetch ?? fetch;
-  // `next.revalidate` is read by Next.js and ignored elsewhere (e.g. in tests).
-  const init = { headers: headers(id, opts.resourceKey), next: { revalidate: REVALIDATE_SECONDS } };
-  return doFetch(url, init as RequestInit);
+  return doFetch(url, { headers: headers(id, opts.resourceKey), cache: 'no-store' });
 }
 
 function requireId(id: string): void {
