@@ -1,7 +1,10 @@
 // File name rules for the IELTS Class Library.
-// Pure functions, no dependencies: Drive file metadata in, sessions out.
+// Pure functions: Drive file metadata in, sessions out. Categories come from config.json.
 
-export type Skill = 'Listening' | 'Reading' | 'Writing' | 'Speaking' | 'General';
+import { config } from './config.ts';
+
+export type Skill = string; // a category name from config.json, or OTHER
+export const OTHER = '_other'; // files that fit no category
 export type Kind = 'doc' | 'audio' | 'pdf' | 'image' | 'other';
 
 export interface DriveFile {
@@ -89,13 +92,13 @@ export function fileKind(mimeType: string): Kind {
   return 'other';
 }
 
-const PREFIX: Record<string, Skill> = { l: 'Listening', r: 'Reading', w: 'Writing', s: 'Speaking' };
+const PREFIX = new Map(config.categories.map((c) => [c.prefix.toLowerCase(), c.name]));
+const AUDIO = config.categories.find((c) => c.audio)?.name ?? OTHER;
 
-// Optional "L - ", "R - ", "W - ", "S - " prefix; audio defaults to Listening.
+// Optional prefix such as "L - "; audio without one goes to the audio category.
 export function fileSkill(name: string, kind: Kind): Skill {
-  const m = /^([LRWSlrws])\s*-\s*/.exec(name);
-  if (m) return PREFIX[m[1].toLowerCase()];
-  return kind === 'audio' ? 'Listening' : 'General';
+  const m = /^([\p{L}\p{N}]+)\s*-\s*/u.exec(name.normalize('NFC'));
+  return (m && PREFIX.get(m[1].toLowerCase())) ?? (kind === 'audio' ? AUDIO : OTHER);
 }
 
 export function describeFile(file: DriveFile): LibraryFile {

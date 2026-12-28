@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sessionDate, fileKind, fileSkill, groupSessions, type DriveFile } from '../lib/parse.ts';
+import { OTHER, sessionDate, fileKind, fileSkill, groupSessions, type DriveFile } from '../lib/parse.ts';
 
 // Vietnam local time -> RFC 3339 UTC, the way Drive returns createdTime.
 const vn = (local: string) => new Date(`${local}:00+07:00`).toISOString();
@@ -62,14 +62,14 @@ test('file kinds come from the MIME type only', () => {
   assert.equal(fileKind(''), 'other');
 });
 
-test('skill: optional prefix, audio defaults to Listening, else General', () => {
+test('skill: optional prefix, audio defaults to Listening, else OTHER', () => {
   assert.equal(fileSkill('S - Part 1.jpg', 'image'), 'Speaking');
   assert.equal(fileSkill('r-Passage 2.pdf', 'pdf'), 'Reading');
   assert.equal(fileSkill('W -Task 1 sample chart', 'doc'), 'Writing');
   assert.equal(fileSkill('12.mp3', 'audio'), 'Listening');
-  assert.equal(fileSkill('16042026.pdf', 'pdf'), 'General');
-  assert.equal(fileSkill('Speaking tips.pdf', 'pdf'), 'General'); // no keyword guessing
-  assert.equal(fileSkill('Lesson notes.pdf', 'pdf'), 'General'); // "L" without a dash is not a prefix
+  assert.equal(fileSkill('16042026.pdf', 'pdf'), OTHER);
+  assert.equal(fileSkill('Speaking tips.pdf', 'pdf'), OTHER); // no keyword guessing
+  assert.equal(fileSkill('Lesson notes.pdf', 'pdf'), OTHER); // "L" without a dash is not a prefix
 });
 
 test('groupSessions: one session per date, newest first, folders ignored, fixed order', () => {
@@ -88,7 +88,7 @@ test('groupSessions: one session per date, newest first, folders ignored, fixed 
   const older = sessions[1];
   assert.equal(older.title, 'W - Task 1 sample table');
   assert.deepEqual(older.files.map((x) => x.id), ['4', '2', '1', '3', '7']);
-  assert.deepEqual(older.files.map((x) => x.skill), ['Writing', 'Listening', 'General', 'Speaking', 'General']);
+  assert.deepEqual(older.files.map((x) => x.skill), ['Writing', 'Listening', OTHER, 'Speaking', OTHER]);
 });
 
 test('empty folder gives no sessions', () => {

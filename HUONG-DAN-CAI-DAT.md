@@ -168,3 +168,17 @@ File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu 
 - `GOOGLE_API_KEY`: ở trang **Credentials** của Google Cloud, xóa key cũ, tạo key mới theo Phần 2, sửa biến trên Vercel.
 - `TEACHER_PIN`: tạo PIN mới và sửa biến trên Vercel.
 - `LINK_SECRET`: tạo chuỗi mới và sửa biến trên Vercel. Mọi link cũ sẽ hỏng. Bạn phải tạo và gửi lại link cho tất cả các lớp.
+
+## Phần 8. Tùy chỉnh trang web (không bắt buộc)
+
+Bạn có thể đổi tên, màu, logo, danh mục, liên hệ và chân trang trong file `config.json`.
+
+1. Mở bản sao `ielts-library` trong GitHub của bạn. Bấm vào file `config.json`.
+2. Bấm biểu tượng bút chì (**Edit this file**).
+3. Sửa phần chữ trong dấu ngoặc kép. Giữ nguyên dấu ngoặc kép, dấu phẩy và tên mục bên trái.
+4. Bấm **Commit changes**, rồi bấm **Commit changes** lần nữa.
+5. Đợi vài phút để Vercel tạo bản mới, rồi tải lại trang web.
+
+Nếu một mục bị sai, trang web dùng giá trị mặc định cho mục đó. Nếu cả file bị hỏng, trang web dùng toàn bộ giá trị mặc định.
+
+Mọi nội dung trong `config.json` đều công khai. Không ghi `GOOGLE_API_KEY`, `LINK_SECRET` hay `TEACHER_PIN` vào file này.

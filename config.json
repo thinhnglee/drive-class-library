@@ -1,0 +1,27 @@
+{
+  "name": "Thư viện lớp IELTS",
+  "description": "",
+  "teacher": "",
+  "logo": "",
+  "color": "#0969da",
+  "language": "vi",
+  "categories": [
+    { "name": "Listening", "prefix": "L", "audio": true },
+    { "name": "Reading", "prefix": "R" },
+    { "name": "Writing", "prefix": "W" },
+    { "name": "Speaking", "prefix": "S" }
+  ],
+  "contact": {
+    "phone": "",
+    "email": "",
+    "zalo": "",
+    "website": ""
+  },
+  "footer": "",
+  "features": {
+    "latest": true,
+    "search": true,
+    "filter": true,
+    "download": true
+  }
+}

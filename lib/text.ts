@@ -1,15 +1,11 @@
-// Every word the student sees. Vietnamese, with skill names in English.
+// Every word the student sees, in Vietnamese and English. config.json picks the language.
 
+import { config, DEFAULTS } from './config.ts';
 import type { DriveErrorKind } from './drive.ts';
-import type { Kind, Skill } from './parse.ts';
+import type { Kind } from './parse.ts';
 
-const skill: Record<Skill, string> = {
-  Listening: 'Listening',
-  Reading: 'Reading',
-  Writing: 'Writing',
-  Speaking: 'Speaking',
-  General: 'Tài liệu khác',
-};
+// 'Kỹ năng' suits the four IELTS skills only.
+const ownCategories = JSON.stringify(config.categories) !== JSON.stringify(DEFAULTS.categories);
 
 const kind: Record<Kind, string> = {
   doc: 'Ghi chú',
@@ -36,13 +32,14 @@ const errorHelp: Record<DriveErrorKind, string> = {
   other: 'Hãy kiểm tra kết nối mạng rồi thử lại.',
 };
 
-export const text = {
-  appName: 'Thư viện lớp IELTS',
+const vi = {
+  appName: config.name || 'Thư viện lớp IELTS',
   homeTitle: 'Mở lớp của bạn',
   homeHelp: 'Hãy mở link lớp học giảng viên đã gửi trong nhóm Zalo.',
 
-  skill,
+  other: 'Tài liệu khác',
   kind,
+  decimal: ',',
   weekdays: ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'],
   session: (dayMonth: string) => `Buổi ${dayMonth}`,
   month: (monthYear: string) => `Tháng ${monthYear}`,
@@ -59,7 +56,7 @@ export const text = {
   filters: 'Tìm tài liệu',
   searchLabel: 'Tìm theo tên tài liệu',
   filterButton: (active: number) => (active ? `Lọc (${active})` : 'Lọc'),
-  skillLabel: 'Kỹ năng',
+  skillLabel: ownCategories ? 'Danh mục' : 'Kỹ năng',
   typeLabel: 'Loại tài liệu',
   all: 'Tất cả',
   clearFilters: 'Xóa bộ lọc',
@@ -82,6 +79,12 @@ export const text = {
 
   notFoundTitle: 'Không tìm thấy trang',
   notFoundHelp: 'Link không đúng hoặc đã thay đổi. Hãy mở lại link giảng viên đã gửi trong nhóm Zalo.',
+
+  // Footer, shown only when config.json fills it in
+  teacher: (name: string) => `Giảng viên: ${name}`,
+  phone: (number: string) => `Điện thoại: ${number}`,
+  zalo: 'Nhắn tin qua Zalo',
+  website: 'Trang web',
 
   // Link maker, for the teacher
   maker: {
@@ -113,3 +116,105 @@ export const text = {
     },
   },
 };
+
+const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+const enKindCount: Record<Kind, [string, string?]> = {
+  doc: ['note'],
+  audio: ['audio file'],
+  pdf: ['PDF'],
+  image: ['image'],
+  other: ['other file'],
+};
+
+const en: typeof vi = {
+  appName: config.name || 'IELTS Class Library',
+  homeTitle: 'Open your class',
+  homeHelp: 'Open the class link your teacher sent in the Zalo group.',
+
+  other: 'Other materials',
+  kind: { doc: 'Note', audio: 'Audio', pdf: 'PDF', image: 'Image', other: 'Other' },
+  decimal: '.',
+  weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  session: (dayMonth) => `Session ${dayMonth}`,
+  month: (monthYear) => `Month ${monthYear}`,
+  monthShort: (month) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(month) - 1],
+  fileCount: (n) => count(n, 'file'),
+  kindCount: (n, k) => count(n, ...enKindCount[k]),
+
+  latest: 'Latest session',
+  openSession: 'Open session',
+  allSessions: 'All sessions',
+  backToClass: 'Back to class',
+  notes: 'Session notes',
+
+  filters: 'Find materials',
+  searchLabel: 'Search by file name',
+  filterButton: (active) => (active ? `Filter (${active})` : 'Filter'),
+  skillLabel: ownCategories ? 'Category' : 'Skill',
+  typeLabel: 'File type',
+  all: 'All',
+  clearFilters: 'Clear filters',
+  found: (files, sessions) => `Found ${count(files, 'file')} in ${count(sessions, 'session')}`,
+  noMatch: 'No matching files.',
+
+  listen: 'Listen',
+  view: 'View',
+  download: 'Download',
+  actionLabel: (action, name) => `${action} ${name}, opens in a new tab`,
+
+  loading: 'Loading materials…',
+  errorTitle: 'Could not load the materials',
+  errorHelp: {
+    not_found: 'The class folder was not found. Check the link or tell your teacher.',
+    forbidden: 'The class folder could not be opened. Tell your teacher.',
+    rate_limited: 'Many people are using the app. Wait a minute, then try again.',
+    bad_request: 'The class link is not correct. Open the link your teacher sent again.',
+    other: 'Check your internet connection, then try again.',
+  },
+  retry: 'Try again',
+  emptyTitle: 'No materials yet',
+  emptyHelp: 'Materials will appear here after your teacher uploads them.',
+  noSessionTitle: 'No materials for this session',
+  noSessionHelp: 'Choose another session on the class page.',
+
+  notFoundTitle: 'Page not found',
+  notFoundHelp: 'The link is wrong or has changed. Open the link your teacher sent in the Zalo group again.',
+
+  teacher: (name) => `Teacher: ${name}`,
+  phone: (number) => `Phone: ${number}`,
+  zalo: 'Message on Zalo',
+  website: 'Website',
+
+  maker: {
+    title: 'Create a class link',
+    help: 'Paste the class folder link from Google Drive to create a link for students.',
+    classLabel: 'Class folder link',
+    rootLabel: 'Root folder link (optional)',
+    rootHelp: 'Used to check that the root folder is locked.',
+    pinLabel: 'Teacher PIN',
+    submit: 'Check and create link',
+    checking: 'Checking…',
+    wrongPin: 'The PIN is not correct.',
+    notConfigured: 'The app is not fully set up. Check GOOGLE_API_KEY and LINK_SECRET (at least 32 characters).',
+    linkLabel: 'Link for students',
+    copy: 'Copy link',
+    copied: 'Link copied.',
+    copyFailed: 'Could not copy. The link is selected. Copy it by hand.',
+    classProblem: {
+      bad_link: 'The class folder link is not correct. Open the folder in Google Drive and copy the link again.',
+      not_shared: 'The class folder could not be read. Share it in Google Drive. Choose "Anyone with the link" and "Viewer", then try again.',
+      failed: 'The class folder could not be checked. Wait a minute, then try again.',
+    },
+    root: {
+      public: 'The root folder is public. Change it to "Restricted".',
+      locked: 'The root folder is locked correctly.',
+      bad_link: 'The root folder link is not correct. Copy the link from Google Drive again.',
+      same_as_class: 'The root folder link is the same as the class folder link. Paste the link of the folder that holds your classes.',
+      failed: 'The root folder could not be checked. Wait a minute, then try again.',
+    },
+  },
+};
+
+export const languages = { vi, en };
+export const text = languages[config.language];

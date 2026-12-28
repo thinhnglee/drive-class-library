@@ -47,9 +47,14 @@ body { margin: 0; }
 /* Header: a white bar across the page, its content in line with the page below */
 .library .top { margin: 0 -16px; padding: 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
 .library .top-inner { display: flex; align-items: center; gap: 16px; max-width: 672px; min-height: 48px; margin: 0 auto; }
-.library .logo { flex: none; color: var(--accent); }
+.library .logo { flex: none; object-fit: contain; color: var(--accent); }
 .library .product { color: var(--muted); font-size: 14px; line-height: 20px; }
 .library .class-name { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; overflow-wrap: anywhere; }
+
+/* Footer: only when config.json fills it in */
+.library .footer { max-width: 672px; margin: 32px auto 0; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
+.library .footer-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.library .footer-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--accent); }
 
 /* Buttons and links */
 .library .button {

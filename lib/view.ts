@@ -1,9 +1,10 @@
 // Pure helpers for the student pages: dates, grouping, filtering, links.
 
-import type { Kind, LibraryFile, Skill } from './parse.ts';
+import { config } from './config.ts';
+import { OTHER, type Kind, type LibraryFile, type Skill } from './parse.ts';
 import { text } from './text.ts';
 
-export const SKILLS: Skill[] = ['Listening', 'Reading', 'Writing', 'Speaking'];
+export const SKILLS: Skill[] = config.categories.map((c) => c.name);
 export const KINDS: Kind[] = ['doc', 'audio', 'pdf', 'image', 'other'];
 
 export function isIsoDate(s: string): boolean {
@@ -29,7 +30,7 @@ export function fileSize(size?: string): string | undefined {
   const bytes = Number(size);
   if (!size || !Number.isFinite(bytes)) return undefined;
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} MB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1).replace('.', text.decimal)} MB`;
 }
 
 // Keeps the order it is given, so newest-first sessions give newest-first months.
@@ -90,18 +91,18 @@ export function kindSummary(files: FileSummary[]): string {
     .join(' · ');
 }
 
-// The four skills present in a session, in fixed order.
+// The categories present in a session, in the order of config.json.
 export function skillsIn(files: FileSummary[]): Skill[] {
   return SKILLS.filter((s) => files.some((f) => f.skill === s));
 }
 
-// Session page order: notes (Google Docs), then each skill, then everything else.
+// Session page order: notes (Google Docs), then each category, then everything else.
 export function sessionSections(files: LibraryFile[]): Array<{ key: string; title: string; files: LibraryFile[] }> {
   const rest = files.filter((f) => f.kind !== 'doc');
   return [
     { key: 'notes', title: text.notes, files: files.filter((f) => f.kind === 'doc') },
-    ...[...SKILLS, 'General' as const].map((s) => ({
-      key: s, title: text.skill[s], files: rest.filter((f) => f.skill === s),
+    ...[...SKILLS, OTHER].map((s, i) => ({
+      key: `c${i}`, title: s === OTHER ? text.other : s, files: rest.filter((f) => f.skill === s),
     })),
   ].filter((s) => s.files.length > 0);
 }
