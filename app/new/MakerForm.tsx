@@ -27,6 +27,7 @@ function LinkBox({ path }: { path: string }) {
       <input id="link" ref={box} readOnly value={url} onFocus={(e) => e.target.select()} />
       <button type="button" className="button primary" onClick={copy}>{t.copy}</button>
       <p role="status">{message}</p>
+      <p className="muted">{t.keepLink}</p>
     </div>
   );
 }

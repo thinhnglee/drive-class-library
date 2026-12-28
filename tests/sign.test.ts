@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { samePin, signFolder, usableSecret, verifyFolder } from '../lib/sign.ts';
+import { samePin, signFolder, usablePin, usableSecret, verifyFolder } from '../lib/sign.ts';
 
 const SECRET = 'test-only-secret-'.repeat(3);
 const FOLDER = '1AbCdEfGhIjKlMnOpQrStUvWxYz';
@@ -27,6 +27,13 @@ test('a missing or short secret is not usable', () => {
   assert.equal(usableSecret(''), undefined);
   assert.equal(usableSecret('x'.repeat(31)), undefined);
   assert.equal(usableSecret('x'.repeat(32)), 'x'.repeat(32));
+});
+
+test('a missing or short PIN is not usable', () => {
+  assert.equal(usablePin(undefined), undefined);
+  assert.equal(usablePin(''), undefined);
+  assert.equal(usablePin('x'.repeat(11)), undefined);
+  assert.equal(usablePin('x'.repeat(12)), 'x'.repeat(12));
 });
 
 test('PIN must match exactly, whatever its length', () => {

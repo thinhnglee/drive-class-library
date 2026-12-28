@@ -1,3 +1,4 @@
+import { config } from '../../lib/config.ts';
 import { downloadUrl, viewUrl } from '../../lib/drive.ts';
 import type { LibraryFile } from '../../lib/parse.ts';
 import { text } from '../../lib/text.ts';
@@ -12,7 +13,7 @@ export function sessionTitle(date: string): string {
 
 function FileRow({ file }: { file: LibraryFile }) {
   const open = file.kind === 'audio' ? text.listen : text.view;
-  const download = downloadUrl(file);
+  const download = config.features.download && downloadUrl(file);
   const size = fileSize(file.size);
   return (
     <li className="file">

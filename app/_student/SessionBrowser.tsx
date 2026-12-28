@@ -2,6 +2,7 @@
 // The only browser code: search box, skill chips and type filter over the session list.
 
 import { useState } from 'react';
+import { config } from '../../lib/config.ts';
 import type { Kind } from '../../lib/parse.ts';
 import { text } from '../../lib/text.ts';
 import {
@@ -16,6 +17,7 @@ interface Item {
   files: FileSummary[];
 }
 
+const { search, filter: hasFilter } = config.features;
 const NO_FILTER: Filter = { query: '', skill: '', kind: '' };
 
 export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
@@ -28,45 +30,55 @@ export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
 
   return (
     <>
-      <section className="filters" aria-label={text.filters}>
-        <div className="search-row">
-          <label className="visually-hidden" htmlFor="query">{text.searchLabel}</label>
-          <input id="query" type="search" autoComplete="off" placeholder={text.searchLabel} value={filter.query}
-            onChange={(e) => setFilter({ ...filter, query: e.target.value })} />
-          <button type="button" className={active ? 'button active' : 'button'} aria-expanded={open}
-            aria-controls="filter-panel" onClick={() => setOpen(!open)}>
-            {text.filterButton(active)}
-          </button>
-        </div>
-
-        <div id="filter-panel" className="filter-panel" hidden={!open}>
-          <div role="group" aria-labelledby="skill-label">
-            <p className="label" id="skill-label">{text.skillLabel}</p>
-            <div className="labels">
-              {(['', ...SKILLS] as const).map((s) => (
-                <button key={s} type="button" className="chip" aria-pressed={filter.skill === s}
-                  onClick={() => setFilter({ ...filter, skill: s })}>
-                  {s ? text.skill[s] : text.all}
-                </button>
-              ))}
-            </div>
+      {(search || hasFilter) && (
+        <section className="filters" aria-label={text.filters}>
+          <div className="search-row">
+            {search && (
+              <>
+                <label className="visually-hidden" htmlFor="query">{text.searchLabel}</label>
+                <input id="query" type="search" autoComplete="off" placeholder={text.searchLabel} value={filter.query}
+                  onChange={(e) => setFilter({ ...filter, query: e.target.value })} />
+              </>
+            )}
+            {hasFilter && (
+              <button type="button" className={active ? 'button active' : 'button'} aria-expanded={open}
+                aria-controls="filter-panel" onClick={() => setOpen(!open)}>
+                {text.filterButton(active)}
+              </button>
+            )}
           </div>
 
-          <label htmlFor="kind">{text.typeLabel}</label>
-          <select id="kind" value={filter.kind}
-            onChange={(e) => setFilter({ ...filter, kind: e.target.value as Kind | '' })}>
-            <option value="">{text.all}</option>
-            {KINDS.map((k) => <option key={k} value={k}>{text.kind[k]}</option>)}
-          </select>
-        </div>
+          {hasFilter && (
+            <div id="filter-panel" className="filter-panel" hidden={!open}>
+              <div role="group" aria-labelledby="skill-label">
+                <p className="label" id="skill-label">{text.skillLabel}</p>
+                <div className="labels">
+                  {(['', ...SKILLS] as const).map((s) => (
+                    <button key={s} type="button" className="chip" aria-pressed={filter.skill === s}
+                      onClick={() => setFilter({ ...filter, skill: s })}>
+                      {s || text.all}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-        <p className="result" role="status">
-          {filtering && (shown.length ? text.found(fileTotal, shown.length) : text.noMatch)}
-        </p>
-        {filtering && (
-          <button type="button" className="button" onClick={() => setFilter(NO_FILTER)}>{text.clearFilters}</button>
-        )}
-      </section>
+              <label htmlFor="kind">{text.typeLabel}</label>
+              <select id="kind" value={filter.kind}
+                onChange={(e) => setFilter({ ...filter, kind: e.target.value as Kind | '' })}>
+                <option value="">{text.all}</option>
+                {KINDS.map((k) => <option key={k} value={k}>{text.kind[k]}</option>)}
+              </select>
+            </div>
+          )}
+
+          <p className="result" role="status">
+            {filtering && (shown.length ? text.found(fileTotal, shown.length) : text.noMatch)}
+          </p>
+          {filtering && (
+            <button type="button" className="button" onClick={() => setFilter(NO_FILTER)}>{text.clearFilters}</button>
+          )}
+        </section>
+      )}
 
       {shown.length > 0 && (
         <section aria-labelledby="sessions">
@@ -90,7 +102,7 @@ export default function SessionBrowser({ sessions }: { sessions: Item[] }) {
                           : s.title && <span className="name">{s.title}</span>}
                         {skillsIn(s.files).length > 0 && (
                           <span className="labels">
-                            {skillsIn(s.files).map((k) => <span key={k} className="skill">{text.skill[k]}</span>)}
+                            {skillsIn(s.files).map((k) => <span key={k} className="skill">{k}</span>)}
                           </span>
                         )}
                       </span>
