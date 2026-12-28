@@ -15,8 +15,8 @@ The rest of this file is for developers. A read-only Next.js app that shows a cl
 
 - Phase 1 (done): file name rules, `lib/parse.ts`.
 - Phase 2 (done): reading Drive, `lib/drive.ts`, plus a check page at `/debug/<folderId>`.
-- Phase 3 (done): student pages, class and session, in `app/_student`. Check route: `/preview/<folderId>` and `/preview/<folderId>/<YYYY-MM-DD>`. All wording is in `lib/text.ts`; grouping and filtering are in `lib/view.ts`.
-- Phase 4 (done): signed student links `/k/<folderId>/<sig>` and the link maker at `/new`, which also checks Drive sharing.
+- Phase 3 (done): student pages, class and session, in `app/_student`. The class page has the latest session, a search box with a "Lọc" button (skill and file type), and session rows with a date tile and file counts. Check route: `/preview/<folderId>` and `/preview/<folderId>/<YYYY-MM-DD>`. All wording is in `lib/text.ts`; grouping and filtering are in `lib/view.ts`.
+- Phase 4 (done): signed student links `/k/<folderId>/<sig>` and the link maker at `/new`, which also checks Drive sharing and shows problems as yellow warnings. The home page only tells students to open their class link.
 
 ## Run
 

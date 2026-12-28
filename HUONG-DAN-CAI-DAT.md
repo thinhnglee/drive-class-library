@@ -87,7 +87,7 @@ Nút dưới đây làm hai việc: tạo một bản sao mã nguồn trong GitH
 4. Trang hiện ba ô `GOOGLE_API_KEY`, `LINK_SECRET`, `TEACHER_PIN`. Dán đúng giá trị vào từng ô, không thêm dấu cách hay dấu ngoặc.
 5. Bấm **Deploy** và đợi vài phút. Khi xong, trang hiện lời chúc mừng và ảnh thu nhỏ của trang web.
 6. Bấm **Continue to Dashboard**. Ở mục **Domains**, bạn thấy địa chỉ kết thúc bằng `.vercel.app`. Đây là địa chỉ trang web, hãy lưu lại.
-7. Mở địa chỉ đó. Trang phải hiện "Thư viện lớp IELTS".
+7. Mở địa chỉ đó. Thanh trên cùng phải hiện "Thư viện lớp IELTS", bên dưới là khung "Mở lớp của bạn".
 
 Chỉ dùng địa chỉ ngắn ở mục **Domains**. Các địa chỉ dài có thêm chuỗi ký tự lạ là bản nội bộ, học viên mở sẽ bị đòi đăng nhập Vercel.
 
@@ -100,11 +100,11 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Các địa chỉ dài c�
 ## Phần 5. Tạo link cho từng lớp
 
 1. Trong Google Drive, bấm chuột phải vào thư mục lớp, chọn **Chia sẻ**, bấm **Sao chép đường liên kết**.
-2. Mở địa chỉ trang web của bạn, thêm `/new` vào cuối. Ví dụ `https://ten-cua-ban.vercel.app/new`. Trang hiện "Tạo link cho lớp".
+2. Mở địa chỉ trang web của bạn, thêm `/new` vào cuối. Ví dụ `https://ten-cua-ban.vercel.app/new`. Trang hiện "Tạo link cho lớp" và một khung trắng có ba ô để điền.
 3. Dán link vào ô **Link thư mục lớp**.
 4. Nên dán thêm link thư mục `IELTS` vào ô **Link thư mục gốc** để kiểm tra.
 5. Nhập PIN, bấm **Kiểm tra và tạo link**.
-6. Kết quả đúng: hiện tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng."
+6. Kết quả đúng nằm trong các khung trắng: tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng." nếu bạn đã làm bước 4. Khung nền vàng là cảnh báo: làm theo lời nhắc trong khung, hoặc xem Phần 7, rồi bấm lại nút. Chưa gửi link khi còn khung vàng.
 7. Bấm **Sao chép link** và gửi link cho lớp.
 8. Mở thử link đó trong cửa sổ ẩn danh để thấy đúng những gì học viên thấy.
 
@@ -112,7 +112,13 @@ Làm lại cho từng lớp. Link không đổi, chỉ cần gửi một lần. 
 
 ## Phần 6. Dùng hằng ngày
 
-Sau mỗi buổi, tải tài liệu vào thẳng thư mục của lớp trên Google Drive. Học viên tải lại trang là thấy, bạn không cần làm gì trên trang web. Trang không đọc các thư mục nằm bên trong thư mục lớp.
+Sau mỗi buổi, tải tài liệu vào thẳng thư mục của lớp trên Google Drive. Học viên tải lại trang là thấy ngay, không phải chờ, bạn không cần làm gì trên trang web. Trang không đọc các thư mục nằm bên trong thư mục lớp.
+
+**Học viên thấy gì**
+
+- Trên cùng là tên lớp, rồi đến khung "Buổi mới nhất" có nút **Mở buổi học**.
+- Ô tìm theo tên tài liệu. Bấm nút **Lọc** bên cạnh để chọn kỹ năng hoặc loại tài liệu. Khi đang lọc, nút ghi số bộ lọc đang dùng, ví dụ **Lọc (1)**.
+- Danh sách các buổi. Mỗi dòng có ô ngày tháng, số tài liệu theo loại, ví dụ "2 bài nghe · 1 PDF · 1 ảnh", và nhãn kỹ năng. Bấm vào dòng để mở buổi đó.
 
 **Đặt tên file để đúng ngày**
 

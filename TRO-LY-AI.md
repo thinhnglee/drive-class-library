@@ -30,7 +30,8 @@ Quy tắc bảo mật, luôn áp dụng:
 - Không bao giờ bảo tôi mở công khai thư mục gốc hay thư mục "Teacher only" trên Google Drive.
 
 Trước khi kết thúc, cùng tôi kiểm tra từng mục:
-- Trang /new báo "Thư mục gốc đã được khóa đúng."
+- Trang chủ hiện khung "Mở lớp của bạn".
+- Trang /new báo "Thư mục gốc đã được khóa đúng." và không còn khung cảnh báo nền vàng.
 - Link của từng lớp mở được trong cửa sổ ẩn danh.
 - Tôi biết cách đặt tên file theo ngày và kỹ năng.
 - Tôi đã lưu ba giá trị bí mật ở nơi an toàn.
