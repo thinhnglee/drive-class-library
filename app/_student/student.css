@@ -1,4 +1,4 @@
-/* Student pages. Mobile first (360 px), one accent color, no animation.
+/* Student pages and link maker. Mobile first (360 px), one accent color, no animation.
    Text colors are at least 4.5:1 and control borders at least 3:1 on their backgrounds. */
 
 body { margin: 0; }
@@ -83,3 +83,10 @@ body { margin: 0; }
   .library .latest .button { width: auto; }
   .library .actions .button { flex: 0 0 8rem; }
 }
+
+/* Link maker */
+.library .notice { margin-top: 1rem; padding: 1rem; border: 1px solid var(--accent); border-radius: 0.75rem; background: var(--card); }
+.library .notice .button { width: 100%; margin-top: 0.75rem; }
+.library .strong { font-weight: 700; }
+.library form .button { width: 100%; margin-top: 1.5rem; }
+.library .button:disabled { opacity: 1; background: var(--muted); border-color: var(--muted); cursor: default; }

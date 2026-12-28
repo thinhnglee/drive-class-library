@@ -97,8 +97,8 @@ export function sessionSections(files: LibraryFile[]): Array<{ key: string; titl
   ].filter((s) => s.files.length > 0);
 }
 
-// Phase 4 replaces these paths with signed links.
-export function previewPath(folderId: string, date?: string, resourceKey?: string): string {
-  const path = ['/preview', folderId, ...(date ? [date] : [])].map((p, i) => (i ? encodeURIComponent(p) : p)).join('/');
+// Path of a class page, or of one session in it. `base` is '/preview/<id>' or '/k/<id>/<sig>'.
+export function pagePath(base: string, date?: string, resourceKey?: string): string {
+  const path = date ? `${base}/${encodeURIComponent(date)}` : base;
   return resourceKey ? `${path}?rk=${encodeURIComponent(resourceKey)}` : path;
 }

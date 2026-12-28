@@ -2,12 +2,12 @@
 // The only browser code: search box, skill chips and type filter over the session list.
 
 import { useState } from 'react';
-import type { Kind } from '../../../lib/parse.ts';
-import { text } from '../../../lib/text.ts';
+import type { Kind } from '../../lib/parse.ts';
+import { text } from '../../lib/text.ts';
 import {
   filterSessions, groupByMonth, isFiltering, KINDS, sessionName, SKILLS, skillsIn,
   type FileSummary, type Filter,
-} from '../../../lib/view.ts';
+} from '../../lib/view.ts';
 
 interface Item {
   date: string;

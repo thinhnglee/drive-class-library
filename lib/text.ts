@@ -66,4 +66,34 @@ export const text = {
   emptyHelp: 'Tài liệu sẽ hiện ở đây sau khi giảng viên tải lên.',
   noSessionTitle: 'Không có tài liệu cho buổi này',
   noSessionHelp: 'Hãy chọn một buổi khác ở trang lớp.',
+
+  // Link maker, for the teacher
+  maker: {
+    title: 'Tạo link cho lớp',
+    help: 'Dán link thư mục lớp trên Google Drive để tạo link gửi cho học viên.',
+    classLabel: 'Link thư mục lớp',
+    rootLabel: 'Link thư mục gốc (không bắt buộc)',
+    rootHelp: 'Dùng để kiểm tra thư mục gốc đã khóa chưa.',
+    pinLabel: 'Mã PIN giảng viên',
+    submit: 'Kiểm tra và tạo link',
+    checking: 'Đang kiểm tra…',
+    wrongPin: 'Mã PIN không đúng.',
+    notConfigured: 'Ứng dụng chưa được cài đặt xong: thiếu GOOGLE_API_KEY, hoặc LINK_SECRET thiếu hay ngắn hơn 32 ký tự.',
+    linkLabel: 'Link gửi cho học viên',
+    copy: 'Sao chép link',
+    copied: 'Đã sao chép link.',
+    copyFailed: 'Chưa sao chép được. Link đã được chọn sẵn, hãy sao chép bằng tay.',
+    classProblem: {
+      bad_link: 'Link thư mục lớp không đúng. Hãy mở thư mục trên Google Drive rồi sao chép lại link.',
+      not_shared: 'Chưa đọc được thư mục lớp. Trên Google Drive, hãy chia sẻ thư mục này ở chế độ "Bất kỳ ai có đường liên kết", quyền "Người xem", rồi thử lại.',
+      failed: 'Chưa kiểm tra được thư mục lớp. Hãy đợi một phút rồi thử lại.',
+    },
+    root: {
+      public: 'Thư mục gốc đang công khai, hãy đổi về "Bị hạn chế".',
+      locked: 'Thư mục gốc đã được khóa đúng.',
+      bad_link: 'Link thư mục gốc không đúng nên chưa kiểm tra được.',
+      same_as_class: 'Link thư mục gốc trùng với link thư mục lớp. Hãy dán link của thư mục chứa các lớp.',
+      failed: 'Chưa kiểm tra được thư mục gốc. Hãy đợi một phút rồi thử lại.',
+    },
+  },
 };

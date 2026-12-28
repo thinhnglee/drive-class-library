@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { groupSessions, type DriveFile } from '../lib/parse.ts';
 import {
   fileSize, filterSessions, fullDate, groupByMonth, isFiltering, isIsoDate,
-  previewPath, searchKey, sessionName, sessionSections, skillsIn, type Filter,
+  pagePath, searchKey, sessionName, sessionSections, skillsIn, type Filter,
 } from '../lib/view.ts';
 
 const PDF = 'application/pdf';
@@ -79,7 +79,7 @@ test('session sections: notes first, then skills, then the rest', () => {
   assert.deepEqual(skillsIn(s.files), ['Listening', 'Reading', 'Writing']);
 });
 
-test('preview links carry the resource key', () => {
-  assert.equal(previewPath('abc'), '/preview/abc');
-  assert.equal(previewPath('abc', '2026-12-21', '0-k'), '/preview/abc/2026-12-21?rk=0-k');
+test('page links carry the resource key', () => {
+  assert.equal(pagePath('/preview/abc'), '/preview/abc');
+  assert.equal(pagePath('/k/abc/sig', '2026-12-21', '0-k'), '/k/abc/sig/2026-12-21?rk=0-k');
 });
