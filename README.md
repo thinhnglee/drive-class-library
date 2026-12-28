@@ -2,10 +2,10 @@
 
 Trang web giúp học viên xem tài liệu lớp IELTS theo từng buổi học. Giảng viên chỉ cần tải file lên Google Drive.
 
-- [Hướng dẫn cài đặt cho giảng viên](HUONG-DAN-CAI-DAT.md): làm trong trình duyệt, không cần biết lập trình.
-- [Nhờ trợ lý AI hướng dẫn](TRO-LY-AI.md): lời nhắc để dán vào Claude hoặc ChatGPT.
+- [Hướng dẫn cài đặt cho giảng viên](HUONG-DAN-CAI-DAT.md): Làm trong trình duyệt, không cần biết lập trình.
+- [Nhờ trợ lý AI hướng dẫn](TRO-LY-AI.md): Lời nhắc để dán vào Claude hoặc ChatGPT.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fdrive-class-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fdrive-class-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
 
 Hãy đọc hướng dẫn trước khi bấm nút. Bạn cần chuẩn bị `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
 
@@ -16,45 +16,55 @@ The rest of this file is for developers. This is a read-only Next.js app. It sho
 | Address | What it shows |
 |---|---|
 | `/` | Tells students to open their class link |
-| `/k/<folderId>/<sig>` | Class page for students: latest session, search box, "Lọc" button (category and file type), session list |
-| `/k/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
+| `/class/<folderId>/<sig>` | Class page for students: Latest session, search box, "Lọc" button (category and file type), session list |
+| `/class/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
+| `/k/...` | Old class links. They redirect to `/class/...` for good |
 | `/new` | Link maker for the teacher. Needs `TEACHER_PIN`, at least 12 random characters. If it is shorter, the page stays off. Also checks Drive sharing and shows problems as yellow warnings |
 | `/preview/<folderId>`, `/debug/<folderId>` | Check pages for developers. They work only with `DEBUG_PAGE=1` |
+
+Keep only the pages you need open. A page that is off returns 404.
+
+| Page | Who uses it | On by default | How to turn it on or off |
+|---|---|---|---|
+| `/` | Everyone | Yes | Always on. It shows no class data |
+| `/class/...` | Students with a link | Yes | To close one class, stop sharing its Drive folder. To open it, share the folder again |
+| `/new` | Teacher | Only if `TEACHER_PIN` is set | To close it, remove `TEACHER_PIN` on Vercel and redeploy. Links already sent still work. To open it, add `TEACHER_PIN` and redeploy |
+| `/preview/...`, `/debug/...` | Developers | No | Set `DEBUG_PAGE=1` in `.env.local` on your own computer. Never set it on Vercel |
 
 ## Run
 
 You need Node 22.18 or newer.
 
 1. Run `npm install`.
-   You should see: packages added, with no errors.
+   You should see: Packages added, with no errors.
 2. Run `npm test`. This needs no Google key.
    You should see: `fail 0`.
-3. Copy `env.example` to `.env.local` and fill in the values. Never commit this file. Set `DEBUG_PAGE=1` only to use the check pages.
+3. Copy `env.example` to `.env.local` and fill in the values. Never commit this file. Set `DEBUG_PAGE=1` only to use the check pages, and never on Vercel.
    You should see: `git status` does not list `.env.local`.
 4. Run `npm run dev`.
    You should see: `Ready` and the address `http://localhost:3000`.
 5. Open `http://localhost:3000/preview/<folderId>` with the ID of a shared class folder. If the share link has `resourcekey=...`, add `?rk=<that value>`.
-   You should see: the class page.
+   You should see: The class page.
 6. Remove `DEBUG_PAGE` when you finish, then restart the app.
    You should see: `/preview` and `/debug` return 404.
 
-**Done when:** the tests pass, the class page opens, and the check pages are off again.
+**Done when:** The tests pass, the class page opens, and the check pages are off again.
 
 ## Customize
 
 1. Edit `config.json`. Use the table below.
-   You should see: valid JSON, with quotes and commas in place.
+   You should see: Valid JSON, with quotes and commas in place.
 2. Run `npm test`.
    You should see: `fail 0`. If a field is wrong, the test "the config.json in the project is valid" names it.
 3. Restart `npm run dev`, or commit the change to `main` to redeploy on Vercel.
-   You should see: your change on the site. Vercel needs a few minutes.
+   You should see: Your change on the site. Vercel needs a few minutes.
 
 | Field | What it sets | Rules |
 |---|---|---|
-| `name` | Product name | Up to 60 characters. Empty: the default name |
+| `name` | Product name | Up to 60 characters. Empty: The default name |
 | `description` | Text on the home page and in link previews | Up to 200 characters |
 | `teacher` | Teacher name in the footer | Up to 60 characters |
-| `logo` | Logo in the header | A file in `public/`, such as `/logo.png`, or an `https` link. Empty: the book icon |
+| `logo` | Logo in the header | A file in `public/`, such as `/logo.png`, or an `https` link. Empty: The book icon |
 | `color` | Main color | `#` and 6 digits, such as `#0b6e4f`. Must be dark enough to read |
 | `language` | App language | `vi` or `en` |
 | `categories` | Categories for sorting files and for the "Lọc" filter | 1 to 12 items. Each has a unique `name` and `prefix`. One may have `"audio": true` |
@@ -66,16 +76,16 @@ You need Node 22.18 or newer.
 - Everything in `config.json` is public. Never put a secret in it. `GOOGLE_API_KEY`, `LINK_SECRET`, `TEACHER_PIN` and `DEBUG_PAGE` stay in environment variables. The app ignores them in this file, but they would still be in the Git history.
 - `"download": false` only hides the button. Students can still download from Google Drive.
 
-**Done when:** the site shows your change, the build log has no `config.json` warning, and an old class link still opens.
+**Done when:** The site shows your change, the build log has no `config.json` warning, and an old class link still opens.
 
 ## Rules
 
-- Date: if a name starts with exactly 8 digits, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 60 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
+- Date: If a name starts with exactly 8 digits, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 60 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
 - Type comes from the MIME type. An optional prefix such as "L - " sets the category. The categories and prefixes are in `config.json`. Audio without a prefix goes to the category with `"audio": true`. Other files go to "Tài liệu khác".
-- Drive: the app lists the folder with an API key. This works only for folders shared "Anyone with the link". It reads every page of results, and starts again once if Drive rejects a page token. It sends the resource key header when the folder has one. It never downloads files. Students open them in Google Drive.
-- Links: `<sig>` is the base64url HMAC-SHA256 of the folder ID with `LINK_SECRET`. A wrong one gives 404. To turn off one link, stop sharing its folder. Changing `LINK_SECRET` breaks every link.
-- Sharing: each class folder is shared "Anyone with the link", Viewer. The root folder stays restricted. `/new` checks both.
-- Caching: none. Drive is read fresh on every page load, so a new upload shows on the next reload.
+- Drive: The app lists the folder with an API key. This works only for folders shared "Anyone with the link". It reads every page of results, and starts again once if Drive rejects a page token. It sends the resource key header when the folder has one. It never downloads files. Students open them in Google Drive.
+- Links: `<sig>` is the base64url HMAC-SHA256 of the folder ID with `LINK_SECRET`. A wrong one gives 404. To turn off one link, stop sharing its folder. Changing `LINK_SECRET` breaks every link. Keep the redirect from `/k` to `/class` in `next.config.ts`, because old links use it.
+- Sharing: Each class folder is shared "Anyone with the link", Viewer. The root folder stays restricted. `/new` checks both.
+- Caching: None. Drive is read fresh on every page load, so a new upload shows on the next reload.
 
 Variables for Vercel are listed in `env.example`.
 
@@ -97,9 +107,9 @@ Variables for Vercel are listed in `env.example`.
 
 **Commands**
 
-- `npm test`: must show `fail 0`.
-- `npm run build`: must finish with no error and no `config.json` warning.
-- `npm run dev`: local app at `http://localhost:3000`.
+- `npm test`: Must show `fail 0`.
+- `npm run build`: Must finish with no error and no `config.json` warning.
+- `npm run dev`: Local app at `http://localhost:3000`.
 
 **Rules**
 

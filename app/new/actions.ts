@@ -34,7 +34,7 @@ export async function makeLink(_previous: MakerResult | null, form: FormData): P
     checkRoot(field('root'), field('class'), { apiKey }),
   ]);
   const path = folder.status === 'ok'
-    ? pagePath(`/k/${folder.id}/${signFolder(folder.id, secret)}`, undefined, folder.resourceKey)
+    ? pagePath(`/class/${folder.id}/${signFolder(folder.id, secret)}`, undefined, folder.resourceKey)
     : undefined;
   return { folder, path, root };
 }

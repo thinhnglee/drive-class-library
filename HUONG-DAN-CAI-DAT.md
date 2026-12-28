@@ -61,39 +61,39 @@ IELTS (thư mục gốc)      Bị hạn chế
 **Tạo thư mục**
 
 1. Mở <https://drive.google.com>.
-   Bạn sẽ thấy: các file trong Drive của bạn.
+   Bạn sẽ thấy: Các file trong Drive của bạn.
 2. Bấm **Mới**, chọn **Thư mục mới**.
-   Bạn sẽ thấy: ô để nhập tên thư mục.
+   Bạn sẽ thấy: Ô để nhập tên thư mục.
 3. Gõ `IELTS`, bấm **Tạo**.
-   Bạn sẽ thấy: thư mục `IELTS` trong danh sách.
+   Bạn sẽ thấy: Thư mục `IELTS` trong danh sách.
 4. Bấm đúp vào thư mục `IELTS`.
-   Bạn sẽ thấy: một thư mục trống.
+   Bạn sẽ thấy: Một thư mục trống.
 5. Tạo cho mỗi lớp một thư mục, làm như bước 2 và 3. Tên thư mục là tên lớp mà học viên sẽ thấy.
-   Bạn sẽ thấy: các thư mục lớp nằm trong `IELTS`.
+   Bạn sẽ thấy: Các thư mục lớp nằm trong `IELTS`.
 6. Tạo thêm thư mục `Teacher only`, cũng trong `IELTS`.
    Bạn sẽ thấy: `Teacher only` nằm cạnh các thư mục lớp.
 
 **Khóa thư mục gốc trước**
 
-Làm đúng thứ tự: khóa thư mục gốc trước, chia sẻ từng lớp sau. Khóa thư mục gốc có thể khóa luôn các thư mục lớp bên trong. Nếu thư mục gốc của bạn có tên khác, ví dụ `data`, hãy làm giống như với `IELTS`.
+Làm đúng thứ tự: Khóa thư mục gốc trước, chia sẻ từng lớp sau. Khóa thư mục gốc có thể khóa luôn các thư mục lớp bên trong. Nếu thư mục gốc của bạn có tên khác, ví dụ `data`, hãy làm giống như với `IELTS`.
 
 7. Quay lại Drive của bạn. Bấm chuột phải vào `IELTS`, chọn **Chia sẻ**.
-   Bạn sẽ thấy: cửa sổ chia sẻ, có mục **Quyền truy cập chung**.
+   Bạn sẽ thấy: Cửa sổ chia sẻ, có mục **Quyền truy cập chung**.
 8. Xem mục **Quyền truy cập chung**. Nếu mục này chưa ghi **Bị hạn chế**, hãy đổi lại.
-   Bạn sẽ thấy: chữ **Bị hạn chế**.
+   Bạn sẽ thấy: Chữ **Bị hạn chế**.
 9. Bấm **Xong**.
-   Bạn sẽ thấy: cửa sổ đóng lại.
+   Bạn sẽ thấy: Cửa sổ đóng lại.
 
 **Chia sẻ từng thư mục lớp sau**
 
 10. Bấm chuột phải vào một thư mục lớp, chọn **Chia sẻ**.
-    Bạn sẽ thấy: cửa sổ chia sẻ của thư mục lớp đó.
+    Bạn sẽ thấy: Cửa sổ chia sẻ của thư mục lớp đó.
 11. Ở mục **Quyền truy cập chung**, bấm mũi tên xuống, chọn **Bất kỳ ai có đường liên kết**.
-    Bạn sẽ thấy: chữ **Bất kỳ ai có đường liên kết**, ô bên cạnh ghi **Người xem**.
+    Bạn sẽ thấy: Chữ **Bất kỳ ai có đường liên kết**, ô bên cạnh ghi **Người xem**.
 12. Bấm **Xong**.
-    Bạn sẽ thấy: cửa sổ đóng lại.
+    Bạn sẽ thấy: Cửa sổ đóng lại.
 13. Làm lại bước 10 đến 12 cho các lớp còn lại, kể cả lớp đã chia sẻ trước đây. Không chia sẻ `Teacher only`.
-    Bạn sẽ thấy: mọi thư mục lớp đều đã được chia sẻ.
+    Bạn sẽ thấy: Mọi thư mục lớp đều đã được chia sẻ.
 
 Khi có trang web, bạn sẽ kiểm tra lại từng lớp ở trang `/new` (Phần 5). Mỗi khi đổi quyền của thư mục gốc, hãy làm lại bước 10 đến 13, rồi kiểm tra ở `/new`.
 
@@ -114,46 +114,46 @@ Việc này không cần thẻ ngân hàng. Nếu trang mời dùng thử hoặc
 **Tạo dự án**
 
 1. Mở <https://console.cloud.google.com> và đăng nhập Gmail.
-   Bạn sẽ thấy: trang Google Cloud. Lần đầu, trang có thể hỏi quốc gia và điều khoản, hoặc yêu cầu bật xác minh 2 bước.
+   Bạn sẽ thấy: Trang Google Cloud. Lần đầu, trang có thể hỏi quốc gia và điều khoản, hoặc yêu cầu bật xác minh 2 bước.
 2. Mở <https://console.cloud.google.com/projectcreate>.
-   Bạn sẽ thấy: ô **Project name**.
+   Bạn sẽ thấy: Ô **Project name**.
 3. Gõ `ielts-library`, bấm **Create**.
-   Bạn sẽ thấy: thông báo đang tạo dự án. Đợi vài giây.
+   Bạn sẽ thấy: Thông báo đang tạo dự án. Đợi vài giây.
 4. Bấm ô chọn dự án ở thanh trên cùng, chọn `ielts-library`.
-   Bạn sẽ thấy: ô này ghi `ielts-library`.
+   Bạn sẽ thấy: Ô này ghi `ielts-library`.
 
 **Bật Google Drive API**
 
 5. Mở <https://console.cloud.google.com/apis/library/drive.googleapis.com>.
-   Bạn sẽ thấy: tên **Google Drive API** và nút **Enable**.
+   Bạn sẽ thấy: Tên **Google Drive API** và nút **Enable**.
 6. Bấm **Enable**.
-   Bạn sẽ thấy: trang quản lý của Google Drive API.
+   Bạn sẽ thấy: Trang quản lý của Google Drive API.
 
 **Tạo key**
 
 7. Mở <https://console.cloud.google.com/apis/credentials>.
-   Bạn sẽ thấy: trang **Credentials**.
+   Bạn sẽ thấy: Trang **Credentials**.
 8. Bấm **Create credentials**, chọn **API key**.
-   Bạn sẽ thấy: cửa sổ tạo key.
+   Bạn sẽ thấy: Cửa sổ tạo key.
 9. Ở ô tên, gõ `ielts-library`. Nếu cửa sổ bắt chọn API, chọn duy nhất **Google Drive API**. Nếu có ô nói về **service account**, không đánh dấu.
-   Bạn sẽ thấy: tên vừa gõ.
+   Bạn sẽ thấy: Tên vừa gõ.
 10. Bấm **Create**.
-    Bạn sẽ thấy: một chuỗi dài gồm chữ và số. Đây là `GOOGLE_API_KEY`.
+    Bạn sẽ thấy: Một chuỗi dài gồm chữ và số. Đây là `GOOGLE_API_KEY`.
 11. Bấm nút sao chép, rồi lưu chuỗi đó vào chỗ an toàn.
-    Bạn sẽ thấy: key `ielts-library` trong danh sách của trang **Credentials**.
+    Bạn sẽ thấy: Key `ielts-library` trong danh sách của trang **Credentials**.
 
 **Giới hạn key**
 
 12. Trong danh sách, bấm vào tên key `ielts-library`.
-    Bạn sẽ thấy: trang cài đặt của key.
+    Bạn sẽ thấy: Trang cài đặt của key.
 13. Ở phần **API restrictions**, chọn **Restrict key**.
-    Bạn sẽ thấy: ô để chọn API.
+    Bạn sẽ thấy: Ô để chọn API.
 14. Chọn duy nhất **Google Drive API**.
-    Bạn sẽ thấy: chỉ có **Google Drive API** được chọn.
+    Bạn sẽ thấy: Chỉ có **Google Drive API** được chọn.
 15. Ở phần **Application restrictions**, chọn **None**.
     Bạn sẽ thấy: **None** được chọn.
 16. Bấm **Save**.
-    Bạn sẽ thấy: thông báo đã lưu. Thay đổi có thể cần vài phút để có tác dụng.
+    Bạn sẽ thấy: Thông báo đã lưu. Thay đổi có thể cần vài phút để có tác dụng.
 
 Không chọn giới hạn theo trang web (**Websites**). Giới hạn này chỉ dùng khi trình duyệt gọi Google Drive. Ở đây, máy chủ của trang web gọi Google Drive, nên chọn **Websites** sẽ làm key bị từ chối.
 
@@ -168,17 +168,17 @@ Nếu không tìm thấy **Google Drive API** trong danh sách, bước 6 chưa 
 ## Phần 3. Tạo LINK_SECRET và TEACHER_PIN
 
 1. Mở <https://bitwarden.com/password-generator/>.
-   Bạn sẽ thấy: một chuỗi ngẫu nhiên. Trang này tạo chuỗi ngay trên máy bạn, không cần tài khoản.
+   Bạn sẽ thấy: Một chuỗi ngẫu nhiên. Trang này tạo chuỗi ngay trên máy bạn, không cần tài khoản.
 2. Chọn kiểu mật khẩu (**Password**), bật chữ hoa, chữ thường và số, tắt ký tự đặc biệt.
-   Bạn sẽ thấy: chuỗi chỉ còn chữ và số.
+   Bạn sẽ thấy: Chuỗi chỉ còn chữ và số.
 3. Kéo độ dài lên **64**.
-   Bạn sẽ thấy: chuỗi dài 64 ký tự.
+   Bạn sẽ thấy: Chuỗi dài 64 ký tự.
 4. Sao chép chuỗi đó, lưu lại với tên `LINK_SECRET`.
-   Bạn sẽ thấy: chuỗi nằm trong chỗ lưu của bạn.
+   Bạn sẽ thấy: Chuỗi nằm trong chỗ lưu của bạn.
 5. Đổi độ dài thành **16**.
-   Bạn sẽ thấy: một chuỗi mới, ngắn hơn.
+   Bạn sẽ thấy: Một chuỗi mới, ngắn hơn.
 6. Sao chép chuỗi mới, lưu lại với tên `TEACHER_PIN`.
-   Bạn sẽ thấy: hai chuỗi khác nhau trong chỗ lưu của bạn.
+   Bạn sẽ thấy: Hai chuỗi khác nhau trong chỗ lưu của bạn.
 
 Đừng tự nghĩ ra hai giá trị này và đừng nhờ AI tạo. Chỉ dùng chữ và số, vì ký tự như `#` hay `$` có thể gây lỗi.
 
@@ -192,24 +192,24 @@ Nếu không tìm thấy **Google Drive API** trong danh sách, bước 6 chưa 
 
 Nút dưới đây làm hai việc. Nó tạo một bản sao mã nguồn trong GitHub của bạn, rồi đưa trang web lên Vercel.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fdrive-class-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fdrive-class-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
 
 1. Đăng nhập GitHub trong cùng trình duyệt.
-   Bạn sẽ thấy: trang chủ GitHub của bạn.
+   Bạn sẽ thấy: Trang chủ GitHub của bạn.
 2. Bấm nút **Deploy** ở trên.
-   Bạn sẽ thấy: trang Vercel. Nếu chưa có tài khoản, trang sẽ mời đăng ký.
+   Bạn sẽ thấy: Trang Vercel. Nếu chưa có tài khoản, trang sẽ mời đăng ký.
 3. Nếu được mời đăng ký, chọn loại dành cho dự án cá nhân, rồi chọn **Continue with GitHub**.
-   Bạn sẽ thấy: trang tạo dự án mới.
+   Bạn sẽ thấy: Trang tạo dự án mới.
 4. Ở phần nơi lưu bản sao (**Git repository**), chọn GitHub và tên tài khoản của bạn. Nếu được hỏi quyền, bấm **Install** hoặc **Authorize**.
-   Bạn sẽ thấy: tên tài khoản của bạn và tên `ielts-library`.
+   Bạn sẽ thấy: Tên tài khoản của bạn và tên `ielts-library`.
 5. Giữ bản sao ở chế độ riêng tư (**Private**), bấm **Create**.
-   Bạn sẽ thấy: ba ô `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
+   Bạn sẽ thấy: Ba ô `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
 6. Dán đúng giá trị vào từng ô. Không thêm dấu cách hay dấu ngoặc.
-   Bạn sẽ thấy: cả ba ô đều có giá trị.
+   Bạn sẽ thấy: Cả ba ô đều có giá trị.
 7. Bấm **Deploy** và đợi vài phút.
-   Bạn sẽ thấy: lời chúc mừng và ảnh thu nhỏ của trang web.
+   Bạn sẽ thấy: Lời chúc mừng và ảnh thu nhỏ của trang web.
 8. Bấm **Continue to Dashboard**.
-   Bạn sẽ thấy: mục **Domains**, có địa chỉ kết thúc bằng `.vercel.app`.
+   Bạn sẽ thấy: Mục **Domains**, có địa chỉ kết thúc bằng `.vercel.app`.
 9. Lưu địa chỉ ngắn đó, rồi mở nó.
    Bạn sẽ thấy: "Thư viện lớp IELTS" ở trên cùng, bên dưới là khung "Mở lớp của bạn".
 
@@ -217,16 +217,16 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có th
 
 **Cách khác, nếu nút Deploy không chạy**
 
-1. Mở <https://github.com/thinhnglee/ielts-library>.
-   Bạn sẽ thấy: danh sách file và nút **Use this template**. Nút này chỉ có khi chủ mã nguồn đã bật chế độ mẫu.
+1. Mở <https://github.com/thinhnglee/drive-class-library>.
+   Bạn sẽ thấy: Danh sách file và nút **Use this template**. Nút này chỉ có khi chủ mã nguồn đã bật chế độ mẫu.
 2. Bấm **Use this template**, chọn **Create a new repository**.
-   Bạn sẽ thấy: trang tạo bản sao.
+   Bạn sẽ thấy: Trang tạo bản sao.
 3. Đặt tên `ielts-library`, chọn **Private**, bấm nút tạo.
-   Bạn sẽ thấy: bản sao trong tài khoản của bạn.
+   Bạn sẽ thấy: Bản sao trong tài khoản của bạn.
 4. Mở <https://vercel.com/new>, tìm `ielts-library`, bấm **Import**.
-   Bạn sẽ thấy: trang cài đặt dự án.
+   Bạn sẽ thấy: Trang cài đặt dự án.
 5. Mở phần **Environment Variables**, thêm đủ ba tên và ba giá trị.
-   Bạn sẽ thấy: ba dòng `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
+   Bạn sẽ thấy: Ba dòng `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
 6. Làm tiếp từ bước 7 ở trên.
 
 **Xong khi**
@@ -237,25 +237,25 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có th
 ## Phần 5. Tạo link cho từng lớp
 
 1. Trong Google Drive, bấm chuột phải vào thư mục lớp, chọn **Chia sẻ**.
-   Bạn sẽ thấy: cửa sổ chia sẻ.
+   Bạn sẽ thấy: Cửa sổ chia sẻ.
 2. Bấm **Sao chép đường liên kết**.
-   Bạn sẽ thấy: thông báo đã sao chép.
+   Bạn sẽ thấy: Thông báo đã sao chép.
 3. Mở địa chỉ trang web của bạn, thêm `/new` vào cuối. Ví dụ `https://ten-cua-ban.vercel.app/new`.
    Bạn sẽ thấy: "Tạo link cho lớp" và một khung trắng có ba ô để điền.
 4. Dán link vào ô **Link thư mục lớp**.
-   Bạn sẽ thấy: link bắt đầu bằng `https://drive.google.com`.
+   Bạn sẽ thấy: Link bắt đầu bằng `https://drive.google.com`.
 5. Sao chép link của thư mục `IELTS` theo cách tương tự, dán vào ô **Link thư mục gốc**. Ô này không bắt buộc, nhưng nên điền để kiểm tra.
-   Bạn sẽ thấy: hai ô có hai link khác nhau.
+   Bạn sẽ thấy: Hai ô có hai link khác nhau.
 6. Nhập PIN, bấm **Kiểm tra và tạo link**.
-   Bạn sẽ thấy: tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng."
+   Bạn sẽ thấy: Tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng."
 7. Nếu có khung nền vàng, đó là cảnh báo. Làm theo lời nhắc trong khung hoặc xem Phần 7, rồi bấm lại nút.
-   Bạn sẽ thấy: không còn khung vàng.
-8. Bấm **Sao chép link**.
-   Bạn sẽ thấy: "Đã sao chép link."
+   Bạn sẽ thấy: Không còn khung vàng.
+8. Xem ô **Link gửi cho học viên**, rồi bấm **Sao chép link**.
+   Bạn sẽ thấy: Link có `/class/` trong địa chỉ, và dòng "Đã sao chép link."
 9. Mở link đó trong cửa sổ ẩn danh.
-   Bạn sẽ thấy: trang lớp, giống như học viên thấy.
+   Bạn sẽ thấy: Trang lớp, giống như học viên thấy.
 10. Gửi link cho lớp.
-    Bạn sẽ thấy: tin nhắn có link trong nhóm lớp.
+    Bạn sẽ thấy: Tin nhắn có link trong nhóm lớp.
 
 Làm lại cho từng lớp. Ai có link cũng xem được. Hãy nhắc học viên không gửi link ra ngoài lớp.
 
@@ -272,11 +272,11 @@ Làm lại cho từng lớp. Ai có link cũng xem được. Hãy nhắc học v
 **Sau mỗi buổi học**
 
 1. Đặt tên file theo hai bảng bên dưới.
-   Bạn sẽ thấy: tên file có ngày và kỹ năng.
+   Bạn sẽ thấy: Tên file có ngày và kỹ năng.
 2. Tải file vào thẳng thư mục của lớp trên Google Drive. Trang web không đọc các thư mục nằm bên trong thư mục lớp.
-   Bạn sẽ thấy: file nằm trong thư mục lớp.
+   Bạn sẽ thấy: File nằm trong thư mục lớp.
 3. Mở link lớp, hoặc tải lại trang nếu đang mở.
-   Bạn sẽ thấy: tài liệu mới trong đúng buổi học. Bạn không cần làm gì trên trang web.
+   Bạn sẽ thấy: Tài liệu mới trong đúng buổi học. Bạn không cần làm gì trên trang web.
 
 **Đặt tên file để đúng ngày**
 
@@ -325,25 +325,53 @@ File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu 
 - Ô tìm theo tên tài liệu. Bấm nút **Lọc** bên cạnh để chọn kỹ năng hoặc loại tài liệu. Khi đang lọc, nút ghi số bộ lọc đang dùng, ví dụ **Lọc (1)**.
 - Danh sách các buổi. Mỗi dòng có ô ngày tháng, số tài liệu theo loại, ví dụ "2 bài nghe · 1 PDF · 1 ảnh", và nhãn kỹ năng. Bấm vào dòng để mở buổi đó.
 
-**Khi có lớp mới:** tạo thư mục mới, chia sẻ như Phần 1, tạo link như Phần 5.
+**Khi có lớp mới:** Tạo thư mục mới, chia sẻ như Phần 1, tạo link như Phần 5.
 
-**Khi lớp kết thúc:** đổi thư mục lớp về **Bị hạn chế**. Link của lớp đó sẽ ngừng hoạt động.
+**Khi lớp kết thúc:** Đổi thư mục lớp về **Bị hạn chế**. Link của lớp đó sẽ ngừng hoạt động.
+
+**Các trang và cách bật, tắt**
+
+Chỉ nên mở những trang đang cần. Trang đã tắt sẽ hiện "Không tìm thấy trang".
+
+| Trang | Ai dùng | Mặc định | Cách bật hoặc tắt |
+|---|---|---|---|
+| `/` (trang chủ) | Mọi người | Bật | Luôn bật. Trang này chỉ nhắc học viên mở link lớp |
+| `/class/...` (trang lớp và từng buổi học) | Học viên có link | Bật | Tắt một lớp: Đổi thư mục lớp về **Bị hạn chế**. Bật lại: Chia sẻ như Phần 1 |
+| `/new` (tạo link) | Giảng viên | Bật nếu có `TEACHER_PIN` | Tắt: Xóa `TEACHER_PIN` trên Vercel, rồi **Redeploy**. Bật lại: Thêm `TEACHER_PIN`, rồi **Redeploy** |
+| `/preview/...` và `/debug/...` (kiểm tra) | Người phát triển | Tắt | Chỉ bật trên máy tính cá nhân, bằng `DEBUG_PAGE=1` trong file `.env.local`. Không bao giờ thêm `DEBUG_PAGE` trên Vercel |
+
+Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt động.
+
+Link lớp tạo trước đây có `/k/` trong địa chỉ. Link đó vẫn mở đúng lớp và tự chuyển sang `/class/`. Bạn không cần gửi lại link.
+
+1. Kiểm tra bạn đã lưu `TEACHER_PIN` ở chỗ an toàn.
+   Bạn sẽ thấy: Mã PIN trong chỗ lưu của bạn.
+2. Trên Vercel, mở danh sách biến theo bước 1 và 2 của mục "Sửa một biến trên Vercel" ở Phần 7.
+   Bạn sẽ thấy: `TEACHER_PIN` trong danh sách.
+3. Ở dòng `TEACHER_PIN`, bấm dấu ba chấm, chọn xóa (**Remove** hoặc **Delete**), rồi xác nhận.
+   Bạn sẽ thấy: `TEACHER_PIN` không còn trong danh sách.
+4. Làm bước 4 và 5 của mục "Sửa một biến trên Vercel" để chạy lại trang web.
+   Bạn sẽ thấy: Bản mới chạy xong.
+5. Mở `/new`.
+   Bạn sẽ thấy: "Không tìm thấy trang".
 
 **Xong khi**
 
 - [ ] File mới hiện đúng ngày và đúng kỹ năng trên trang lớp.
+- [ ] Trên Vercel không có biến `DEBUG_PAGE`.
+- [ ] Nếu không cần tạo link, `/new` hiện "Không tìm thấy trang".
 
 ## Phần 7. Lỗi thường gặp
 
 | Bạn thấy | Cách xử lý |
 |---|---|
-| Mở `/new` hiện "Không tìm thấy trang" | Thiếu `TEACHER_PIN`. Thêm biến theo mục "Sửa một biến trên Vercel" |
+| Mở `/new` hiện "Không tìm thấy trang" | Trang đang tắt vì không có `TEACHER_PIN`. Muốn bật, hãy thêm biến theo mục "Sửa một biến trên Vercel" |
 | "Trang này đang tắt vì TEACHER_PIN quá ngắn" | Tạo PIN mới có ít nhất 12 ký tự ngẫu nhiên theo Phần 3, rồi sửa biến trên Vercel |
 | "Mã PIN không đúng" | Nhập lại. Sau mỗi lần sai, trang chờ khoảng 1 giây. Chú ý chữ hoa, chữ thường và dấu cách thừa |
 | "Ứng dụng chưa được cài đặt xong" | Thiếu `GOOGLE_API_KEY`, hoặc `LINK_SECRET` ngắn hơn 32 ký tự |
 | "Chưa đọc được thư mục lớp" | Thư mục lớp chưa ở chế độ **Bất kỳ ai có đường liên kết**. Lỗi này hay gặp sau khi khóa thư mục gốc. Làm lại bước 10 đến 12 của Phần 1 |
 | "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, làm lại Phần 2. Key có thể sai, bị giới hạn nhầm, hoặc chưa bật Google Drive API |
-| "Thư mục gốc đang công khai" | Làm lại bước 7 đến 13 của Phần 1, đúng thứ tự: khóa thư mục gốc trước, chia sẻ lại từng lớp sau. Rồi kiểm tra từng lớp ở `/new` |
+| "Thư mục gốc đang công khai" | Làm lại bước 7 đến 13 của Phần 1, đúng thứ tự: Khóa thư mục gốc trước, chia sẻ lại từng lớp sau. Rồi kiểm tra từng lớp ở `/new` |
 | Học viên mở link thấy "Không tìm thấy trang" | Link bị sao chép thiếu, hoặc `LINK_SECRET` đã đổi. Tạo lại link ở `/new` |
 | Học viên thấy trang đăng nhập Vercel | Bạn đã dùng địa chỉ dài. Tạo lại link từ địa chỉ ngắn ở mục **Domains** |
 | "Lớp chưa có tài liệu" | File đang nằm trong thư mục con. Chuyển ra thẳng thư mục lớp |
@@ -352,21 +380,21 @@ File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu 
 **Sửa một biến trên Vercel**
 
 1. Mở <https://vercel.com>, chọn dự án `ielts-library`.
-   Bạn sẽ thấy: trang của dự án.
+   Bạn sẽ thấy: Trang của dự án.
 2. Vào **Settings**, chọn **Environment Variables**.
-   Bạn sẽ thấy: danh sách biến.
+   Bạn sẽ thấy: Danh sách biến.
 3. Thêm hoặc sửa biến, bấm **Save**.
-   Bạn sẽ thấy: biến trong danh sách. Thay đổi chưa có tác dụng ngay.
+   Bạn sẽ thấy: Biến trong danh sách. Thay đổi chưa có tác dụng ngay.
 4. Vào **Deployments**. Ở dòng trên cùng, bấm dấu ba chấm, chọn **Redeploy**.
-   Bạn sẽ thấy: cửa sổ xác nhận.
+   Bạn sẽ thấy: Cửa sổ xác nhận.
 5. Bấm **Redeploy** lần nữa và đợi vài phút.
-   Bạn sẽ thấy: bản mới chạy xong.
+   Bạn sẽ thấy: Bản mới chạy xong.
 
 **Nếu lỡ để lộ thông tin bí mật**
 
-- `GOOGLE_API_KEY`: ở trang **Credentials** của Google Cloud, xóa key cũ. Tạo key mới theo Phần 2, rồi sửa biến trên Vercel.
-- `TEACHER_PIN`: tạo PIN mới theo Phần 3, rồi sửa biến trên Vercel.
-- `LINK_SECRET`: tạo chuỗi mới theo Phần 3, rồi sửa biến trên Vercel. Mọi link cũ sẽ hỏng. Bạn phải tạo và gửi lại link cho tất cả các lớp.
+- `GOOGLE_API_KEY`: Ở trang **Credentials** của Google Cloud, xóa key cũ. Tạo key mới theo Phần 2, rồi sửa biến trên Vercel.
+- `TEACHER_PIN`: Tạo PIN mới theo Phần 3, rồi sửa biến trên Vercel.
+- `LINK_SECRET`: Tạo chuỗi mới theo Phần 3, rồi sửa biến trên Vercel. Mọi link cũ sẽ hỏng. Bạn phải tạo và gửi lại link cho tất cả các lớp.
 
 **Xong khi**
 
@@ -377,17 +405,17 @@ File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu 
 Bạn có thể đổi tên, màu, logo, danh mục, liên hệ và chân trang trong file `config.json`.
 
 1. Mở bản sao `ielts-library` trong GitHub của bạn.
-   Bạn sẽ thấy: danh sách file.
+   Bạn sẽ thấy: Danh sách file.
 2. Bấm vào file `config.json`.
-   Bạn sẽ thấy: nội dung file.
+   Bạn sẽ thấy: Nội dung file.
 3. Bấm biểu tượng bút chì ở góc trên bên phải.
-   Bạn sẽ thấy: nội dung file sửa được.
+   Bạn sẽ thấy: Nội dung file sửa được.
 4. Sửa giá trị bên phải dấu hai chấm. Giữ nguyên tên mục, dấu ngoặc kép và dấu phẩy.
-   Bạn sẽ thấy: giá trị mới.
+   Bạn sẽ thấy: Giá trị mới.
 5. Bấm **Commit changes**, rồi bấm lại lần nữa trong cửa sổ xác nhận.
-   Bạn sẽ thấy: file `config.json` với giá trị mới.
+   Bạn sẽ thấy: File `config.json` với giá trị mới.
 6. Đợi vài phút để Vercel tạo bản mới, rồi tải lại trang web.
-   Bạn sẽ thấy: thay đổi của bạn trên trang web.
+   Bạn sẽ thấy: Thay đổi của bạn trên trang web.
 
 | Mục | Dùng để |
 |---|---|
@@ -400,7 +428,7 @@ Bạn có thể đổi tên, màu, logo, danh mục, liên hệ và chân trang 
 | `categories` | Danh mục (`name`) và chữ ở đầu tên file (`prefix`). Bộ lọc tự đổi theo. File âm thanh không có chữ đầu vào danh mục có `"audio": true` |
 | `contact` | Số điện thoại, email, link Zalo và trang web ở chân trang |
 | `footer` | Dòng cuối chân trang |
-| `features` | Bật (`true`) hoặc tắt (`false`): buổi mới nhất, ô tìm kiếm, nút Lọc, nút Tải về |
+| `features` | Bật (`true`) hoặc tắt (`false`): Buổi mới nhất, ô tìm kiếm, nút Lọc, nút Tải về |
 
 Nếu một mục bị sai, trang web dùng giá trị mặc định cho mục đó. Nếu cả file bị hỏng, trang web dùng toàn bộ giá trị mặc định.
 

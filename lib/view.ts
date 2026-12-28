@@ -107,7 +107,7 @@ export function sessionSections(files: LibraryFile[]): Array<{ key: string; titl
   ].filter((s) => s.files.length > 0);
 }
 
-// Path of a class page, or of one session in it. `base` is '/preview/<id>' or '/k/<id>/<sig>'.
+// Path of a class page, or of one session in it. `base` is '/preview/<id>' or '/class/<id>/<sig>'.
 export function pagePath(base: string, date?: string, resourceKey?: string): string {
   const path = date ? `${base}/${encodeURIComponent(date)}` : base;
   return resourceKey ? `${path}?rk=${encodeURIComponent(resourceKey)}` : path;

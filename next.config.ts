@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   env: { SITE_CONFIG: JSON.stringify(config) },
   // The development log prints server function arguments, which would include the teacher PIN.
   logging: { serverFunctions: false },
+  // Links sent before the rename start with /k. Keep this: they are pinned in class chats.
+  redirects: async () => [{ source: '/k/:path+', destination: '/class/:path+', permanent: true }],
 };
 
 export default nextConfig;

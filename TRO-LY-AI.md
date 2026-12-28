@@ -5,15 +5,15 @@ Dùng được với Claude (<https://claude.ai>), ChatGPT (<https://chatgpt.com
 **Không bao giờ dán `GOOGLE_API_KEY`, `LINK_SECRET` hay `TEACHER_PIN` vào khung chat**, kể cả khi trợ lý hỏi. Nếu gửi ảnh chụp màn hình, hãy che các giá trị này trước.
 
 1. Mở một cuộc trò chuyện mới với trợ lý AI.
-   Bạn sẽ thấy: khung chat trống.
+   Bạn sẽ thấy: Khung chat trống.
 2. Sao chép toàn bộ khung chữ bên dưới, dán vào khung chat. Chưa gửi.
-   Bạn sẽ thấy: đoạn chữ kết thúc bằng "Nội dung hướng dẫn:".
+   Bạn sẽ thấy: Đoạn chữ kết thúc bằng "Nội dung hướng dẫn:".
 3. Mở [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md), sao chép toàn bộ nội dung, dán tiếp vào cùng tin nhắn.
-   Bạn sẽ thấy: nội dung hướng dẫn nằm ngay sau đoạn chữ ở bước 2.
+   Bạn sẽ thấy: Nội dung hướng dẫn nằm ngay sau đoạn chữ ở bước 2.
 4. Gửi tin nhắn.
-   Bạn sẽ thấy: trợ lý hỏi bạn đã có tài khoản Gmail và GitHub chưa.
+   Bạn sẽ thấy: Trợ lý hỏi bạn đã có tài khoản Gmail và GitHub chưa.
 5. Làm theo từng bước. Sau mỗi bước, cho trợ lý biết màn hình đang hiện gì.
-   Bạn sẽ thấy: trợ lý chỉ đưa bước sau khi bạn xác nhận bước trước.
+   Bạn sẽ thấy: Trợ lý chỉ đưa bước sau khi bạn xác nhận bước trước.
 
 **Xong khi**
 
@@ -44,7 +44,7 @@ Quy tắc bảo mật, luôn áp dụng:
 Trước khi kết thúc, cùng tôi kiểm tra từng mục:
 - Trang chủ hiện khung "Mở lớp của bạn".
 - Trang /new báo "Thư mục gốc đã được khóa đúng." và không còn khung cảnh báo nền vàng.
-- Link của từng lớp mở được trong cửa sổ ẩn danh.
+- Link của từng lớp có /class/ trong địa chỉ và mở được trong cửa sổ ẩn danh. Link cũ có /k/ vẫn dùng được, không cần gửi lại.
 - Tôi biết cách đặt tên file theo ngày và kỹ năng.
 - Tôi đã lưu ba giá trị bí mật ở nơi an toàn.
 

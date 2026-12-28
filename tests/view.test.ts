@@ -87,5 +87,5 @@ test('kind summary counts each type once, in fixed order', () => {
 
 test('page links carry the resource key', () => {
   assert.equal(pagePath('/preview/abc'), '/preview/abc');
-  assert.equal(pagePath('/k/abc/sig', '2026-11-18', '0-k'), '/k/abc/sig/2026-11-18?rk=0-k');
+  assert.equal(pagePath('/class/abc/sig', '2026-11-18', '0-k'), '/class/abc/sig/2026-11-18?rk=0-k');
 });
