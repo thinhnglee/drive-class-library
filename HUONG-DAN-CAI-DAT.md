@@ -192,7 +192,7 @@ Nếu không tìm thấy **Google Drive API** trong danh sách, bước 6 chưa 
 
 Nút dưới đây làm hai việc. Nó tạo một bản sao mã nguồn trong GitHub của bạn, rồi đưa trang web lên Vercel.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fdrive-class-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fdrive-class-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
 
 1. Đăng nhập GitHub trong cùng trình duyệt.
    Bạn sẽ thấy: trang chủ GitHub của bạn.
@@ -217,7 +217,7 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có th
 
 **Cách khác, nếu nút Deploy không chạy**
 
-1. Mở <https://github.com/thinhnglee/ielts-library>.
+1. Mở <https://github.com/thinhnglee/drive-class-library>.
    Bạn sẽ thấy: danh sách file và nút **Use this template**. Nút này chỉ có khi chủ mã nguồn đã bật chế độ mẫu.
 2. Bấm **Use this template**, chọn **Create a new repository**.
    Bạn sẽ thấy: trang tạo bản sao.
