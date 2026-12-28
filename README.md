@@ -5,7 +5,7 @@ Trang web giúp học viên xem tài liệu lớp IELTS theo từng buổi học
 - [Hướng dẫn cài đặt cho giảng viên](HUONG-DAN-CAI-DAT.md): làm trong trình duyệt, không cần biết lập trình.
 - [Nhờ trợ lý AI hướng dẫn](TRO-LY-AI.md): lời nhắc để dán vào Claude hoặc ChatGPT.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
 
 Hãy đọc hướng dẫn trước khi bấm nút. Bạn cần chuẩn bị `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
 
@@ -18,7 +18,7 @@ The rest of this file is for developers. This is a read-only Next.js app. It sho
 | `/` | Tells students to open their class link |
 | `/k/<folderId>/<sig>` | Class page for students: latest session, search box, "Lọc" button (category and file type), session list |
 | `/k/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
-| `/new` | Link maker for the teacher. Needs the PIN. Also checks Drive sharing and shows problems as yellow warnings |
+| `/new` | Link maker for the teacher. Needs `TEACHER_PIN`, at least 12 random characters. If it is shorter, the page stays off. Also checks Drive sharing and shows problems as yellow warnings |
 | `/preview/<folderId>`, `/debug/<folderId>` | Check pages for developers. They work only with `DEBUG_PAGE=1` |
 
 ## Run

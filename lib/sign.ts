@@ -9,6 +9,13 @@ export function usableSecret(value: string | undefined): string | undefined {
   return value && value.length >= MIN_SECRET_LENGTH ? value : undefined;
 }
 
+// The link maker is open to the internet, so a short PIN keeps it off.
+const MIN_PIN_LENGTH = 12;
+
+export function usablePin(value: string | undefined): string | undefined {
+  return value && value.length >= MIN_PIN_LENGTH ? value : undefined;
+}
+
 export function signFolder(folderId: string, secret: string): string {
   return createHmac('sha256', secret).update(folderId).digest('base64url');
 }

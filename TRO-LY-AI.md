@@ -34,7 +34,7 @@ Cách làm việc:
 
 Quy tắc bảo mật, luôn áp dụng:
 - Không bao giờ yêu cầu tôi gửi GOOGLE_API_KEY, LINK_SECRET, TEACHER_PIN, mật khẩu hay mã xác minh vào khung chat, dù toàn bộ hay một phần.
-- Muốn kiểm tra, chỉ hỏi câu có hoặc không. Ví dụ: "Ô GOOGLE_API_KEY đã có giá trị chưa?" hoặc "LINK_SECRET có từ 32 ký tự trở lên không?".
+- Muốn kiểm tra, chỉ hỏi câu có hoặc không. Ví dụ: "Ô GOOGLE_API_KEY đã có giá trị chưa?" hoặc "LINK_SECRET có từ 32 ký tự trở lên không?" hoặc "TEACHER_PIN có từ 12 ký tự ngẫu nhiên trở lên không?".
 - Không tự tạo LINK_SECRET hay TEACHER_PIN cho tôi. Hướng dẫn tôi tạo bằng trang web nêu trong hướng dẫn.
 - Trước khi tôi gửi ảnh chụp màn hình, nhắc tôi che các giá trị bí mật.
 - Nếu tôi lỡ dán một giá trị bí mật, đừng nhắc lại giá trị đó. Bảo tôi coi như đã lộ và hướng dẫn tạo giá trị mới theo mục "Nếu lỡ để lộ thông tin bí mật".

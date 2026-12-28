@@ -73,7 +73,9 @@ IELTS (thư mục gốc)      Bị hạn chế
 6. Tạo thêm thư mục `Teacher only`, cũng trong `IELTS`.
    Bạn sẽ thấy: `Teacher only` nằm cạnh các thư mục lớp.
 
-**Kiểm tra thư mục gốc**
+**Khóa thư mục gốc trước**
+
+Làm đúng thứ tự: khóa thư mục gốc trước, chia sẻ từng lớp sau. Khóa thư mục gốc có thể khóa luôn các thư mục lớp bên trong. Nếu thư mục gốc của bạn có tên khác, ví dụ `data`, hãy làm giống như với `IELTS`.
 
 7. Quay lại Drive của bạn. Bấm chuột phải vào `IELTS`, chọn **Chia sẻ**.
    Bạn sẽ thấy: cửa sổ chia sẻ, có mục **Quyền truy cập chung**.
@@ -82,7 +84,7 @@ IELTS (thư mục gốc)      Bị hạn chế
 9. Bấm **Xong**.
    Bạn sẽ thấy: cửa sổ đóng lại.
 
-**Chia sẻ từng thư mục lớp**
+**Chia sẻ từng thư mục lớp sau**
 
 10. Bấm chuột phải vào một thư mục lớp, chọn **Chia sẻ**.
     Bạn sẽ thấy: cửa sổ chia sẻ của thư mục lớp đó.
@@ -90,8 +92,10 @@ IELTS (thư mục gốc)      Bị hạn chế
     Bạn sẽ thấy: chữ **Bất kỳ ai có đường liên kết**, ô bên cạnh ghi **Người xem**.
 12. Bấm **Xong**.
     Bạn sẽ thấy: cửa sổ đóng lại.
-13. Làm lại bước 10 đến 12 cho các lớp còn lại. Không chia sẻ `Teacher only`.
+13. Làm lại bước 10 đến 12 cho các lớp còn lại, kể cả lớp đã chia sẻ trước đây. Không chia sẻ `Teacher only`.
     Bạn sẽ thấy: mọi thư mục lớp đều đã được chia sẻ.
+
+Khi có trang web, bạn sẽ kiểm tra lại từng lớp ở trang `/new` (Phần 5). Mỗi khi đổi quyền của thư mục gốc, hãy làm lại bước 10 đến 13, rồi kiểm tra ở `/new`.
 
 Vì sao thư mục gốc phải bị hạn chế? Vì thư mục con nhận quyền chia sẻ của thư mục chứa nó. Nếu mở công khai `IELTS`, người có link sẽ xem được mọi lớp và cả `Teacher only`.
 
@@ -131,25 +135,35 @@ Việc này không cần thẻ ngân hàng. Nếu trang mời dùng thử hoặc
    Bạn sẽ thấy: trang **Credentials**.
 8. Bấm **Create credentials**, chọn **API key**.
    Bạn sẽ thấy: cửa sổ tạo key.
-9. Ở ô tên, gõ `ielts-library`.
+9. Ở ô tên, gõ `ielts-library`. Nếu cửa sổ bắt chọn API, chọn duy nhất **Google Drive API**. Nếu có ô nói về **service account**, không đánh dấu.
    Bạn sẽ thấy: tên vừa gõ.
-10. Ở phần **API restrictions**, chọn **Restrict key** nếu có, rồi chọn duy nhất **Google Drive API**.
-    Bạn sẽ thấy: chỉ **Google Drive API** được chọn. Nếu cửa sổ không có phần này, làm tiếp rồi xem bước 14.
-11. Ở phần **Application restrictions**, chọn **None**. Nếu có ô nói về **service account**, không đánh dấu.
-    Bạn sẽ thấy: **None** được chọn.
-12. Bấm **Create**.
+10. Bấm **Create**.
     Bạn sẽ thấy: một chuỗi dài gồm chữ và số. Đây là `GOOGLE_API_KEY`.
-13. Bấm nút sao chép, rồi lưu chuỗi đó vào chỗ an toàn.
+11. Bấm nút sao chép, rồi lưu chuỗi đó vào chỗ an toàn.
     Bạn sẽ thấy: key `ielts-library` trong danh sách của trang **Credentials**.
-14. Chỉ làm bước này nếu bước 10 không có phần **API restrictions**. Bấm vào tên key, chọn **Restrict key**, chọn **Google Drive API**, bấm **Save**.
-    Bạn sẽ thấy: danh sách key hiện lại.
+
+**Giới hạn key**
+
+12. Trong danh sách, bấm vào tên key `ielts-library`.
+    Bạn sẽ thấy: trang cài đặt của key.
+13. Ở phần **API restrictions**, chọn **Restrict key**.
+    Bạn sẽ thấy: ô để chọn API.
+14. Chọn duy nhất **Google Drive API**.
+    Bạn sẽ thấy: chỉ có **Google Drive API** được chọn.
+15. Ở phần **Application restrictions**, chọn **None**.
+    Bạn sẽ thấy: **None** được chọn.
+16. Bấm **Save**.
+    Bạn sẽ thấy: thông báo đã lưu. Thay đổi có thể cần vài phút để có tác dụng.
+
+Không chọn giới hạn theo trang web (**Websites**). Giới hạn này chỉ dùng khi trình duyệt gọi Google Drive. Ở đây, máy chủ của trang web gọi Google Drive, nên chọn **Websites** sẽ làm key bị từ chối.
 
 Nếu không tìm thấy **Google Drive API** trong danh sách, bước 6 chưa xong hoặc bạn đang ở nhầm dự án.
 
 **Xong khi**
 
 - [ ] Bạn đã lưu `GOOGLE_API_KEY`.
-- [ ] Key chỉ được dùng cho **Google Drive API**.
+- [ ] Key chọn **Restrict key** và chỉ có **Google Drive API**.
+- [ ] **Application restrictions** ghi **None**.
 
 ## Phần 3. Tạo LINK_SECRET và TEACHER_PIN
 
@@ -171,14 +185,14 @@ Nếu không tìm thấy **Google Drive API** trong danh sách, bước 6 chưa 
 **Xong khi**
 
 - [ ] `LINK_SECRET` có 64 ký tự. Ít nhất phải là 32.
-- [ ] `TEACHER_PIN` có 16 ký tự.
+- [ ] `TEACHER_PIN` có 16 ký tự ngẫu nhiên. Ít nhất phải là 12. Nếu ngắn hơn, trang `/new` sẽ tắt.
 - [ ] Bạn đã lưu đủ ba giá trị bí mật.
 
 ## Phần 4. Đưa trang web lên mạng
 
 Nút dưới đây làm hai việc. Nó tạo một bản sao mã nguồn trong GitHub của bạn, rồi đưa trang web lên Vercel.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library&project-name=ielts-library&repository-name=ielts-library&env=GOOGLE_API_KEY,LINK_SECRET,TEACHER_PIN&envDescription=Xem%20ph%E1%BA%A7n%202%20v%C3%A0%203%20c%E1%BB%A7a%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn.%20LINK_SECRET%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2032%20k%C3%BD%20t%E1%BB%B1.%20TEACHER_PIN%20c%E1%BA%A7n%20%C3%ADt%20nh%E1%BA%A5t%2012%20k%C3%BD%20t%E1%BB%B1%20ng%E1%BA%ABu%20nhi%C3%AAn.&envLink=https%3A%2F%2Fgithub.com%2Fthinhnglee%2Fielts-library%2Fblob%2Fmain%2FHUONG-DAN-CAI-DAT.md)
 
 1. Đăng nhập GitHub trong cùng trình duyệt.
    Bạn sẽ thấy: trang chủ GitHub của bạn.
@@ -287,6 +301,22 @@ Ngày trong tên chỉ được dùng khi nằm trong khoảng 60 ngày trước
 
 Muốn có cả kỹ năng và ngày, viết ngày kiểu năm-tháng-ngày: `R - 2026-12-26 Passage 2.pdf`. Không viết `R - 26122026.pdf`. Tám số này không đứng đầu tên, nên trang web không đọc là ngày.
 
+**Ví dụ tên file đúng và sai**
+
+Giả sử buổi học là ngày 28/12/2026 và bạn tải file lên ngày 29/12/2026.
+
+| Tên file | Đúng hay sai | Vào buổi | Vào mục | Vì sao |
+|---|---|---|---|---|
+| `28122026 L - Part 1.mp3` | Đúng | 28/12/2026 | Listening | Tám số đứng đầu tên. File âm thanh tự vào Listening |
+| `28122026.mp3` | Đúng | 28/12/2026 | Listening | Tám số đứng đầu tên |
+| `R - 2026-12-28 Passage 2.pdf` | Đúng | 28/12/2026 | Reading | Có `R -` ở đầu và ngày kiểu năm-tháng-ngày |
+| `28122026 R - Passage 2.pdf` | Sai mục | 28/12/2026 | Tài liệu khác | `R -` không đứng đầu tên |
+| `bai nghe.mp3` | Sai ngày | 29/12/2026 | Listening | Tên không có ngày, nên dùng ngày tải lên |
+| `R - 28122026.pdf` | Sai ngày | 29/12/2026 | Reading | Tám số không đứng đầu tên |
+| `28-12-2026 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Có dấu gạch thì phải viết `2026-12-28` |
+| `281226 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Chỉ có sáu số, thiếu hai số của năm |
+| `28122025 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Gõ nhầm năm, ngày cách quá xa ngày tải lên |
+
 File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu tiên, ở mục "Ghi chú buổi học".
 
 **Học viên thấy gì**
@@ -308,11 +338,12 @@ File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu 
 | Bạn thấy | Cách xử lý |
 |---|---|
 | Mở `/new` hiện "Không tìm thấy trang" | Thiếu `TEACHER_PIN`. Thêm biến theo mục "Sửa một biến trên Vercel" |
-| "Mã PIN không đúng" | Nhập lại. Chú ý chữ hoa, chữ thường và dấu cách thừa |
+| "Trang này đang tắt vì TEACHER_PIN quá ngắn" | Tạo PIN mới có ít nhất 12 ký tự ngẫu nhiên theo Phần 3, rồi sửa biến trên Vercel |
+| "Mã PIN không đúng" | Nhập lại. Sau mỗi lần sai, trang chờ khoảng 1 giây. Chú ý chữ hoa, chữ thường và dấu cách thừa |
 | "Ứng dụng chưa được cài đặt xong" | Thiếu `GOOGLE_API_KEY`, hoặc `LINK_SECRET` ngắn hơn 32 ký tự |
-| "Chưa đọc được thư mục lớp" | Thư mục lớp chưa ở chế độ **Bất kỳ ai có đường liên kết**. Làm lại bước 10 đến 12 của Phần 1 |
+| "Chưa đọc được thư mục lớp" | Thư mục lớp chưa ở chế độ **Bất kỳ ai có đường liên kết**. Lỗi này hay gặp sau khi khóa thư mục gốc. Làm lại bước 10 đến 12 của Phần 1 |
 | "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, làm lại Phần 2. Key có thể sai, bị giới hạn nhầm, hoặc chưa bật Google Drive API |
-| "Thư mục gốc đang công khai" | Đổi thư mục gốc về **Bị hạn chế**, rồi kiểm tra lại từng thư mục lớp |
+| "Thư mục gốc đang công khai" | Làm lại bước 7 đến 13 của Phần 1, đúng thứ tự: khóa thư mục gốc trước, chia sẻ lại từng lớp sau. Rồi kiểm tra từng lớp ở `/new` |
 | Học viên mở link thấy "Không tìm thấy trang" | Link bị sao chép thiếu, hoặc `LINK_SECRET` đã đổi. Tạo lại link ở `/new` |
 | Học viên thấy trang đăng nhập Vercel | Bạn đã dùng địa chỉ dài. Tạo lại link từ địa chỉ ngắn ở mục **Domains** |
 | "Lớp chưa có tài liệu" | File đang nằm trong thư mục con. Chuyển ra thẳng thư mục lớp |
