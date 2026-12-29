@@ -12,13 +12,14 @@ Muốn có trợ lý AI đi cùng từng bước, xem [TRO-LY-AI.md](TRO-LY-AI.m
 |---|---|
 | [Chuẩn bị](#chuẩn-bị) | Tài khoản và điều cần biết |
 | [Phần 1](#phần-1-sắp-xếp-google-drive) | Sắp xếp Google Drive |
-| [Phần 2](#phần-2-lấy-google_api_key) | Lấy `GOOGLE_API_KEY` |
-| [Phần 3](#phần-3-tạo-link_secret-và-teacher_pin) | Tạo `LINK_SECRET` và `TEACHER_PIN` |
+| [Phần 2](#phần-2-lấy-ba-giá-trị-bí-mật-bằng-một-lệnh) | Lấy ba giá trị bí mật bằng một lệnh |
+| [Phần 3](#phần-3-làm-bằng-tay-nếu-lệnh-không-chạy) | Làm bằng tay, nếu lệnh ở Phần 2 không chạy |
 | [Phần 4](#phần-4-đưa-trang-web-lên-mạng) | Đưa trang web lên mạng |
 | [Phần 5](#phần-5-tạo-link-cho-từng-lớp) | Tạo link cho từng lớp |
 | [Phần 6](#phần-6-dùng-hằng-ngày) | Dùng hằng ngày |
 | [Phần 7](#phần-7-lỗi-thường-gặp) | Lỗi thường gặp |
 | [Phần 8](#phần-8-tùy-chỉnh-trang-web-không-bắt-buộc) | Tùy chỉnh trang web (không bắt buộc) |
+| [Phần 9](#phần-9-gỡ-cài-đặt) | Gỡ cài đặt |
 
 ## Chuẩn bị
 
@@ -41,8 +42,6 @@ Muốn có trợ lý AI đi cùng từng bước, xem [TRO-LY-AI.md](TRO-LY-AI.m
 Không gửi ba giá trị này cho ai. Không dán chúng vào Zalo, email hay khung chat AI. Hãy che chúng lại khi chụp màn hình.
 
 **Tên nút.** Tên nút trên Google Cloud, GitHub và Vercel được ghi bằng tiếng Anh, giống trên màn hình. Các trang này hay đổi giao diện. Nếu không thấy đúng tên, hãy tìm nút có nghĩa gần nhất.
-
-**Dành cho người phát triển.** Dự án cần Node 22.18 trở lên. Lệnh `npm ci` cài đúng các phiên bản trong file `package-lock.json`. Giảng viên không cần làm việc này.
 
 **Xong khi**
 
@@ -109,9 +108,42 @@ Ai có link cũng xem được mọi thứ trong thư mục lớp. Hãy để đ
 - [ ] Mỗi thư mục lớp ghi **Bất kỳ ai có đường liên kết** và **Người xem**.
 - [ ] `Teacher only` ghi **Bị hạn chế**.
 
-## Phần 2. Lấy GOOGLE_API_KEY
+## Phần 2. Lấy ba giá trị bí mật bằng một lệnh
+
+Lệnh này chạy trong trình duyệt, trên tài khoản Google của bạn. Nó tạo một dự án Google Cloud, bật Google Drive API, tạo key chỉ dùng được với Google Drive, rồi tạo `LINK_SECRET` và `TEACHER_PIN`. Nó không gửi các giá trị này cho ai. Bạn có thể đọc [nội dung của lệnh](setup/google.sh) trước khi chạy.
 
 Việc này không cần thẻ ngân hàng. Nếu trang mời dùng thử hoặc nhập thẻ, hãy bỏ qua.
+
+1. Mở <https://console.cloud.google.com> và đăng nhập Gmail.
+   Bạn sẽ thấy: Trang Google Cloud. Lần đầu, trang có thể hỏi quốc gia và điều khoản, hoặc yêu cầu bật xác minh 2 bước. Hãy làm xong các mục này trước.
+2. Mở <https://shell.cloud.google.com/?show=terminal>. Nếu được hỏi, bấm **Continue**.
+   Bạn sẽ thấy: Một khung chữ nền đen. Đợi đến khi có dòng kết thúc bằng dấu `$`.
+3. Sao chép lệnh dưới đây, dán vào khung đó, rồi bấm phím Enter.
+
+   ```bash
+   bash <(curl -fsSL https://raw.githubusercontent.com/thinhnglee/drive-class-library/main/setup/google.sh)
+   ```
+
+   Bạn sẽ thấy: Dòng "Cài đặt Google cho Thư viện lớp IELTS".
+4. Bấm Enter lần nữa để bắt đầu. Nếu Google hỏi quyền, bấm **Authorize**.
+   Bạn sẽ thấy: Bốn dòng, từ `1/4` đến `4/4`. Có thể mất vài phút.
+5. Đợi đến chữ "XONG". Sao chép từng giá trị vào chỗ an toàn, cùng với tên của nó.
+   Bạn sẽ thấy: Ba giá trị `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
+
+`LINK_SECRET` và `TEACHER_PIN` chỉ hiện một lần, Google không lưu lại. Hãy chép trước khi đóng cửa sổ. Riêng `GOOGLE_API_KEY` xem lại được ở trang **Credentials** của Google Cloud.
+
+Nếu thấy "CHƯA XONG", hãy làm theo dòng chữ bên cạnh rồi chạy lại lệnh. Nếu vẫn lỗi, làm bằng tay theo Phần 3.
+
+**Xong khi**
+
+- [ ] Khung chữ ghi "XONG".
+- [ ] Bạn đã lưu đủ ba giá trị bí mật.
+
+Xong phần này thì bỏ qua Phần 3, sang thẳng [Phần 4](#phần-4-đưa-trang-web-lên-mạng).
+
+## Phần 3. Làm bằng tay, nếu lệnh không chạy
+
+Chỉ làm phần này khi lệnh ở Phần 2 không chạy, hoặc khi cần tạo lại một giá trị.
 
 **Tạo dự án**
 
@@ -161,31 +193,27 @@ Không chọn giới hạn theo trang web (**Websites**). Giới hạn này ch�
 
 Nếu không tìm thấy **Google Drive API** trong danh sách, bước 6 chưa xong hoặc bạn đang ở nhầm dự án.
 
-**Xong khi**
+**Tạo LINK_SECRET và TEACHER_PIN**
 
-- [ ] Bạn đã lưu `GOOGLE_API_KEY`.
-- [ ] Key chọn **Restrict key** và chỉ có **Google Drive API**.
-- [ ] **Application restrictions** ghi **None**.
-
-## Phần 3. Tạo LINK_SECRET và TEACHER_PIN
-
-1. Mở <https://bitwarden.com/password-generator/>.
-   Bạn sẽ thấy: Một chuỗi ngẫu nhiên. Trang này tạo chuỗi ngay trên máy bạn, không cần tài khoản.
-2. Chọn kiểu mật khẩu (**Password**), bật chữ hoa, chữ thường và số, tắt ký tự đặc biệt.
-   Bạn sẽ thấy: Chuỗi chỉ còn chữ và số.
-3. Kéo độ dài lên **64**.
-   Bạn sẽ thấy: Chuỗi dài 64 ký tự.
-4. Sao chép chuỗi đó, lưu lại với tên `LINK_SECRET`.
-   Bạn sẽ thấy: Chuỗi nằm trong chỗ lưu của bạn.
-5. Đổi độ dài thành **16**.
-   Bạn sẽ thấy: Một chuỗi mới, ngắn hơn.
-6. Sao chép chuỗi mới, lưu lại với tên `TEACHER_PIN`.
-   Bạn sẽ thấy: Hai chuỗi khác nhau trong chỗ lưu của bạn.
+17. Mở <https://bitwarden.com/password-generator/>.
+    Bạn sẽ thấy: Một chuỗi ngẫu nhiên. Trang này tạo chuỗi ngay trên máy bạn, không cần tài khoản.
+18. Chọn kiểu mật khẩu (**Password**), bật chữ hoa, chữ thường và số, tắt ký tự đặc biệt.
+    Bạn sẽ thấy: Chuỗi chỉ còn chữ và số.
+19. Kéo độ dài lên **64**.
+    Bạn sẽ thấy: Chuỗi dài 64 ký tự.
+20. Sao chép chuỗi đó, lưu lại với tên `LINK_SECRET`.
+    Bạn sẽ thấy: Chuỗi nằm trong chỗ lưu của bạn.
+21. Đổi độ dài thành **16**.
+    Bạn sẽ thấy: Một chuỗi mới, ngắn hơn.
+22. Sao chép chuỗi mới, lưu lại với tên `TEACHER_PIN`.
+    Bạn sẽ thấy: Hai chuỗi khác nhau trong chỗ lưu của bạn.
 
 Đừng tự nghĩ ra hai giá trị này và đừng nhờ AI tạo. Chỉ dùng chữ và số, vì ký tự như `#` hay `$` có thể gây lỗi.
 
 **Xong khi**
 
+- [ ] Key chọn **Restrict key** và chỉ có **Google Drive API**.
+- [ ] **Application restrictions** ghi **None**.
 - [ ] `LINK_SECRET` có 64 ký tự. Ít nhất phải là 32.
 - [ ] `TEACHER_PIN` có 16 ký tự ngẫu nhiên. Ít nhất phải là 12. Nếu ngắn hơn, trang `/new` chỉ hiện hướng dẫn cài đặt, không có ô để điền.
 - [ ] Bạn đã lưu đủ ba giá trị bí mật.
@@ -284,7 +312,7 @@ Làm lại cho từng lớp. Ai có link cũng xem được. Hãy nhắc học v
 
 | Tên file | Trang web hiểu là |
 |---|---|
-| `26122026.mp3` | Buổi 26/12/2026. Tám số ngày, tháng, năm phải đứng đầu tên |
+| `26122026.mp3` | Buổi 26/12/2026. Tám số ngày, tháng, năm đứng đầu tên, hoặc ngay sau chữ kỹ năng như `R -` |
 | `2026-12-26 Từ vựng.pdf` | Buổi 26/12/2026. Dạng năm-tháng-ngày đứng ở đâu cũng được |
 | `Bài tập.pdf` | Không có ngày, tính theo ngày tải lên |
 
@@ -302,7 +330,7 @@ Ngày trong tên chỉ được dùng khi nằm trong khoảng 60 ngày trước
 | Không có, file khác | Tài liệu khác |
 | Google Tài liệu (Google Docs), có hay không có chữ đầu | Ghi chú buổi học |
 
-Muốn có cả kỹ năng và ngày, viết ngày kiểu năm-tháng-ngày: `R - 2026-12-26 Passage 2.pdf`. Không viết `R - 26122026.pdf`. Tám số này không đứng đầu tên, nên trang web không đọc là ngày.
+Muốn có cả kỹ năng và ngày, viết phần nào trước cũng được: `R - 26122026 Passage 2.pdf` hoặc `26122026 R - Passage 2.pdf`. Hai phần này phải đứng đầu tên, trước tên bài.
 
 **Ví dụ tên file đúng và sai**
 
@@ -310,12 +338,13 @@ Giả sử buổi học là ngày 28/12/2026 và bạn tải file lên ngày 29/
 
 | Tên file | Đúng hay sai | Vào buổi | Vào mục | Vì sao |
 |---|---|---|---|---|
-| `28122026 L - Part 1.mp3` | Đúng | 28/12/2026 | Listening | Tám số đứng đầu tên. File âm thanh tự vào Listening |
-| `28122026.mp3` | Đúng | 28/12/2026 | Listening | Tám số đứng đầu tên |
+| `28122026 L - Part 1.mp3` | Đúng | 28/12/2026 | Listening | Có ngày và `L -` ở đầu tên |
+| `28122026.mp3` | Đúng | 28/12/2026 | Listening | Tám số đứng đầu tên. File âm thanh tự vào Listening |
 | `R - 2026-12-28 Passage 2.pdf` | Đúng | 28/12/2026 | Reading | Có `R -` ở đầu và ngày kiểu năm-tháng-ngày |
-| `28122026 R - Passage 2.pdf` | Sai mục | 28/12/2026 | Tài liệu khác | `R -` không đứng đầu tên |
+| `28122026 R - Passage 2.pdf` | Đúng | 28/12/2026 | Reading | `R -` đứng ngay sau ngày |
 | `bai nghe.mp3` | Sai ngày | 29/12/2026 | Listening | Tên không có ngày, nên dùng ngày tải lên |
-| `R - 28122026.pdf` | Sai ngày | 29/12/2026 | Reading | Tám số không đứng đầu tên |
+| `R - 28122026.pdf` | Đúng | 28/12/2026 | Reading | Tám số đứng ngay sau `R -` |
+| `Passage 2 28122026.pdf` | Sai ngày và mục | 29/12/2026 | Tài liệu khác | Tám số đứng sau tên bài, và không có `R -` |
 | `28-12-2026 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Có dấu gạch thì phải viết `2026-12-28` |
 | `281226 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Chỉ có sáu số, thiếu hai số của năm |
 | `28122025 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Gõ nhầm năm, ngày cách quá xa ngày tải lên |
@@ -334,14 +363,14 @@ File Google Tài liệu (Google Docs) trong thư mục lớp luôn hiện đầu
 
 **Các trang và cách bật, tắt**
 
-Chỉ nên mở những trang đang cần. Khi tắt, `/new`, `/preview/...` và `/debug/...` hiện "Không tìm thấy trang". Lớp đã khóa hiện "Chưa tải được tài liệu".
+Chỉ nên mở những trang đang cần. Khi tắt, `/new` và `/preview/...` hiện "Không tìm thấy trang". Lớp đã khóa hiện "Chưa tải được tài liệu".
 
 | Trang | Ai dùng | Mặc định | Cách bật hoặc tắt |
 |---|---|---|---|
 | `/` (trang chủ) | Mọi người | Bật | Luôn bật. Trang này chỉ nhắc học viên mở link lớp |
 | `/class/...` (trang lớp và từng buổi học) | Học viên có link | Bật | Tắt một lớp: Đổi thư mục lớp về **Bị hạn chế**. Học viên sẽ thấy "Chưa tải được tài liệu". Bật lại: Chia sẻ như Phần 1 |
 | `/new` (tạo link) | Giảng viên | Bật nếu `TEACHER_PIN` có ít nhất 12 ký tự | Tắt: Xóa `TEACHER_PIN` trên Vercel, rồi **Redeploy**. Bật lại: Thêm `TEACHER_PIN`, rồi **Redeploy**. Nếu PIN ngắn hơn 12 ký tự, trang vẫn mở nhưng chỉ hiện hướng dẫn cài đặt, không có ô để điền |
-| `/preview/...` và `/debug/...` (kiểm tra) | Người phát triển | Tắt | Chỉ bật trên máy tính cá nhân, bằng `DEBUG_PAGE=1` trong file `.env.local`. Không bao giờ thêm `DEBUG_PAGE` trên Vercel |
+| `/preview/...` (kiểm tra) | Người phát triển | Tắt | Chỉ bật trên máy tính cá nhân, bằng `DEBUG_PAGE=1` trong file `.env.local`. Không bao giờ thêm `DEBUG_PAGE` trên Vercel |
 
 Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt động.
 
@@ -369,11 +398,11 @@ Link lớp tạo trước đây có `/k/` trong địa chỉ. Link đó vẫn m�
 | Bạn thấy | Cách xử lý |
 |---|---|
 | Mở `/new` hiện "Không tìm thấy trang" | Trang đang tắt vì không có `TEACHER_PIN`. Muốn bật, hãy thêm biến theo mục "Sửa một biến trên Vercel" |
-| "Chưa tạo được link vì TEACHER_PIN quá ngắn" | Tạo PIN mới có ít nhất 12 ký tự ngẫu nhiên theo Phần 3, rồi sửa biến trên Vercel |
+| "Chưa tạo được link vì TEACHER_PIN quá ngắn" | Tạo PIN mới có ít nhất 12 ký tự ngẫu nhiên theo bước 17 đến 22 của Phần 3, rồi sửa biến trên Vercel |
 | "Mã PIN không đúng" | Nhập lại. Sau mỗi lần sai, trang chờ khoảng 1 giây. Chú ý chữ hoa, chữ thường và dấu cách thừa |
 | "Ứng dụng chưa được cài đặt xong" | Thiếu `GOOGLE_API_KEY`, hoặc `LINK_SECRET` ngắn hơn 32 ký tự |
 | "Chưa đọc được thư mục lớp" | Thư mục lớp chưa ở chế độ **Bất kỳ ai có đường liên kết**. Lỗi này hay gặp sau khi khóa thư mục gốc. Làm lại bước 10 đến 12 của Phần 1 |
-| "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, làm lại Phần 2. Key có thể sai, bị giới hạn nhầm, hoặc chưa bật Google Drive API |
+| "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, chạy lại lệnh ở Phần 2 và so `GOOGLE_API_KEY` với giá trị trên Vercel. Không thay `LINK_SECRET`. Nếu bạn tạo key bằng tay, xem lại bước 5 đến 16 của Phần 3 |
 | "Thư mục gốc đang công khai" | Làm lại bước 7 đến 13 của Phần 1, đúng thứ tự: Khóa thư mục gốc trước, chia sẻ lại từng lớp sau. Rồi kiểm tra từng lớp ở `/new` |
 | Học viên mở link thấy "Không tìm thấy trang" | Link bị sao chép thiếu, hoặc `LINK_SECRET` đã đổi. Tạo lại link ở `/new` |
 | Học viên mở link thấy "Chưa tải được tài liệu" | Thư mục lớp có thể đã bị khóa. Làm lại bước 10 đến 12 của Phần 1. Nếu vẫn lỗi, đợi một phút, rồi kiểm tra `GOOGLE_API_KEY` theo Phần 2 |
@@ -396,9 +425,9 @@ Link lớp tạo trước đây có `/k/` trong địa chỉ. Link đó vẫn m�
 
 **Nếu lỡ để lộ thông tin bí mật**
 
-- `GOOGLE_API_KEY`: Ở trang **Credentials** của Google Cloud, xóa key cũ. Tạo key mới theo Phần 2, rồi sửa biến trên Vercel.
-- `TEACHER_PIN`: Tạo PIN mới theo Phần 3, rồi sửa biến trên Vercel.
-- `LINK_SECRET`: Tạo chuỗi mới theo Phần 3, rồi sửa biến trên Vercel. Mọi link cũ sẽ hỏng. Bạn phải tạo và gửi lại link cho tất cả các lớp.
+- `GOOGLE_API_KEY`: Ở trang **Credentials** của Google Cloud, xóa key cũ. Chạy lại lệnh ở Phần 2 để tạo key mới. Chỉ lấy `GOOGLE_API_KEY`, bỏ qua hai giá trị kia. Rồi sửa biến trên Vercel.
+- `TEACHER_PIN`: Tạo PIN mới theo bước 17 đến 22 của Phần 3, rồi sửa biến trên Vercel.
+- `LINK_SECRET`: Tạo chuỗi mới theo bước 17 đến 22 của Phần 3, rồi sửa biến trên Vercel. Mọi link cũ sẽ hỏng. Bạn phải tạo và gửi lại link cho tất cả các lớp.
 
 **Xong khi**
 
@@ -444,3 +473,25 @@ Mọi nội dung trong `config.json` đều có thể hiện công khai. Không 
 
 - [ ] Trang web hiện đúng thay đổi của bạn.
 - [ ] Một link lớp cũ vẫn mở được.
+
+## Phần 9. Gỡ cài đặt
+
+Chỉ làm khi bạn không dùng trang web nữa. Mọi link lớp sẽ ngừng hoạt động. Tài liệu trên Google Drive vẫn còn nguyên.
+
+1. Trên Vercel, mở dự án `ielts-library`, vào **Settings**, kéo xuống cuối trang **General**, chọn **Delete Project** và xác nhận.
+   Bạn sẽ thấy: Dự án không còn trong danh sách.
+2. Mở <https://console.cloud.google.com/iam-admin/settings>. Ở thanh trên cùng, chọn dự án có tên `ielts-library`.
+   Bạn sẽ thấy: Tên và mã của dự án (**Project ID**).
+3. Kiểm tra đúng dự án, bấm **Shut down**, rồi gõ mã dự án để xác nhận.
+   Bạn sẽ thấy: Thông báo dự án sẽ bị xóa. Key trong dự án ngừng hoạt động. Google giữ dự án khoảng 30 ngày để bạn có thể khôi phục.
+4. Trên GitHub, mở bản sao `ielts-library` của bạn, vào **Settings**, kéo xuống **Danger Zone**, chọn **Delete this repository** và xác nhận.
+   Bạn sẽ thấy: Bản sao không còn trong tài khoản của bạn.
+5. Trên Google Drive, đổi từng thư mục lớp về **Bị hạn chế**.
+   Bạn sẽ thấy: Chữ **Bị hạn chế** ở mỗi thư mục lớp.
+
+Đừng bỏ qua bước 5. Xóa trang web không khóa thư mục. Ai còn giữ link Google Drive vẫn xem được tài liệu.
+
+**Xong khi**
+
+- [ ] Địa chỉ `.vercel.app` không còn mở được trang web.
+- [ ] Mọi thư mục lớp ghi **Bị hạn chế**.
