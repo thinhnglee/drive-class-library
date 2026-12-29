@@ -64,7 +64,8 @@ function headers(id: string, resourceKey?: string): Record<string, string> {
   return resourceKey ? { 'X-Goog-Drive-Resource-Keys': `${id}/${resourceKey}` } : {};
 }
 
-function errorKind(status: number, reason: string): DriveErrorKind {
+function errorKind(status: number, reason: string, badKey: boolean): DriveErrorKind {
+  if (badKey) return 'forbidden'; // Google answers 400 for this, but the class link is fine
   if (status === 404) return 'not_found';
   if (status === 429 || reason === 'rateLimitExceeded' || reason === 'userRateLimitExceeded') return 'rate_limited';
   if (status === 403) return 'forbidden';
@@ -77,14 +78,16 @@ function errorKind(status: number, reason: string): DriveErrorKind {
 async function toError(res: Response): Promise<DriveError> {
   let reason = '';
   let message = '';
+  let badKey = false;
   try {
     const body = await res.json();
     reason = body?.error?.errors?.[0]?.reason ?? body?.error?.status ?? '';
     message = body?.error?.message ?? '';
+    badKey = body?.error?.details?.some?.((d: { reason?: string }) => d?.reason === 'API_KEY_INVALID') ?? false;
   } catch {
     // body was not JSON
   }
-  const kind = errorKind(res.status, reason);
+  const kind = errorKind(res.status, reason, badKey);
   return new DriveError(kind, res.status, `Drive API ${res.status} ${reason}: ${message}`.trim());
 }
 

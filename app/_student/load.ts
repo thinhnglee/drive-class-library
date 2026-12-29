@@ -16,7 +16,7 @@ export async function loadClass(folderId: string, resourceKey?: string): Promise
   const apiKey = process.env.GOOGLE_API_KEY;
   if (!apiKey) {
     console.error('GOOGLE_API_KEY is not set');
-    return { ok: false, kind: 'other' };
+    return { ok: false, kind: 'forbidden' };
   }
   const opts = { apiKey, resourceKey };
   try {

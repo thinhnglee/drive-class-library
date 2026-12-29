@@ -13,23 +13,16 @@ The rest of this file is for developers. This is a read-only Next.js app. It sho
 
 ## Pages
 
-| Address | What it shows |
-|---|---|
-| `/` | Tells students to open their class link |
-| `/class/<folderId>/<sig>` | Class page for students: Latest session, search box, "Lọc" button (category and file type), session list |
-| `/class/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
-| `/k/...` | Old class links. They redirect to `/class/...` for good |
-| `/new` | Link maker for the teacher. Needs `TEACHER_PIN`, at least 12 random characters. If it is shorter, the page shows only setup instructions, with no form. Without it, the page returns 404. Also checks Drive sharing and shows problems as yellow warnings |
-| `/preview/<folderId>`, `/debug/<folderId>` | Check pages for developers. They work only with `DEBUG_PAGE=1` |
-
-Keep only the pages you need open. When `/new`, `/preview` and `/debug` are off, they return 404. A class whose folder is locked still opens, but shows "Chưa tải được tài liệu".
-
-| Page | Who uses it | On by default | How to turn it on or off |
+| Address | What it shows | On by default | How to turn it on or off |
 |---|---|---|---|
-| `/` | Everyone | Yes | Always on. It shows no class data |
-| `/class/...` | Students with a link | Yes | To close one class, stop sharing its Drive folder. Students then see "Chưa tải được tài liệu". To open it, share the folder again |
-| `/new` | Teacher | Only if `TEACHER_PIN` has at least 12 characters | To close it, remove `TEACHER_PIN` on Vercel and redeploy. Links already sent still work. To open it, add `TEACHER_PIN` and redeploy. With a PIN shorter than 12 characters, the page opens but shows only setup instructions |
-| `/preview/...`, `/debug/...` | Developers | No | Set `DEBUG_PAGE=1` in `.env.local` on your own computer. Never set it on Vercel |
+| `/` | Tells students to open their class link. It shows no class data | Yes | Always on |
+| `/class/<folderId>/<sig>` | Class page for students: Latest session, search box, "Lọc" button (category and file type), session list | Yes | To close one class, stop sharing its Drive folder. Students then see "Chưa tải được tài liệu". To open it, share the folder again |
+| `/class/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files | Yes | Same as the class page |
+| `/k/...` | Old class links. They redirect to `/class/...` for good | Yes | Always on |
+| `/new` | Link maker for the teacher. Also checks Drive sharing and shows problems as yellow warnings | Only if `TEACHER_PIN` has at least 12 random characters | To close it, remove `TEACHER_PIN` on Vercel and redeploy. Links already sent still work. To open it, add `TEACHER_PIN` and redeploy. With a shorter PIN, the page shows only setup instructions, with no form |
+| `/preview/<folderId>` | Class page without a signed link, for developers | No | Set `DEBUG_PAGE=1` in `.env.local` and use `npm run dev`. A deployed site ignores `DEBUG_PAGE` |
+
+Keep only the pages you need open. When `/new` and `/preview` are off, they return 404.
 
 ## Run
 
@@ -39,16 +32,16 @@ You need Node 22.18 or newer. The tests are run on Node 26, set in `.nvmrc`. `np
    You should see: Packages added, with no errors.
 2. Run `npm test`. This needs no Google key.
    You should see: `fail 0`.
-3. Copy `env.example` to `.env.local` and fill in the values. Never commit this file. Set `DEBUG_PAGE=1` only to use the check pages, and never on Vercel.
+3. Copy `env.example` to `.env.local` and fill in the values. Never commit this file. Set `DEBUG_PAGE=1` only to use `/preview`, and never on Vercel.
    You should see: `git status` does not list `.env.local`.
 4. Run `npm run dev`.
    You should see: `Ready` and the address `http://localhost:3000`.
 5. Open `http://localhost:3000/preview/<folderId>` with the ID of a shared class folder. If the share link has `resourcekey=...`, add `?rk=<that value>`.
    You should see: The class page.
 6. Remove `DEBUG_PAGE` when you finish, then restart the app.
-   You should see: `/preview` and `/debug` return 404.
+   You should see: `/preview` returns 404.
 
-**Done when:** The tests pass, the class page opens, and the check pages are off again.
+**Done when:** The tests pass, the class page opens, and `/preview` is off again.
 
 ## Customize
 
@@ -80,8 +73,8 @@ You need Node 22.18 or newer. The tests are run on Node 26, set in `.nvmrc`. `np
 
 ## Rules
 
-- Date: If a name starts with exactly 8 digits, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 60 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
-- Type comes from the MIME type. An optional prefix such as "L - " sets the category. The categories and prefixes are in `config.json`. Audio without a prefix goes to the category with `"audio": true`. Google Docs always go to "Ghi chú buổi học", with or without a prefix. Other files without a prefix go to "Tài liệu khác".
+- Date: If a name starts with exactly 8 digits, or has them right after a category prefix, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 60 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
+- Type comes from the MIME type. An optional prefix such as "L - ", first or right after the date, sets the category. The categories and prefixes are in `config.json`. Audio without a prefix goes to the category with `"audio": true`. Google Docs always go to "Ghi chú buổi học", with or without a prefix. Other files without a prefix go to "Tài liệu khác".
 - Drive: The app lists the folder with an API key. This works only for folders shared "Anyone with the link". It reads every page of results, and starts again once if Drive rejects a page token. It sends the resource key header when the folder has one. It never downloads files. Students open them in Google Drive.
 - Links: `<sig>` is the base64url HMAC-SHA256 of the folder ID with `LINK_SECRET`. A wrong one gives 404. To turn off one link, stop sharing its folder. Changing `LINK_SECRET` breaks every link. Keep the redirect from `/k` to `/class` in `next.config.ts`, because old links use it.
 - Sharing: Each class folder is shared "Anyone with the link", Viewer. The root folder stays restricted. `/new` checks that the app can read the class folder. It checks that the root folder is locked only when the root link is filled in. It cannot tell Viewer from Editor.
@@ -95,13 +88,14 @@ Variables for Vercel are listed in `env.example`.
 
 | Path | What is there |
 |---|---|
-| `lib/text.ts` | All words on the pages, in Vietnamese and English. Only `/debug` has its own |
+| `lib/text.ts` | All words on the pages, in Vietnamese and English. |
 | `config.json`, `lib/config.ts` | Settings, and the code that checks them |
 | `next.config.ts` | Reads `config.json` at build time and passes the checked values to the app |
 | `lib/drive.ts` | Google Drive API calls |
 | `lib/parse.ts` | Dates, file types and categories of files, and grouping files into sessions |
 | `lib/view.ts` | Months and sections on the pages, search and filters |
 | `lib/sign.ts`, `lib/check.ts` | Signed links and the PIN, and the sharing checks for `/new` |
+| `setup/google.sh` | The Google setup command for teachers, run in Cloud Shell. The guide quotes its messages |
 | `app/` | Pages. Shared parts and `student.css` are in `app/_student/` |
 | `tests/` | Tests for `lib/`, the `/new` action and the `/k` redirect. They use made-up data and no network |
 

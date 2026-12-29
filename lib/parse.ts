@@ -6,6 +6,7 @@ import { config } from './config.ts';
 export type Skill = string; // a category name from config.json, or OTHER
 export const OTHER = '_other'; // files that fit no category
 export type Kind = 'doc' | 'audio' | 'pdf' | 'image' | 'other';
+export const KINDS: Kind[] = ['doc', 'audio', 'pdf', 'image', 'other']; // the order on the pages
 
 export interface DriveFile {
   id: string;
@@ -20,7 +21,6 @@ export interface DriveFile {
 
 export interface LibraryFile extends DriveFile {
   date: string; // YYYY-MM-DD, Vietnam time
-  dateSource: 'name' | 'upload';
   kind: Kind;
   skill: Skill;
 }
@@ -35,6 +35,16 @@ const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DAYS_BEFORE = 60;
 const DAYS_AFTER = 30;
+
+const CATEGORY = new Map(config.categories.map((c) => [c.prefix.toLowerCase(), c.name]));
+const AUDIO = config.categories.find((c) => c.audio)?.name ?? OTHER;
+
+// Splits off a category prefix from config.json, such as "R - ".
+function splitPrefix(name: string): { skill?: Skill; rest: string } {
+  const m = /^([\p{L}\p{N}]+)\s*-\s*/u.exec(name);
+  const skill = m ? CATEGORY.get(m[1].toLowerCase()) : undefined;
+  return m && skill ? { skill, rest: name.slice(m[0].length) } : { rest: name };
+}
 
 // Day number (days since 1970-01-01) of a real calendar date, or null.
 function dayNumber(y: number, m: number, d: number): number | null {
@@ -62,10 +72,11 @@ function stem(name: string): string {
   return dot > 0 ? name.slice(0, dot) : name;
 }
 
-// Date from the name: exactly 8 leading digits as DDMMYYYY, else YYYY-MM-DD anywhere.
+// Date from the name: exactly 8 digits as DDMMYYYY, first or right after a category prefix,
+// else YYYY-MM-DD anywhere.
 function dateFromName(name: string): number | null {
-  const s = stem(name);
-  const ddmmyyyy = /^(\d{2})(\d{2})(\d{4})(?!\d)/.exec(s);
+  const s = stem(name).normalize('NFC');
+  const ddmmyyyy = /^(\d{2})(\d{2})(\d{4})(?!\d)/.exec(splitPrefix(s).rest);
   if (ddmmyyyy) {
     const day = dayNumber(+ddmmyyyy[3], +ddmmyyyy[2], +ddmmyyyy[1]);
     if (day !== null) return day;
@@ -92,22 +103,19 @@ export function fileKind(mimeType: string): Kind {
   return 'other';
 }
 
-const PREFIX = new Map(config.categories.map((c) => [c.prefix.toLowerCase(), c.name]));
-const AUDIO = config.categories.find((c) => c.audio)?.name ?? OTHER;
-
-// Optional prefix such as "L - "; audio without one goes to the audio category.
+// Optional prefix such as "L - ", first or right after the date; audio without one goes to
+// the audio category.
 export function fileSkill(name: string, kind: Kind): Skill {
-  const m = /^([\p{L}\p{N}]+)\s*-\s*/u.exec(name.normalize('NFC'));
-  return (m && PREFIX.get(m[1].toLowerCase())) ?? (kind === 'audio' ? AUDIO : OTHER);
+  const afterDate = name.normalize('NFC').replace(/^(?:\d{8}|\d{4}-\d{2}-\d{2})(?!\d)[\s-]*/, '');
+  return splitPrefix(afterDate).skill ?? (kind === 'audio' ? AUDIO : OTHER);
 }
 
 export function describeFile(file: DriveFile): LibraryFile {
-  const { date, source } = sessionDate(file.name, file.createdTime);
+  const { date } = sessionDate(file.name, file.createdTime);
   const kind = fileKind(file.mimeType);
-  return { ...file, date, dateSource: source, kind, skill: fileSkill(file.name, kind) };
+  return { ...file, date, kind, skill: fileSkill(file.name, kind) };
 }
 
-const KIND_ORDER: Kind[] = ['doc', 'audio', 'pdf', 'image', 'other'];
 const FOLDER = 'application/vnd.google-apps.folder';
 
 export function groupSessions(files: DriveFile[]): Session[] {
@@ -122,7 +130,7 @@ export function groupSessions(files: DriveFile[]): Session[] {
   const sessions: Session[] = [];
   for (const [date, list] of byDate) {
     list.sort((a, b) =>
-      KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
+      KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) ||
       a.name.localeCompare(b.name, 'vi', { numeric: true }));
     const firstDoc = list.find((f) => f.kind === 'doc');
     sessions.push({ date, title: firstDoc?.name, files: list });

@@ -1,12 +1,12 @@
 'use client';
-// The only browser code: search box, skill chips and type filter over the session list.
+// Browser code: search box, skill chips and type filter over the session list.
 
 import { useState } from 'react';
 import { config } from '../../lib/config.ts';
-import type { Kind } from '../../lib/parse.ts';
+import { KINDS, type Kind } from '../../lib/parse.ts';
 import { text } from '../../lib/text.ts';
 import {
-  filterSessions, groupByMonth, isFiltering, KINDS, kindSummary, sessionName, SKILLS, skillsIn,
+  filterSessions, groupByMonth, isFiltering, kindSummary, sessionName, SKILLS, skillsIn,
   type FileSummary, type Filter,
 } from '../../lib/view.ts';
 
