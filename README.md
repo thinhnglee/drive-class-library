@@ -33,9 +33,9 @@ Keep only the pages you need open. A page that is off returns 404.
 
 ## Run
 
-You need Node 22.18 or newer.
+You need Node 22.18 or newer. The tests are run on Node 26, set in `.nvmrc`. `npm ci` installs the exact versions in `package-lock.json`.
 
-1. Run `npm install`.
+1. Run `npm ci`.
    You should see: Packages added, with no errors.
 2. Run `npm test`. This needs no Google key.
    You should see: `fail 0`.
