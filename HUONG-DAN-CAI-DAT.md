@@ -8,6 +8,8 @@ Muốn có trợ lý AI đi cùng từng bước, xem [TRO-LY-AI.md](TRO-LY-AI.m
 
 **Cách đọc.** Mỗi bước là một việc. Dòng "Bạn sẽ thấy" cho biết màn hình đúng sau bước đó. Cuối mỗi phần có mục "Xong khi". Chỉ sang phần sau khi mọi ý trong mục này đều đúng.
 
+**Lần đầu cài đặt:** Làm Chuẩn bị, rồi Phần 1, 2, 4 và 5. Bỏ qua Phần 3 nếu Phần 2 chạy được. **Sau đó** bạn chỉ cần Phần 6. Các phần còn lại xem khi cần.
+
 | Phần | Việc cần làm |
 |---|---|
 | [Chuẩn bị](#chuẩn-bị) | Tài khoản và điều cần biết |
@@ -40,6 +42,17 @@ Muốn có trợ lý AI đi cùng từng bước, xem [TRO-LY-AI.md](TRO-LY-AI.m
 | `TEACHER_PIN` | Mã PIN để chỉ mình bạn tạo được link |
 
 Không gửi ba giá trị này cho ai. Không dán chúng vào Zalo, email hay khung chat AI. Hãy che chúng lại khi chụp màn hình.
+
+**Từ hay gặp**
+
+| Từ | Nghĩa là |
+|---|---|
+| Key | Chuỗi chữ và số, giống như chìa khóa. Trang web cần nó để đọc Google Drive |
+| Lệnh | Một dòng chữ để máy làm việc thay bạn. Bạn chỉ cần chép và dán |
+| Mã nguồn | Các file tạo nên trang web. Bạn không cần đọc hay hiểu chúng |
+| Biến (Environment Variables) | Các ô trên Vercel để giữ ba giá trị bí mật |
+| Deploy, Redeploy | Đưa trang web lên mạng, đưa lên lại sau khi thay đổi |
+| Cửa sổ ẩn danh | Cửa sổ trình duyệt chưa đăng nhập gì. Dùng để xem trang như học viên thấy. Mở bằng Ctrl+Shift+N trên Chrome và Edge |
 
 **Tên nút.** Tên nút trên Google Cloud, GitHub và Vercel được ghi bằng tiếng Anh, giống trên màn hình. Các trang này hay đổi giao diện. Nếu không thấy đúng tên, hãy tìm nút có nghĩa gần nhất.
 
