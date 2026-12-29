@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt Thư viện lớp IELTS
 
-Dành cho giảng viên, không cần biết lập trình. Bạn làm mọi việc trong trình duyệt, không cần cài gì lên máy. Nên dùng máy tính. Thời gian khoảng 45 đến 60 phút.
+Dành cho giảng viên, không cần biết lập trình. Bạn làm mọi việc trong trình duyệt, không cần cài gì lên máy. Nên dùng máy tính. Hãy dành khoảng một giờ, dù bạn có thể xong sớm hơn.
 
 Khi xong, bạn có một trang web riêng. Bạn tải tài liệu lên Google Drive như bình thường. Học viên mở một link để xem tài liệu theo từng buổi học.
 
@@ -372,9 +372,9 @@ Chỉ nên mở những trang đang cần. Khi tắt, `/new` và `/preview/...` 
 | `/new` (tạo link) | Giảng viên | Bật nếu `TEACHER_PIN` có ít nhất 12 ký tự | Tắt: Xóa `TEACHER_PIN` trên Vercel, rồi **Redeploy**. Bật lại: Thêm `TEACHER_PIN`, rồi **Redeploy**. Nếu PIN ngắn hơn 12 ký tự, trang vẫn mở nhưng chỉ hiện hướng dẫn cài đặt, không có ô để điền |
 | `/preview/...` (kiểm tra) | Người phát triển | Tắt | Chỉ bật trên máy tính cá nhân, bằng `DEBUG_PAGE=1` trong file `.env.local`. Không bao giờ thêm `DEBUG_PAGE` trên Vercel |
 
-Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt động.
+**Tắt trang `/new`**
 
-Link lớp tạo trước đây có `/k/` trong địa chỉ. Link đó vẫn mở đúng lớp và tự chuyển sang `/class/`. Bạn không cần gửi lại link.
+Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt động.
 
 1. Kiểm tra bạn đã lưu `TEACHER_PIN` ở chỗ an toàn.
    Bạn sẽ thấy: Mã PIN trong chỗ lưu của bạn.
@@ -402,7 +402,7 @@ Link lớp tạo trước đây có `/k/` trong địa chỉ. Link đó vẫn m�
 | "Mã PIN không đúng" | Nhập lại. Sau mỗi lần sai, trang chờ khoảng 1 giây. Chú ý chữ hoa, chữ thường và dấu cách thừa |
 | "Ứng dụng chưa được cài đặt xong" | Thiếu `GOOGLE_API_KEY`, hoặc `LINK_SECRET` ngắn hơn 32 ký tự |
 | "Chưa đọc được thư mục lớp" | Thư mục lớp chưa ở chế độ **Bất kỳ ai có đường liên kết**. Lỗi này hay gặp sau khi khóa thư mục gốc. Làm lại bước 10 đến 12 của Phần 1 |
-| "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, chạy lại lệnh ở Phần 2 và so `GOOGLE_API_KEY` với giá trị trên Vercel. Không thay `LINK_SECRET`. Nếu bạn tạo key bằng tay, xem lại bước 5 đến 16 của Phần 3 |
+| "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, chạy lại lệnh ở Phần 2 và dán lại `GOOGLE_API_KEY` vào Vercel. Không thay `LINK_SECRET`. Nếu bạn tạo key bằng tay, xem lại bước 5 đến 16 của Phần 3 |
 | "Thư mục gốc đang công khai" | Làm lại bước 7 đến 13 của Phần 1, đúng thứ tự: Khóa thư mục gốc trước, chia sẻ lại từng lớp sau. Rồi kiểm tra từng lớp ở `/new` |
 | Học viên mở link thấy "Không tìm thấy trang" | Link bị sao chép thiếu, hoặc `LINK_SECRET` đã đổi. Tạo lại link ở `/new` |
 | Học viên mở link thấy "Chưa tải được tài liệu" | Thư mục lớp có thể đã bị khóa. Làm lại bước 10 đến 12 của Phần 1. Nếu vẫn lỗi, đợi một phút, rồi kiểm tra `GOOGLE_API_KEY` theo Phần 2 |
