@@ -110,7 +110,7 @@ Ai có link cũng xem được mọi thứ trong thư mục lớp. Hãy để đ
 
 ## Phần 2. Lấy ba giá trị bí mật bằng một lệnh
 
-Lệnh này chạy trong trình duyệt, trên tài khoản Google của bạn. Nó tạo một dự án Google Cloud, bật Google Drive API, tạo key chỉ dùng được với Google Drive, rồi tạo `LINK_SECRET` và `TEACHER_PIN`. Nó không gửi các giá trị này cho ai. Bạn có thể đọc [nội dung của lệnh](setup/google.sh) trước khi chạy.
+Bạn chỉ cần chép một dòng chữ, dán vào trình duyệt và đợi. Lệnh này tự tạo ba giá trị bí mật trong tài khoản Google của bạn. Nó không đọc hay sửa tài liệu của bạn, và không gửi các giá trị này cho ai. Bạn có thể đọc [nội dung của lệnh](setup/google.sh) trước khi chạy.
 
 Việc này không cần thẻ ngân hàng. Nếu trang mời dùng thử hoặc nhập thẻ, hãy bỏ qua.
 
@@ -127,10 +127,13 @@ Việc này không cần thẻ ngân hàng. Nếu trang mời dùng thử hoặc
    Bạn sẽ thấy: Dòng "Cài đặt Google cho Thư viện lớp IELTS".
 4. Bấm Enter lần nữa để bắt đầu. Nếu Google hỏi quyền, bấm **Authorize**.
    Bạn sẽ thấy: Bốn dòng, từ `1/4` đến `4/4`. Có thể mất vài phút.
+   Nếu được hỏi đã có trang web đang chạy chưa, gõ `2` khi bạn đang cài lần đầu, gõ `1` khi trang web đã chạy. Câu này chỉ hiện khi bạn chạy lệnh lần thứ hai trở đi.
 5. Đợi đến chữ "XONG". Sao chép từng giá trị vào chỗ an toàn, cùng với tên của nó.
    Bạn sẽ thấy: Ba giá trị `GOOGLE_API_KEY`, `LINK_SECRET` và `TEACHER_PIN`.
 
 `LINK_SECRET` và `TEACHER_PIN` chỉ hiện một lần, Google không lưu lại. Hãy chép trước khi đóng cửa sổ. Riêng `GOOGLE_API_KEY` xem lại được ở trang **Credentials** của Google Cloud.
+
+Bạn không cần kiểm tra gì thêm trên Google và không cần tạo file nào trên máy. Ở Phần 4, bạn sẽ dán ba giá trị này vào Vercel.
 
 Nếu thấy "CHƯA XONG", hãy làm theo dòng chữ bên cạnh rồi chạy lại lệnh. Nếu vẫn lỗi, làm bằng tay theo Phần 3.
 
@@ -402,7 +405,7 @@ Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt đ�
 | "Mã PIN không đúng" | Nhập lại. Sau mỗi lần sai, trang chờ khoảng 1 giây. Chú ý chữ hoa, chữ thường và dấu cách thừa |
 | "Ứng dụng chưa được cài đặt xong" | Thiếu `GOOGLE_API_KEY`, hoặc `LINK_SECRET` ngắn hơn 32 ký tự |
 | "Chưa đọc được thư mục lớp" | Thư mục lớp chưa ở chế độ **Bất kỳ ai có đường liên kết**. Lỗi này hay gặp sau khi khóa thư mục gốc. Làm lại bước 10 đến 12 của Phần 1 |
-| "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, chạy lại lệnh ở Phần 2 và dán lại `GOOGLE_API_KEY` vào Vercel. Không thay `LINK_SECRET`. Nếu bạn tạo key bằng tay, xem lại bước 5 đến 16 của Phần 3 |
+| "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, chạy lại lệnh ở Phần 2, gõ `1` khi được hỏi, rồi dán lại `GOOGLE_API_KEY` vào Vercel. Không thay `LINK_SECRET`. Nếu bạn tạo key bằng tay, xem lại bước 5 đến 16 của Phần 3 |
 | "Thư mục gốc đang công khai" | Làm lại bước 7 đến 13 của Phần 1, đúng thứ tự: Khóa thư mục gốc trước, chia sẻ lại từng lớp sau. Rồi kiểm tra từng lớp ở `/new` |
 | Học viên mở link thấy "Không tìm thấy trang" | Link bị sao chép thiếu, hoặc `LINK_SECRET` đã đổi. Tạo lại link ở `/new` |
 | Học viên mở link thấy "Chưa tải được tài liệu" | Thư mục lớp có thể đã bị khóa. Làm lại bước 10 đến 12 của Phần 1. Nếu vẫn lỗi, đợi một phút, rồi kiểm tra `GOOGLE_API_KEY` theo Phần 2 |
@@ -425,7 +428,7 @@ Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt đ�
 
 **Nếu lỡ để lộ thông tin bí mật**
 
-- `GOOGLE_API_KEY`: Ở trang **Credentials** của Google Cloud, xóa key cũ. Chạy lại lệnh ở Phần 2 để tạo key mới. Chỉ lấy `GOOGLE_API_KEY`, bỏ qua hai giá trị kia. Rồi sửa biến trên Vercel.
+- `GOOGLE_API_KEY`: Ở trang **Credentials** của Google Cloud, xóa key cũ. Chạy lại lệnh ở Phần 2 và gõ `1` khi được hỏi, để tạo key mới. Rồi sửa biến trên Vercel.
 - `TEACHER_PIN`: Tạo PIN mới theo bước 17 đến 22 của Phần 3, rồi sửa biến trên Vercel.
 - `LINK_SECRET`: Tạo chuỗi mới theo bước 17 đến 22 của Phần 3, rồi sửa biến trên Vercel. Mọi link cũ sẽ hỏng. Bạn phải tạo và gửi lại link cho tất cả các lớp.
 
