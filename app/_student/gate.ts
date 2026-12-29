@@ -3,11 +3,11 @@
 // its page from rendering.
 
 import { notFound } from 'next/navigation';
-import { usableSecret, verifyFolder } from '../../lib/sign.ts';
+import { previewAllowed, usableSecret, verifyFolder } from '../../lib/sign.ts';
 
-// Check routes: a 404 unless DEBUG_PAGE=1.
+// Check pages: a 404 unless this is `npm run dev` with DEBUG_PAGE=1.
 export function requirePreview(): void {
-  if (process.env.DEBUG_PAGE !== '1') notFound();
+  if (!previewAllowed(process.env)) notFound();
 }
 
 export function requireSigned(folderId: string, sig: string): void {

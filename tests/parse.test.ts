@@ -72,6 +72,20 @@ test('skill: optional prefix, audio defaults to Listening, else OTHER', () => {
   assert.equal(fileSkill('Lesson notes.pdf', 'pdf'), OTHER); // "L" without a dash is not a prefix
 });
 
+test('the date and the prefix work in either order', () => {
+  const uploaded = vn('2026-05-15T09:00');
+  const may14 = { date: '2026-05-14', source: 'name' };
+  for (const name of ['R - 14052026.pdf', 'r-14052026 Passage 2.pdf', '14052026 R - Passage 2.pdf', '14052026 - R - Passage 2.pdf', '2026-05-14 R - Passage 2.pdf']) {
+    assert.deepEqual(sessionDate(name, uploaded), may14, name);
+    assert.equal(fileSkill(name, 'pdf'), 'Reading', name);
+  }
+});
+
+test('only a prefix from config.json may come before the 8 digits', () => {
+  assert.equal(sessionDate('Test - 14052026.pdf', vn('2026-05-15T09:00')).source, 'upload');
+  assert.equal(sessionDate('R - 140520261.pdf', vn('2026-05-15T09:00')).source, 'upload');
+});
+
 test('groupSessions: one session per date, newest first, folders ignored, fixed order', () => {
   const f = (id: string, name: string, mimeType: string, local: string): DriveFile =>
     ({ id, name, mimeType, createdTime: vn(local) });

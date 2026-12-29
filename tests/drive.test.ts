@@ -104,6 +104,15 @@ test('error kinds for a blocked key and for too many requests', async () => {
   await assert.rejects(listFolder(FOLDER, { apiKey: KEY, fetch: c.fetch }), { kind: 'other' });
 });
 
+// Google answers 400, not 403, for a wrong, deleted or expired key.
+test('a rejected API key is not reported as a bad class link', async () => {
+  const { fetch } = fakeFetch([{ status: 400, body: { error: {
+    message: 'API key not valid. Please pass a valid API key.', status: 'INVALID_ARGUMENT',
+    errors: [{ reason: 'badRequest' }], details: [{ reason: 'API_KEY_INVALID' }],
+  } } }]);
+  await assert.rejects(getFolder(FOLDER, { apiKey: KEY, fetch }), { kind: 'forbidden' });
+});
+
 test('a bad folder id is refused before any request', async () => {
   const { fetch, calls } = fakeFetch([]);
   await assert.rejects(listFolder("x' or name contains '", { apiKey: KEY, fetch }), { kind: 'bad_request' });

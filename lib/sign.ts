@@ -1,4 +1,4 @@
-// Signed student links and the teacher PIN check. Server only.
+// Who gets in: signed student links, the teacher PIN and the check pages. Server only.
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
@@ -32,4 +32,9 @@ export function verifyFolder(folderId: string, sig: string, secret: string): boo
 
 export function samePin(input: string, pin: string): boolean {
   return sameText(input, pin);
+}
+
+// Check pages skip the signature. Production ignores DEBUG_PAGE, in case it is set there by mistake.
+export function previewAllowed(env: Record<string, string | undefined>): boolean {
+  return env.NODE_ENV === 'development' && env.DEBUG_PAGE === '1';
 }

@@ -1,11 +1,10 @@
 // Pure helpers for the student pages: dates, grouping, filtering, links.
 
 import { config } from './config.ts';
-import { OTHER, type Kind, type LibraryFile, type Skill } from './parse.ts';
+import { KINDS, OTHER, type Kind, type LibraryFile, type Skill } from './parse.ts';
 import { text } from './text.ts';
 
 export const SKILLS: Skill[] = config.categories.map((c) => c.name);
-export const KINDS: Kind[] = ['doc', 'audio', 'pdf', 'image', 'other'];
 
 export function isIsoDate(s: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;

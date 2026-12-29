@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { samePin, signFolder, usablePin, usableSecret, verifyFolder } from '../lib/sign.ts';
+import { previewAllowed, samePin, signFolder, usablePin, usableSecret, verifyFolder } from '../lib/sign.ts';
 
 const SECRET = 'test-only-secret-'.repeat(3);
 const FOLDER = '1AbCdEfGhIjKlMnOpQrStUvWxYz';
@@ -39,4 +39,11 @@ test('a missing or short PIN is not usable', () => {
 test('PIN must match exactly, whatever its length', () => {
   assert.ok(samePin('test-pin', 'test-pin'));
   for (const bad of ['', 'test-pi', 'test-pin ', 'TEST-PIN']) assert.ok(!samePin(bad, 'test-pin'), bad);
+});
+
+test('the check pages open only in local development with DEBUG_PAGE=1', () => {
+  assert.ok(previewAllowed({ NODE_ENV: 'development', DEBUG_PAGE: '1' }));
+  assert.ok(!previewAllowed({ NODE_ENV: 'development' }));
+  assert.ok(!previewAllowed({ NODE_ENV: 'production', DEBUG_PAGE: '1' })); // set on Vercel by mistake
+  assert.ok(!previewAllowed({ DEBUG_PAGE: '1' }));
 });
