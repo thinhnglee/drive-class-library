@@ -68,7 +68,7 @@ You need Node 22.18 or newer. The tests are run on Node 26, set in `.nvmrc`. `np
 
 ## Rules
 
-- Date: If a name starts with exactly 8 digits, or has them right after a category prefix, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 60 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
+- Date: If a name starts with exactly 8 digits, or has them right after a category prefix, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 300 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
 - Type comes from the MIME type. An optional prefix such as "L - ", first or right after the date, sets the category. The categories and prefixes are in `config.json`. Audio without a prefix goes to the category with `"audio": true`. Google Docs always go to "Ghi chú buổi học", with or without a prefix. Other files without a prefix go to "Tài liệu khác".
 - Drive: The app lists the folder with an API key. This works only for folders shared "Anyone with the link". It reads every page of results, and starts again once if Drive rejects a page token. It sends the resource key header when the folder has one. It never downloads files. Students open them in Google Drive.
 - Links: `<sig>` is the base64url HMAC-SHA256 of the folder ID with `LINK_SECRET`. A wrong one gives 404. To turn off one link, stop sharing its folder. Changing `LINK_SECRET` breaks every link. Keep the redirect from `/k` to `/class` in `next.config.ts`, because old links use it.

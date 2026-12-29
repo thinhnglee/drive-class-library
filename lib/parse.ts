@@ -33,7 +33,7 @@ export interface Session {
 
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
-const DAYS_BEFORE = 60;
+const DAYS_BEFORE = 300; // below a year, so that a wrong year is still caught
 const DAYS_AFTER = 30;
 
 const CATEGORY = new Map(config.categories.map((c) => [c.prefix.toLowerCase(), c.name]));

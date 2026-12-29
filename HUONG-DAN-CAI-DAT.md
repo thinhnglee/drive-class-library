@@ -332,7 +332,7 @@ Làm lại cho từng lớp. Ai có link cũng xem được. Hãy nhắc học v
 | `2026-12-26 Từ vựng.pdf` | Buổi 26/12/2026. Dạng năm-tháng-ngày đứng ở đâu cũng được |
 | `Bài tập.pdf` | Không có ngày, tính theo ngày tải lên |
 
-Ngày trong tên chỉ được dùng khi nằm trong khoảng 60 ngày trước đến 30 ngày sau ngày tải lên. Ngoài khoảng đó, trang web dùng ngày tải lên.
+Ngày trong tên chỉ được dùng khi nằm trong khoảng 300 ngày trước đến 30 ngày sau ngày tải lên. Nhờ vậy, bạn tải tài liệu của các buổi cũ lên sau vẫn đúng buổi. Ngoài khoảng đó, trang web dùng ngày tải lên.
 
 **Đặt tên file để đúng kỹ năng**
 

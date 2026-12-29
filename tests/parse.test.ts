@@ -38,6 +38,19 @@ test('name date too far from the upload falls back to the upload day', () => {
   assert.deepEqual(sessionDate('01012020.mp3', vn('2026-05-31T15:00')), { date: '2026-05-31', source: 'upload' });
 });
 
+test('a session up to 300 days before the upload keeps the date in the name', () => {
+  const uploaded = vn('2026-12-29T19:00');
+  assert.deepEqual(sessionDate('15092026.mp3', uploaded), { date: '2026-09-15', source: 'name' });
+  assert.deepEqual(sessionDate('04032026.mp3', uploaded), { date: '2026-03-04', source: 'name' }); // 300 days
+  assert.deepEqual(sessionDate('03032026.mp3', uploaded), { date: '2026-12-29', source: 'upload' }); // 301 days
+});
+
+test('last year typed by mistake falls back to the upload day', () => {
+  // Also when the file is uploaded 30 days before its session.
+  assert.deepEqual(sessionDate('28122025.mp3', vn('2026-12-29T19:00')), { date: '2026-12-29', source: 'upload' });
+  assert.deepEqual(sessionDate('28122025.mp3', vn('2026-11-28T19:00')), { date: '2026-11-28', source: 'upload' });
+});
+
 test('impossible calendar date falls back to the upload day', () => {
   assert.deepEqual(sessionDate('31022026.pdf', vn('2026-02-20T10:00')), { date: '2026-02-20', source: 'upload' });
 });
