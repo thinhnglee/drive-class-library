@@ -94,6 +94,28 @@ test('the date and the prefix work in either order', () => {
   }
 });
 
+test('dashes or dots may separate day, month and year', () => {
+  const uploaded = vn('2026-05-15T09:00');
+  const may14 = { date: '2026-05-14', source: 'name' };
+  // The last one is a Google Docs title, which has no file extension.
+  for (const name of ['14-05-2026 R - Passage 2.pdf', '14.05.2026 R - Passage 2.pdf', 'R - 14-05-2026.pdf', 'R - 14.05.2026']) {
+    assert.deepEqual(sessionDate(name, uploaded), may14, name);
+    assert.equal(fileSkill(name, 'pdf'), 'Reading', name);
+  }
+  for (const name of ['14-05.2026.pdf', '14-05-20261.pdf', '31-02-2026.pdf', 'Test 14-05-2026.pdf']) {
+    assert.equal(sessionDate(name, uploaded).source, 'upload', name);
+  }
+});
+
+test('long dashes and spaces at the start are read like the plain name', () => {
+  const uploaded = vn('2026-05-15T09:00');
+  const may14 = { date: '2026-05-14', source: 'name' };
+  for (const name of ['14052026 S \u2013 Market.jpg', '14052026 \u2014 S \u2014 Market.jpg', 'S \u2013 14052026.jpg', '14\u201305\u20132026 S - Market.jpg', '  14052026 S - Market.jpg', '\u00a0S - 14052026.jpg']) {
+    assert.deepEqual(sessionDate(name, uploaded), may14, name);
+    assert.equal(fileSkill(name, 'image'), 'Speaking', name);
+  }
+});
+
 test('only a prefix from config.json may come before the 8 digits', () => {
   assert.equal(sessionDate('Test - 14052026.pdf', vn('2026-05-15T09:00')).source, 'upload');
   assert.equal(sessionDate('R - 140520261.pdf', vn('2026-05-15T09:00')).source, 'upload');

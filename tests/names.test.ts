@@ -15,7 +15,7 @@ const examples: [string, string, string, string][] = [
   ['Passage 2 28122026.pdf', PDF, UPLOADED, OTHER],
   ['bai nghe.mp3', AUDIO, UPLOADED, 'Listening'],
   ['R - 28122026.pdf', PDF, NAMED, 'Reading'],
-  ['28-12-2026 Part 1.mp3', AUDIO, UPLOADED, 'Listening'],
+  ['28-12-2026 Part 1.mp3', AUDIO, NAMED, 'Listening'],
   ['281226 Part 1.mp3', AUDIO, UPLOADED, 'Listening'],
   ['28122025 Part 1.mp3', AUDIO, UPLOADED, 'Listening'],
 ];

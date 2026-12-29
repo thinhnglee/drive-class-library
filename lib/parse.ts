@@ -39,6 +39,11 @@ const DAYS_AFTER = 30;
 const CATEGORY = new Map(config.categories.map((c) => [c.prefix.toLowerCase(), c.name]));
 const AUDIO = config.categories.find((c) => c.audio)?.name ?? OTHER;
 
+// The form the rules read: No spaces first, and "-" for the long dashes that phones and Word type.
+function plain(name: string): string {
+  return name.normalize('NFC').trimStart().replace(/[\u2013\u2014]/g, '-');
+}
+
 // Splits off a category prefix from config.json, such as "R - ".
 function splitPrefix(name: string): { skill?: Skill; rest: string } {
   const m = /^([\p{L}\p{N}]+)\s*-\s*/u.exec(name);
@@ -67,18 +72,13 @@ export function uploadDay(createdTime: string): number {
   return Math.floor((t + VN_OFFSET_MS) / DAY_MS);
 }
 
-function stem(name: string): string {
-  const dot = name.lastIndexOf('.');
-  return dot > 0 ? name.slice(0, dot) : name;
-}
-
-// Date from the name: exactly 8 digits as DDMMYYYY, first or right after a category prefix,
+// Date from the name: DDMMYYYY, DD-MM-YYYY or DD.MM.YYYY, first or right after a category prefix,
 // else YYYY-MM-DD anywhere.
 function dateFromName(name: string): number | null {
-  const s = stem(name).normalize('NFC');
-  const ddmmyyyy = /^(\d{2})(\d{2})(\d{4})(?!\d)/.exec(splitPrefix(s).rest);
-  if (ddmmyyyy) {
-    const day = dayNumber(+ddmmyyyy[3], +ddmmyyyy[2], +ddmmyyyy[1]);
+  const s = plain(name);
+  const dayFirst = /^(\d{2})([-.]?)(\d{2})\2(\d{4})(?!\d)/.exec(splitPrefix(s).rest);
+  if (dayFirst) {
+    const day = dayNumber(+dayFirst[4], +dayFirst[3], +dayFirst[1]);
     if (day !== null) return day;
   }
   const iso = /(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)/.exec(s);
@@ -106,7 +106,7 @@ export function fileKind(mimeType: string): Kind {
 // Optional prefix such as "L - ", first or right after the date; audio without one goes to
 // the audio category.
 export function fileSkill(name: string, kind: Kind): Skill {
-  const afterDate = name.normalize('NFC').replace(/^(?:\d{8}|\d{4}-\d{2}-\d{2})(?!\d)[\s-]*/, '');
+  const afterDate = plain(name).replace(/^(?:\d{2}([-.]?)\d{2}\1\d{4}|\d{4}-\d{2}-\d{2})(?!\d)[\s-]*/, '');
   return splitPrefix(afterDate).skill ?? (kind === 'audio' ? AUDIO : OTHER);
 }
 
