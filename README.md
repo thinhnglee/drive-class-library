@@ -19,16 +19,16 @@ The rest of this file is for developers. This is a read-only Next.js app. It sho
 | `/class/<folderId>/<sig>` | Class page for students: Latest session, search box, "Lọc" button (category and file type), session list |
 | `/class/<folderId>/<sig>/<YYYY-MM-DD>` | One session with its files |
 | `/k/...` | Old class links. They redirect to `/class/...` for good |
-| `/new` | Link maker for the teacher. Needs `TEACHER_PIN`, at least 12 random characters. If it is shorter, the page stays off. Also checks Drive sharing and shows problems as yellow warnings |
+| `/new` | Link maker for the teacher. Needs `TEACHER_PIN`, at least 12 random characters. If it is shorter, the page shows only setup instructions, with no form. Without it, the page returns 404. Also checks Drive sharing and shows problems as yellow warnings |
 | `/preview/<folderId>`, `/debug/<folderId>` | Check pages for developers. They work only with `DEBUG_PAGE=1` |
 
-Keep only the pages you need open. A page that is off returns 404.
+Keep only the pages you need open. When `/new`, `/preview` and `/debug` are off, they return 404. A class whose folder is locked still opens, but shows "Chưa tải được tài liệu".
 
 | Page | Who uses it | On by default | How to turn it on or off |
 |---|---|---|---|
 | `/` | Everyone | Yes | Always on. It shows no class data |
-| `/class/...` | Students with a link | Yes | To close one class, stop sharing its Drive folder. To open it, share the folder again |
-| `/new` | Teacher | Only if `TEACHER_PIN` is set | To close it, remove `TEACHER_PIN` on Vercel and redeploy. Links already sent still work. To open it, add `TEACHER_PIN` and redeploy |
+| `/class/...` | Students with a link | Yes | To close one class, stop sharing its Drive folder. Students then see "Chưa tải được tài liệu". To open it, share the folder again |
+| `/new` | Teacher | Only if `TEACHER_PIN` has at least 12 characters | To close it, remove `TEACHER_PIN` on Vercel and redeploy. Links already sent still work. To open it, add `TEACHER_PIN` and redeploy. With a PIN shorter than 12 characters, the page opens but shows only setup instructions |
 | `/preview/...`, `/debug/...` | Developers | No | Set `DEBUG_PAGE=1` in `.env.local` on your own computer. Never set it on Vercel |
 
 ## Run
@@ -64,15 +64,15 @@ You need Node 22.18 or newer.
 | `name` | Product name | Up to 60 characters. Empty: The default name |
 | `description` | Text on the home page and in link previews | Up to 200 characters |
 | `teacher` | Teacher name in the footer | Up to 60 characters |
-| `logo` | Logo in the header | A file in `public/`, such as `/logo.png`, or an `https` link. Empty: The book icon |
+| `logo` | Logo in the header | A file in `public/`, such as `/logo.png`, or an `https` link. A file in `public/` must be png, jpg, jpeg, webp, gif or svg, and its name must have no accents or spaces. Empty: The book icon |
 | `color` | Main color | `#` and 6 digits, such as `#0b6e4f`. Must be dark enough to read |
 | `language` | App language | `vi` or `en` |
-| `categories` | Categories for sorting files and for the "Lọc" filter | 1 to 12 items. Each has a unique `name` and `prefix`. One may have `"audio": true` |
+| `categories` | Categories for sorting files and for the "Lọc" filter | 1 to 12 items. Each has a unique `name` (up to 30 characters) and `prefix` (up to 10 letters or digits, starting with a letter). One wrong item resets the whole list to the default. One may have `"audio": true` |
 | `contact` | `phone`, `email`, `zalo`, `website` in the footer | `zalo` starts with `https://zalo.me/`. `website` starts with `https://` |
 | `footer` | Last line of the footer | Up to 200 characters |
 | `features` | `latest`, `search`, `filter`, `download` | `true` or `false` |
 
-- A missing or wrong field uses its default, and the build log names it. If the file is missing or broken, all defaults are used.
+- A missing or wrong field uses its default. The build log names a wrong field, but not a missing one. If the file is missing or broken, all defaults are used.
 - Everything in `config.json` is public. Never put a secret in it. `GOOGLE_API_KEY`, `LINK_SECRET`, `TEACHER_PIN` and `DEBUG_PAGE` stay in environment variables. The app ignores them in this file, but they would still be in the Git history.
 - `"download": false` only hides the button. Students can still download from Google Drive.
 
@@ -81,10 +81,10 @@ You need Node 22.18 or newer.
 ## Rules
 
 - Date: If a name starts with exactly 8 digits, they are read as DDMMYYYY. If not, a YYYY-MM-DD in the name is used. The date must be within 60 days before or 30 days after the upload. If not, the upload day in Vietnam time (UTC+7) is used.
-- Type comes from the MIME type. An optional prefix such as "L - " sets the category. The categories and prefixes are in `config.json`. Audio without a prefix goes to the category with `"audio": true`. Other files go to "Tài liệu khác".
+- Type comes from the MIME type. An optional prefix such as "L - " sets the category. The categories and prefixes are in `config.json`. Audio without a prefix goes to the category with `"audio": true`. Google Docs always go to "Ghi chú buổi học", with or without a prefix. Other files without a prefix go to "Tài liệu khác".
 - Drive: The app lists the folder with an API key. This works only for folders shared "Anyone with the link". It reads every page of results, and starts again once if Drive rejects a page token. It sends the resource key header when the folder has one. It never downloads files. Students open them in Google Drive.
 - Links: `<sig>` is the base64url HMAC-SHA256 of the folder ID with `LINK_SECRET`. A wrong one gives 404. To turn off one link, stop sharing its folder. Changing `LINK_SECRET` breaks every link. Keep the redirect from `/k` to `/class` in `next.config.ts`, because old links use it.
-- Sharing: Each class folder is shared "Anyone with the link", Viewer. The root folder stays restricted. `/new` checks both.
+- Sharing: Each class folder is shared "Anyone with the link", Viewer. The root folder stays restricted. `/new` checks that the app can read the class folder. It checks that the root folder is locked only when the root link is filled in. It cannot tell Viewer from Editor.
 - Caching: None. Drive is read fresh on every page load, so a new upload shows on the next reload.
 
 Variables for Vercel are listed in `env.example`.
@@ -95,15 +95,15 @@ Variables for Vercel are listed in `env.example`.
 
 | Path | What is there |
 |---|---|
-| `lib/text.ts` | All words on the pages, in Vietnamese and English |
+| `lib/text.ts` | All words on the pages, in Vietnamese and English. Only `/debug` has its own |
 | `config.json`, `lib/config.ts` | Settings, and the code that checks them |
 | `next.config.ts` | Reads `config.json` at build time and passes the checked values to the app |
 | `lib/drive.ts` | Google Drive API calls |
-| `lib/parse.ts` | Dates, file types and categories from file names |
-| `lib/view.ts` | Grouping, search and filters |
+| `lib/parse.ts` | Dates, file types and categories of files, and grouping files into sessions |
+| `lib/view.ts` | Months and sections on the pages, search and filters |
 | `lib/sign.ts`, `lib/check.ts` | Signed links and the PIN, and the sharing checks for `/new` |
 | `app/` | Pages. Shared parts and `student.css` are in `app/_student/` |
-| `tests/` | Tests for `lib/`. They use made-up data and no network |
+| `tests/` | Tests for `lib/`, the `/new` action and the `/k` redirect. They use made-up data and no network |
 
 **Commands**
 

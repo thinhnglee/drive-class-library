@@ -185,7 +185,7 @@ Nếu không tìm thấy **Google Drive API** trong danh sách, bước 6 chưa 
 **Xong khi**
 
 - [ ] `LINK_SECRET` có 64 ký tự. Ít nhất phải là 32.
-- [ ] `TEACHER_PIN` có 16 ký tự ngẫu nhiên. Ít nhất phải là 12. Nếu ngắn hơn, trang `/new` sẽ tắt.
+- [ ] `TEACHER_PIN` có 16 ký tự ngẫu nhiên. Ít nhất phải là 12. Nếu ngắn hơn, trang `/new` chỉ hiện hướng dẫn cài đặt, không có ô để điền.
 - [ ] Bạn đã lưu đủ ba giá trị bí mật.
 
 ## Phần 4. Đưa trang web lên mạng
@@ -232,7 +232,7 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có th
 **Xong khi**
 
 - [ ] Địa chỉ `.vercel.app` hiện khung "Mở lớp của bạn".
-- [ ] Thêm `/new` vào cuối địa chỉ thì hiện "Tạo link cho lớp".
+- [ ] Thêm `/new` vào cuối địa chỉ thì hiện "Tạo link cho lớp" và ba ô để điền.
 
 ## Phần 5. Tạo link cho từng lớp
 
@@ -247,7 +247,7 @@ Chỉ dùng địa chỉ ngắn ở mục **Domains**. Địa chỉ dài, có th
 5. Sao chép link của thư mục `IELTS` theo cách tương tự, dán vào ô **Link thư mục gốc**. Ô này không bắt buộc, nhưng nên điền để kiểm tra.
    Bạn sẽ thấy: Hai ô có hai link khác nhau.
 6. Nhập PIN, bấm **Kiểm tra và tạo link**.
-   Bạn sẽ thấy: Tên lớp, số tài liệu, và dòng "Thư mục gốc đã được khóa đúng."
+   Bạn sẽ thấy: Tên lớp và số tài liệu. Nếu đã điền link thư mục gốc, có thêm dòng "Thư mục gốc đã được khóa đúng."
 7. Nếu có khung nền vàng, đó là cảnh báo. Làm theo lời nhắc trong khung hoặc xem Phần 7, rồi bấm lại nút.
    Bạn sẽ thấy: Không còn khung vàng.
 8. Xem ô **Link gửi cho học viên**, rồi bấm **Sao chép link**.
@@ -271,7 +271,7 @@ Làm lại cho từng lớp. Ai có link cũng xem được. Hãy nhắc học v
 
 **Sau mỗi buổi học**
 
-1. Đặt tên file theo hai bảng bên dưới.
+1. Đặt tên file theo các bảng bên dưới.
    Bạn sẽ thấy: Tên file có ngày và kỹ năng.
 2. Tải file vào thẳng thư mục của lớp trên Google Drive. Trang web không đọc các thư mục nằm bên trong thư mục lớp.
    Bạn sẽ thấy: File nằm trong thư mục lớp.
@@ -298,6 +298,7 @@ Ngày trong tên chỉ được dùng khi nằm trong khoảng 60 ngày trước
 | `S -` | Speaking |
 | Không có, file âm thanh | Listening |
 | Không có, file khác | Tài liệu khác |
+| Google Tài liệu (Google Docs), có hay không có chữ đầu | Ghi chú buổi học |
 
 Muốn có cả kỹ năng và ngày, viết ngày kiểu năm-tháng-ngày: `R - 2026-12-26 Passage 2.pdf`. Không viết `R - 26122026.pdf`. Tám số này không đứng đầu tên, nên trang web không đọc là ngày.
 
@@ -317,27 +318,27 @@ Giả sử buổi học là ngày 28/12/2026 và bạn tải file lên ngày 29/
 | `281226 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Chỉ có sáu số, thiếu hai số của năm |
 | `28122025 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Gõ nhầm năm, ngày cách quá xa ngày tải lên |
 
-File Google Tài liệu (Google Docs) trong thư mục lớp sẽ hiện đầu tiên, ở mục "Ghi chú buổi học".
+File Google Tài liệu (Google Docs) trong thư mục lớp luôn hiện đầu tiên, ở mục "Ghi chú buổi học", kể cả khi tên có `L -` hay `R -`.
 
 **Học viên thấy gì**
 
-- Trên cùng là tên lớp, rồi đến khung "Buổi mới nhất" có nút **Mở buổi học**.
+- Trên cùng là tên trang web và tên lớp, rồi đến khung "Buổi mới nhất" có nút **Mở buổi học**.
 - Ô tìm theo tên tài liệu. Bấm nút **Lọc** bên cạnh để chọn kỹ năng hoặc loại tài liệu. Khi đang lọc, nút ghi số bộ lọc đang dùng, ví dụ **Lọc (1)**.
 - Danh sách các buổi. Mỗi dòng có ô ngày tháng, số tài liệu theo loại, ví dụ "2 bài nghe · 1 PDF · 1 ảnh", và nhãn kỹ năng. Bấm vào dòng để mở buổi đó.
 
 **Khi có lớp mới:** Tạo thư mục mới, chia sẻ như Phần 1, tạo link như Phần 5.
 
-**Khi lớp kết thúc:** Đổi thư mục lớp về **Bị hạn chế**. Link của lớp đó sẽ ngừng hoạt động.
+**Khi lớp kết thúc:** Đổi thư mục lớp về **Bị hạn chế**. Học viên mở link của lớp đó sẽ thấy "Chưa tải được tài liệu".
 
 **Các trang và cách bật, tắt**
 
-Chỉ nên mở những trang đang cần. Trang đã tắt sẽ hiện "Không tìm thấy trang".
+Chỉ nên mở những trang đang cần. Khi tắt, `/new`, `/preview/...` và `/debug/...` hiện "Không tìm thấy trang". Lớp đã khóa hiện "Chưa tải được tài liệu".
 
 | Trang | Ai dùng | Mặc định | Cách bật hoặc tắt |
 |---|---|---|---|
 | `/` (trang chủ) | Mọi người | Bật | Luôn bật. Trang này chỉ nhắc học viên mở link lớp |
-| `/class/...` (trang lớp và từng buổi học) | Học viên có link | Bật | Tắt một lớp: Đổi thư mục lớp về **Bị hạn chế**. Bật lại: Chia sẻ như Phần 1 |
-| `/new` (tạo link) | Giảng viên | Bật nếu có `TEACHER_PIN` | Tắt: Xóa `TEACHER_PIN` trên Vercel, rồi **Redeploy**. Bật lại: Thêm `TEACHER_PIN`, rồi **Redeploy** |
+| `/class/...` (trang lớp và từng buổi học) | Học viên có link | Bật | Tắt một lớp: Đổi thư mục lớp về **Bị hạn chế**. Học viên sẽ thấy "Chưa tải được tài liệu". Bật lại: Chia sẻ như Phần 1 |
+| `/new` (tạo link) | Giảng viên | Bật nếu `TEACHER_PIN` có ít nhất 12 ký tự | Tắt: Xóa `TEACHER_PIN` trên Vercel, rồi **Redeploy**. Bật lại: Thêm `TEACHER_PIN`, rồi **Redeploy**. Nếu PIN ngắn hơn 12 ký tự, trang vẫn mở nhưng chỉ hiện hướng dẫn cài đặt, không có ô để điền |
 | `/preview/...` và `/debug/...` (kiểm tra) | Người phát triển | Tắt | Chỉ bật trên máy tính cá nhân, bằng `DEBUG_PAGE=1` trong file `.env.local`. Không bao giờ thêm `DEBUG_PAGE` trên Vercel |
 
 Nên tắt `/new` khi không cần tạo link. Link đã gửi vẫn hoạt động.
@@ -373,6 +374,7 @@ Link lớp tạo trước đây có `/k/` trong địa chỉ. Link đó vẫn m�
 | "Chưa kiểm tra được thư mục lớp" | Đợi một phút rồi thử lại. Nếu vẫn lỗi, làm lại Phần 2. Key có thể sai, bị giới hạn nhầm, hoặc chưa bật Google Drive API |
 | "Thư mục gốc đang công khai" | Làm lại bước 7 đến 13 của Phần 1, đúng thứ tự: Khóa thư mục gốc trước, chia sẻ lại từng lớp sau. Rồi kiểm tra từng lớp ở `/new` |
 | Học viên mở link thấy "Không tìm thấy trang" | Link bị sao chép thiếu, hoặc `LINK_SECRET` đã đổi. Tạo lại link ở `/new` |
+| Học viên mở link thấy "Chưa tải được tài liệu" | Thư mục lớp có thể đã bị khóa. Làm lại bước 10 đến 12 của Phần 1. Nếu vẫn lỗi, đợi một phút, rồi kiểm tra `GOOGLE_API_KEY` theo Phần 2 |
 | Học viên thấy trang đăng nhập Vercel | Bạn đã dùng địa chỉ dài. Tạo lại link từ địa chỉ ngắn ở mục **Domains** |
 | "Lớp chưa có tài liệu" | File đang nằm trong thư mục con. Chuyển ra thẳng thư mục lớp |
 | File hiện sai ngày | Sửa tên file theo Phần 6 rồi tải lại trang |
@@ -422,15 +424,15 @@ Bạn có thể đổi tên, màu, logo, danh mục, liên hệ và chân trang 
 | `name` | Tên trang web |
 | `description` | Dòng giới thiệu ở trang chủ |
 | `teacher` | Tên giảng viên ở chân trang |
-| `logo` | Logo. Dùng link `https`, hoặc tải ảnh vào thư mục `public` rồi ghi `/ten-file.png` |
+| `logo` | Logo. Dùng link `https`, hoặc tải ảnh vào thư mục `public` rồi ghi `/ten-file.png`. Ảnh trong `public` phải có đuôi png, jpg, jpeg, webp, gif hoặc svg. Tên file không có dấu tiếng Việt và dấu cách |
 | `color` | Màu chính, ví dụ `#0b6e4f`. Màu phải đủ đậm để dễ đọc |
 | `language` | Ngôn ngữ: `vi` hoặc `en` |
-| `categories` | Danh mục (`name`) và chữ ở đầu tên file (`prefix`). Bộ lọc tự đổi theo. File âm thanh không có chữ đầu vào danh mục có `"audio": true` |
+| `categories` | Danh mục (`name`) và chữ ở đầu tên file (`prefix`). Bộ lọc tự đổi theo. File âm thanh không có chữ đầu vào danh mục có `"audio": true`. Tối đa 12 danh mục. Tên tối đa 30 ký tự. Chữ đầu tối đa 10 ký tự, chỉ gồm chữ và số, bắt đầu bằng chữ cái. Không được trùng nhau |
 | `contact` | Số điện thoại, email, link Zalo và trang web ở chân trang |
 | `footer` | Dòng cuối chân trang |
 | `features` | Bật (`true`) hoặc tắt (`false`): Buổi mới nhất, ô tìm kiếm, nút Lọc, nút Tải về |
 
-Nếu một mục bị sai, trang web dùng giá trị mặc định cho mục đó. Nếu cả file bị hỏng, trang web dùng toàn bộ giá trị mặc định.
+Nếu một mục bị sai, trang web dùng giá trị mặc định cho mục đó. Riêng `categories`, chỉ cần một danh mục sai là cả danh sách trở về mặc định. Nếu cả file bị hỏng, trang web dùng toàn bộ giá trị mặc định.
 
 Tắt nút Tải về chỉ ẩn nút. Học viên vẫn tải được từ Google Drive.
 
