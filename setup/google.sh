@@ -3,8 +3,8 @@
 #   1. Creates a Google Cloud project, or uses the one from an earlier run
 #   2. Turns on the Google Drive API
 #   3. Creates an API key that works with Google Drive only
-#   4. Makes up LINK_SECRET and TEACHER_PIN
-# It prints the three values on this screen. It does not save them or send them to anyone.
+#   4. Makes up LINK_SECRET and TEACHER_PIN, unless the teacher already has a site running
+# It prints the values on this screen. It does not save them or send them to anyone.
 # Everything is inside main, so a download that stops halfway runs nothing.
 
 set -euo pipefail
@@ -48,6 +48,21 @@ key_works() {
   return 1
 }
 
+# Asked on a second run only. New values for LINK_SECRET would break links already sent.
+site_is_running() {
+  local answer
+  printf '\nBạn đã chạy lệnh này trước đây. Bạn đã có trang web đang chạy trên Vercel chưa?\n'
+  printf '  1 = Đã có trang web\n  2 = Chưa có, tôi đang cài lần đầu\n'
+  while true; do
+    read -rp 'Gõ 1 hoặc 2, rồi bấm Enter: ' answer || fail 'Chưa nhận được câu trả lời.'
+    case "$answer" in
+      1) return 0 ;;
+      2) return 1 ;;
+      *) printf 'Chỉ gõ số 1 hoặc số 2.\n' ;;
+    esac
+  done
+}
+
 main() {
   command -v gcloud >/dev/null || fail 'Hãy chạy lệnh này trong Google Cloud Shell: https://shell.cloud.google.com'
   export CLOUDSDK_CORE_DISABLE_PROMPTS=1
@@ -58,40 +73,40 @@ main() {
 
 Cài đặt Google cho Thư viện lớp IELTS
 
-Lệnh này sẽ làm trong tài khoản Google của bạn:
-  - Tạo một dự án Google Cloud
-  - Bật Google Drive API
-  - Tạo một key chỉ dùng được với Google Drive
-  - Tạo LINK_SECRET và TEACHER_PIN ngẫu nhiên
+Lệnh này chuẩn bị ba giá trị bí mật để bạn cài trang web. Nó tự làm mọi việc
+trong tài khoản Google của bạn. Bạn chỉ cần đợi vài phút.
 
-Lệnh này không cần thẻ ngân hàng, và không gửi các giá trị này cho ai.
+  - Không cần thẻ ngân hàng.
+  - Không đọc hay sửa tài liệu của bạn.
+  - Không gửi ba giá trị này cho ai.
+
 Nếu Google hỏi quyền, hãy bấm Authorize.
 
 TEXT
-  read -rp 'Bấm Enter để bắt đầu, hoặc Ctrl+C để dừng. ' _
+  read -rp 'Bấm Enter để bắt đầu. Muốn dừng thì đóng cửa sổ này. ' _
 
   local project key again=''
 
-  printf '\n1/4 Đang chuẩn bị dự án...\n'
+  printf '\n1/4 Đang chuẩn bị chỗ chứa key...\n'
   project=$(try gcloud projects list --filter='projectId:ielts-library-* AND lifecycleState:ACTIVE' \
     --format='value(projectId)' --limit=1) ||
     fail 'Chưa vào được Google Cloud. Hãy mở https://console.cloud.google.com, đồng ý điều khoản, rồi chạy lại.'
-  if [ -z "$project" ]; then
+  if [ -n "$project" ]; then
+    again=1
+  else
     project="ielts-library-$(openssl rand -hex 4)"
     gcloud projects create "$project" --name='ielts-library' >/dev/null 2>"$LOG" ||
       fail 'Chưa tạo được dự án. Hãy mở https://console.cloud.google.com, đồng ý điều khoản, rồi chạy lại.'
   fi
-  printf '    Dự án: %s\n' "$project"
+  printf '    Tên trên Google Cloud: %s\n' "$project"
 
-  printf '2/4 Đang bật Google Drive API. Có thể mất một phút...\n'
+  printf '2/4 Đang cho phép đọc Google Drive. Có thể mất một phút...\n'
   try gcloud services enable drive.googleapis.com apikeys.googleapis.com --project="$project" >/dev/null ||
     fail 'Chưa bật được Google Drive API.'
 
   printf '3/4 Đang tạo key...\n'
   key=$(try find_key "$project") || fail 'Chưa đọc được danh sách key.'
-  if [ -n "$key" ]; then
-    again=1
-  else
+  if [ -z "$key" ]; then
     gcloud services api-keys create --project="$project" --display-name="$KEY_NAME" \
       --api-target=service=drive.googleapis.com >/dev/null 2>"$LOG" || fail 'Chưa tạo được key.'
     key=$(try find_key "$project") || fail 'Chưa đọc được key vừa tạo.'
@@ -104,20 +119,28 @@ TEXT
   if key_works "$key"; then
     printf '    Key dùng được.\n'
   else
-    printf '    Google chưa nhận key. Key mới có thể cần vài phút. Bạn cứ làm tiếp.\n'
+    printf '    Google chưa nhận key. Key mới có thể cần vài phút. Bạn cứ làm tiếp, không cần chạy lại.\n'
   fi
 
-  # Letters and digits only: Other characters can break when pasted.
-  printf '\nXONG. Hãy lưu ba giá trị này vào chỗ an toàn:\n'
-  printf '\nGOOGLE_API_KEY\n%s\n' "$key"
-  printf '\nLINK_SECRET\n%s\n' "$(openssl rand -hex 32)"
-  printf '\nTEACHER_PIN\n%s\n' "$(openssl rand -hex 8)"
-  printf '\nLINK_SECRET và TEACHER_PIN chỉ hiện một lần. Google không lưu lại. Hãy chép trước khi đóng cửa sổ.\n'
-  printf 'Không gửi ba giá trị này cho ai và không dán vào khung chat AI.\n'
-  if [ -n "$again" ]; then
-    printf '\nCHÚ Ý: Bạn đã chạy lệnh này trước đây. GOOGLE_API_KEY vẫn như cũ, hai giá trị kia là mới.\n'
-    printf 'Nếu trang web đang chạy, đừng thay LINK_SECRET. Thay nó sẽ làm hỏng mọi link đã gửi.\n'
+  if [ -n "$again" ] && site_is_running; then
+    printf '\nXONG. Đây là key của bạn:\n'
+    printf '\nGOOGLE_API_KEY\n%s\n' "$key"
+    printf '\nViệc tiếp theo:\n'
+    printf '  - Vừa xóa key cũ, hoặc trang web báo lỗi: Trên Vercel, thay GOOGLE_API_KEY bằng key này, rồi chọn Redeploy.\n'
+    printf '  - Không thuộc hai trường hợp trên: Bạn không cần làm gì.\n'
+    printf '  - Giữ nguyên LINK_SECRET và TEACHER_PIN trên Vercel. Link đã gửi vẫn dùng được.\n'
+  else
+    # Letters and digits only: Other characters can break when pasted.
+    printf '\nXONG. Đây là ba giá trị của bạn:\n'
+    printf '\nGOOGLE_API_KEY (để trang web đọc thư mục Google Drive)\n%s\n' "$key"
+    printf '\nLINK_SECRET (để tạo link cho từng lớp)\n%s\n' "$(openssl rand -hex 32)"
+    printf '\nTEACHER_PIN (mã PIN để chỉ mình bạn tạo được link)\n%s\n' "$(openssl rand -hex 8)"
+    printf '\nViệc tiếp theo:\n'
+    printf '  1. Chép cả ba vào chỗ an toàn ngay bây giờ. LINK_SECRET và TEACHER_PIN chỉ hiện một lần.\n'
+    printf '  2. Quay lại hướng dẫn, làm Phần 4. Bạn sẽ dán ba giá trị này vào Vercel.\n'
+    printf '\nBạn không cần kiểm tra gì thêm trên Google và không cần tạo file nào trên máy.\n'
   fi
+  printf '\nKhông gửi các giá trị này cho ai, không chụp màn hình, không dán vào khung chat AI.\n'
 }
 
 main "$@"
