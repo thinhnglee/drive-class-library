@@ -329,6 +329,7 @@ Làm lại cho từng lớp. Ai có link cũng xem được. Hãy nhắc học v
 | Tên file | Trang web hiểu là |
 |---|---|
 | `26122026.mp3` | Buổi 26/12/2026. Tám số ngày, tháng, năm đứng đầu tên, hoặc ngay sau chữ kỹ năng như `R -` |
+| `26-12-2026.pdf`, `26.12.2026.pdf` | Buổi 26/12/2026. Có dấu gạch hoặc dấu chấm cũng được, đứng ở vị trí như trên |
 | `2026-12-26 Từ vựng.pdf` | Buổi 26/12/2026. Dạng năm-tháng-ngày đứng ở đâu cũng được |
 | `Bài tập.pdf` | Không có ngày, tính theo ngày tải lên |
 
@@ -361,7 +362,7 @@ Giả sử buổi học là ngày 28/12/2026 và bạn tải file lên ngày 29/
 | `bai nghe.mp3` | Sai ngày | 29/12/2026 | Listening | Tên không có ngày, nên dùng ngày tải lên |
 | `R - 28122026.pdf` | Đúng | 28/12/2026 | Reading | Tám số đứng ngay sau `R -` |
 | `Passage 2 28122026.pdf` | Sai ngày và mục | 29/12/2026 | Tài liệu khác | Tám số đứng sau tên bài, và không có `R -` |
-| `28-12-2026 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Có dấu gạch thì phải viết `2026-12-28` |
+| `28-12-2026 Part 1.mp3` | Đúng | 28/12/2026 | Listening | Ngày có dấu gạch, đứng đầu tên |
 | `281226 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Chỉ có sáu số, thiếu hai số của năm |
 | `28122025 Part 1.mp3` | Sai ngày | 29/12/2026 | Listening | Gõ nhầm năm, ngày cách quá xa ngày tải lên |
 
